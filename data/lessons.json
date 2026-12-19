@@ -77,6 +77,1022 @@
               "xp": 5
             }
           ]
+        },
+        {
+          "id": "7a-s01",
+          "title": "生活中的立体图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s01.mp4",
+          "ppt": "pptx/lesson-7a-s01.pptx",
+          "poster": "videos/lesson-7a-s01.jpg",
+          "duration": 71.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.0,
+              "title": "互动"
+            },
+            {
+              "t": 45.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 54.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.0,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s02",
+          "title": "从立体图形到平面图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s02.mp4",
+          "ppt": "pptx/lesson-7a-s02.pptx",
+          "poster": "videos/lesson-7a-s02.jpg",
+          "duration": 74.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.7,
+              "title": "互动"
+            },
+            {
+              "t": 47.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 56.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.7,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s01",
+          "title": "生活中的立体图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s01.mp4",
+          "ppt": "pptx/lesson-7a-s01.pptx",
+          "poster": "videos/lesson-7a-s01.jpg",
+          "duration": 71.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.0,
+              "title": "互动"
+            },
+            {
+              "t": 45.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 54.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.0,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s02",
+          "title": "从立体图形到平面图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s02.mp4",
+          "ppt": "pptx/lesson-7a-s02.pptx",
+          "poster": "videos/lesson-7a-s02.jpg",
+          "duration": 74.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.7,
+              "title": "互动"
+            },
+            {
+              "t": 47.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 56.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.7,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s03",
+          "title": "认识有理数",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s03.mp4",
+          "ppt": "pptx/lesson-7a-s03.pptx",
+          "poster": "videos/lesson-7a-s03.jpg",
+          "duration": 99.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.8,
+              "title": "互动"
+            },
+            {
+              "t": 53.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 83.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.8,
+              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+              "options": [
+                "6",
+                "8",
+                "7",
+                "3"
+              ],
+              "answer": 2,
+              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s04",
+          "title": "有理数的加减运算",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s04.mp4",
+          "ppt": "pptx/lesson-7a-s04.pptx",
+          "poster": "videos/lesson-7a-s04.jpg",
+          "duration": 97.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.4,
+              "title": "互动"
+            },
+            {
+              "t": 52.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 64.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 80.1,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.4,
+              "q": "计算：6 + (-1) = ?",
+              "options": [
+                "7",
+                "5",
+                "-5",
+                "3"
+              ],
+              "answer": 1,
+              "explain": "异号相加取绝对值较大数的符号，并用较大绝对值减去较小绝对值：6 + (-1) = 5。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s05",
+          "title": "有理数的乘除运算",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s05.mp4",
+          "ppt": "pptx/lesson-7a-s05.pptx",
+          "poster": "videos/lesson-7a-s05.jpg",
+          "duration": 110.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 44.6,
+              "title": "互动"
+            },
+            {
+              "t": 53.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 76.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 94.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 45.6,
+              "q": "计算：(-6) × (-9) = ?",
+              "options": [
+                "-54",
+                "-15",
+                "48",
+                "54"
+              ],
+              "answer": 3,
+              "explain": "同号得正、异号得负，并把绝对值相乘，结果为 54。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s01",
+          "title": "生活中的立体图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s01.mp4",
+          "ppt": "pptx/lesson-7a-s01.pptx",
+          "poster": "videos/lesson-7a-s01.jpg",
+          "duration": 71.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.0,
+              "title": "互动"
+            },
+            {
+              "t": 45.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 54.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.0,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s02",
+          "title": "从立体图形到平面图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s02.mp4",
+          "ppt": "pptx/lesson-7a-s02.pptx",
+          "poster": "videos/lesson-7a-s02.jpg",
+          "duration": 74.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.7,
+              "title": "互动"
+            },
+            {
+              "t": 47.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 56.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.7,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s03",
+          "title": "认识有理数",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s03.mp4",
+          "ppt": "pptx/lesson-7a-s03.pptx",
+          "poster": "videos/lesson-7a-s03.jpg",
+          "duration": 99.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.8,
+              "title": "互动"
+            },
+            {
+              "t": 53.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 83.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.8,
+              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+              "options": [
+                "6",
+                "8",
+                "7",
+                "3"
+              ],
+              "answer": 2,
+              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s01",
+          "title": "生活中的立体图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s01.mp4",
+          "ppt": "pptx/lesson-7a-s01.pptx",
+          "poster": "videos/lesson-7a-s01.jpg",
+          "duration": 71.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.0,
+              "title": "互动"
+            },
+            {
+              "t": 45.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 54.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.0,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s02",
+          "title": "从立体图形到平面图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s02.mp4",
+          "ppt": "pptx/lesson-7a-s02.pptx",
+          "poster": "videos/lesson-7a-s02.jpg",
+          "duration": 74.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.7,
+              "title": "互动"
+            },
+            {
+              "t": 47.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 56.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.7,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s03",
+          "title": "认识有理数",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s03.mp4",
+          "ppt": "pptx/lesson-7a-s03.pptx",
+          "poster": "videos/lesson-7a-s03.jpg",
+          "duration": 99.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.8,
+              "title": "互动"
+            },
+            {
+              "t": 53.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 83.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.8,
+              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+              "options": [
+                "6",
+                "8",
+                "7",
+                "3"
+              ],
+              "answer": 2,
+              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s01",
+          "title": "生活中的立体图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s01.mp4",
+          "ppt": "pptx/lesson-7a-s01.pptx",
+          "poster": "videos/lesson-7a-s01.jpg",
+          "duration": 71.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.0,
+              "title": "互动"
+            },
+            {
+              "t": 45.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 54.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.0,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s02",
+          "title": "从立体图形到平面图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s02.mp4",
+          "ppt": "pptx/lesson-7a-s02.pptx",
+          "poster": "videos/lesson-7a-s02.jpg",
+          "duration": 74.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.7,
+              "title": "互动"
+            },
+            {
+              "t": 47.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 56.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.7,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s03",
+          "title": "认识有理数",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s03.mp4",
+          "ppt": "pptx/lesson-7a-s03.pptx",
+          "poster": "videos/lesson-7a-s03.jpg",
+          "duration": 99.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.8,
+              "title": "互动"
+            },
+            {
+              "t": 53.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 83.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.8,
+              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+              "options": [
+                "6",
+                "8",
+                "7",
+                "3"
+              ],
+              "answer": 2,
+              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s01",
+          "title": "生活中的立体图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s01.mp4",
+          "ppt": "pptx/lesson-7a-s01.pptx",
+          "poster": "videos/lesson-7a-s01.jpg",
+          "duration": 71.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.0,
+              "title": "互动"
+            },
+            {
+              "t": 45.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 54.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.0,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s02",
+          "title": "从立体图形到平面图形",
+          "grade": "七年级上册",
+          "chapter": "第一章 丰富的图形世界",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s02.mp4",
+          "ppt": "pptx/lesson-7a-s02.pptx",
+          "poster": "videos/lesson-7a-s02.jpg",
+          "duration": 74.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.7,
+              "title": "互动"
+            },
+            {
+              "t": 47.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 56.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.7,
+              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "options": [
+                "三角形",
+                "正方形",
+                "五边形",
+                "七边形"
+              ],
+              "answer": 3,
+              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s03",
+          "title": "认识有理数",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s03.mp4",
+          "ppt": "pptx/lesson-7a-s03.pptx",
+          "poster": "videos/lesson-7a-s03.jpg",
+          "duration": 99.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.8,
+              "title": "互动"
+            },
+            {
+              "t": 53.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 83.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.8,
+              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+              "options": [
+                "6",
+                "8",
+                "7",
+                "3"
+              ],
+              "answer": 2,
+              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
         }
       ]
     },
@@ -713,6 +1729,1022 @@
           ],
           "answer": 0,
           "explain": "同号相加取负号，5 + 3 = 8，结果是 -8。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s01",
+      "title": "生活中的立体图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s01.mp4",
+      "ppt": "pptx/lesson-7a-s01.pptx",
+      "poster": "videos/lesson-7a-s01.jpg",
+      "duration": 71.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.0,
+          "title": "互动"
+        },
+        {
+          "t": 45.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 54.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.0,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s02",
+      "title": "从立体图形到平面图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s02.mp4",
+      "ppt": "pptx/lesson-7a-s02.pptx",
+      "poster": "videos/lesson-7a-s02.jpg",
+      "duration": 74.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.7,
+          "title": "互动"
+        },
+        {
+          "t": 47.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 56.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.7,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s01",
+      "title": "生活中的立体图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s01.mp4",
+      "ppt": "pptx/lesson-7a-s01.pptx",
+      "poster": "videos/lesson-7a-s01.jpg",
+      "duration": 71.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.0,
+          "title": "互动"
+        },
+        {
+          "t": 45.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 54.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.0,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s02",
+      "title": "从立体图形到平面图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s02.mp4",
+      "ppt": "pptx/lesson-7a-s02.pptx",
+      "poster": "videos/lesson-7a-s02.jpg",
+      "duration": 74.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.7,
+          "title": "互动"
+        },
+        {
+          "t": 47.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 56.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.7,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s03",
+      "title": "认识有理数",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s03.mp4",
+      "ppt": "pptx/lesson-7a-s03.pptx",
+      "poster": "videos/lesson-7a-s03.jpg",
+      "duration": 99.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.8,
+          "title": "互动"
+        },
+        {
+          "t": 53.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 83.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.8,
+          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+          "options": [
+            "6",
+            "8",
+            "7",
+            "3"
+          ],
+          "answer": 2,
+          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s04",
+      "title": "有理数的加减运算",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s04.mp4",
+      "ppt": "pptx/lesson-7a-s04.pptx",
+      "poster": "videos/lesson-7a-s04.jpg",
+      "duration": 97.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.4,
+          "title": "互动"
+        },
+        {
+          "t": 52.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 64.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 80.1,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.4,
+          "q": "计算：6 + (-1) = ?",
+          "options": [
+            "7",
+            "5",
+            "-5",
+            "3"
+          ],
+          "answer": 1,
+          "explain": "异号相加取绝对值较大数的符号，并用较大绝对值减去较小绝对值：6 + (-1) = 5。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s05",
+      "title": "有理数的乘除运算",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s05.mp4",
+      "ppt": "pptx/lesson-7a-s05.pptx",
+      "poster": "videos/lesson-7a-s05.jpg",
+      "duration": 110.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 44.6,
+          "title": "互动"
+        },
+        {
+          "t": 53.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 76.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 94.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 45.6,
+          "q": "计算：(-6) × (-9) = ?",
+          "options": [
+            "-54",
+            "-15",
+            "48",
+            "54"
+          ],
+          "answer": 3,
+          "explain": "同号得正、异号得负，并把绝对值相乘，结果为 54。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s01",
+      "title": "生活中的立体图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s01.mp4",
+      "ppt": "pptx/lesson-7a-s01.pptx",
+      "poster": "videos/lesson-7a-s01.jpg",
+      "duration": 71.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.0,
+          "title": "互动"
+        },
+        {
+          "t": 45.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 54.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.0,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s02",
+      "title": "从立体图形到平面图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s02.mp4",
+      "ppt": "pptx/lesson-7a-s02.pptx",
+      "poster": "videos/lesson-7a-s02.jpg",
+      "duration": 74.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.7,
+          "title": "互动"
+        },
+        {
+          "t": 47.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 56.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.7,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s03",
+      "title": "认识有理数",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s03.mp4",
+      "ppt": "pptx/lesson-7a-s03.pptx",
+      "poster": "videos/lesson-7a-s03.jpg",
+      "duration": 99.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.8,
+          "title": "互动"
+        },
+        {
+          "t": 53.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 83.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.8,
+          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+          "options": [
+            "6",
+            "8",
+            "7",
+            "3"
+          ],
+          "answer": 2,
+          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s01",
+      "title": "生活中的立体图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s01.mp4",
+      "ppt": "pptx/lesson-7a-s01.pptx",
+      "poster": "videos/lesson-7a-s01.jpg",
+      "duration": 71.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.0,
+          "title": "互动"
+        },
+        {
+          "t": 45.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 54.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.0,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s02",
+      "title": "从立体图形到平面图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s02.mp4",
+      "ppt": "pptx/lesson-7a-s02.pptx",
+      "poster": "videos/lesson-7a-s02.jpg",
+      "duration": 74.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.7,
+          "title": "互动"
+        },
+        {
+          "t": 47.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 56.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.7,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s03",
+      "title": "认识有理数",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s03.mp4",
+      "ppt": "pptx/lesson-7a-s03.pptx",
+      "poster": "videos/lesson-7a-s03.jpg",
+      "duration": 99.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.8,
+          "title": "互动"
+        },
+        {
+          "t": 53.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 83.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.8,
+          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+          "options": [
+            "6",
+            "8",
+            "7",
+            "3"
+          ],
+          "answer": 2,
+          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s01",
+      "title": "生活中的立体图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s01.mp4",
+      "ppt": "pptx/lesson-7a-s01.pptx",
+      "poster": "videos/lesson-7a-s01.jpg",
+      "duration": 71.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.0,
+          "title": "互动"
+        },
+        {
+          "t": 45.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 54.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.0,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s02",
+      "title": "从立体图形到平面图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s02.mp4",
+      "ppt": "pptx/lesson-7a-s02.pptx",
+      "poster": "videos/lesson-7a-s02.jpg",
+      "duration": 74.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.7,
+          "title": "互动"
+        },
+        {
+          "t": 47.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 56.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.7,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s03",
+      "title": "认识有理数",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s03.mp4",
+      "ppt": "pptx/lesson-7a-s03.pptx",
+      "poster": "videos/lesson-7a-s03.jpg",
+      "duration": 99.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.8,
+          "title": "互动"
+        },
+        {
+          "t": 53.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 83.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.8,
+          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+          "options": [
+            "6",
+            "8",
+            "7",
+            "3"
+          ],
+          "answer": 2,
+          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s01",
+      "title": "生活中的立体图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s01.mp4",
+      "ppt": "pptx/lesson-7a-s01.pptx",
+      "poster": "videos/lesson-7a-s01.jpg",
+      "duration": 71.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.0,
+          "title": "互动"
+        },
+        {
+          "t": 45.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 54.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.0,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s02",
+      "title": "从立体图形到平面图形",
+      "grade": "七年级上册",
+      "chapter": "第一章 丰富的图形世界",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s02.mp4",
+      "ppt": "pptx/lesson-7a-s02.pptx",
+      "poster": "videos/lesson-7a-s02.jpg",
+      "duration": 74.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.7,
+          "title": "互动"
+        },
+        {
+          "t": 47.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 56.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.7,
+          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "options": [
+            "三角形",
+            "正方形",
+            "五边形",
+            "七边形"
+          ],
+          "answer": 3,
+          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s03",
+      "title": "认识有理数",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s03.mp4",
+      "ppt": "pptx/lesson-7a-s03.pptx",
+      "poster": "videos/lesson-7a-s03.jpg",
+      "duration": 99.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.8,
+          "title": "互动"
+        },
+        {
+          "t": 53.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 83.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.8,
+          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
+          "options": [
+            "6",
+            "8",
+            "7",
+            "3"
+          ],
+          "answer": 2,
+          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
           "xp": 5
         }
       ],
