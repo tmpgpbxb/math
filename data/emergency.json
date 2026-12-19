@@ -1,10 +1,11 @@
 {
   "active": true,
-  "versionCode": 13,
-  "versionName": "2.2",
-  "minVersionCode": 13,
-  "reason": "紧急更新：修复紧急更新多次弹窗、APK 重复下载、下载后不安装/卡住等 BUG，请立即更新到 v2.2 后继续使用。",
+  "versionCode": 14,
+  "versionName": "2.3",
+  "minVersionCode": 14,
+  "reason": "紧急更新：新增更新通知与下载进度缓存/断点续传，完善更新与安装流程，请立即更新到 v2.3 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "228022ec71d34b5b9179599bbd4eae5921cf5d4db1e48a5bc2df248a94c88061"
+  "sha256": "f20ec0356703e904d0b2e2d90020083a7975cb036811f47c7fe857d5bce9125b",
+  "size": 1427085
 }
