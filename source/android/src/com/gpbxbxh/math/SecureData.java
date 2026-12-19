@@ -35,14 +35,17 @@ final class SecureData {
     private SecureData() {}
 
     static String load(Context ctx, String name) throws Exception {
-        verifyOfficial(ctx);
+        String certSha = verifyOfficial(ctx);
         if (RootGuard.isRooted(ctx)) {
             throw new SecurityException("检测到 Root 设备，已禁止解密题库");
+        }
+        if (RootGuard.isHooked(ctx)) {
+            throw new SecurityException("检测到调试/注入环境，已禁止解密题库");
         }
         byte[] enc = readAsset(ctx, "secure/" + name + ".enc");
         byte[] key;
         try {
-            key = NativeKey.getKey();
+            key = NativeKey.getKey(certSha);
         } catch (Throwable t) {
             throw new SecurityException("缺少发布密钥（native），无法解密资源");
         }
@@ -78,16 +81,18 @@ final class SecureData {
         return data;
     }
 
-    private static void verifyOfficial(Context ctx) throws Exception {
+    private static String verifyOfficial(Context ctx) throws Exception {
         byte[] cert = signerCert(ctx);
         if (cert == null) throw new SecurityException("无法读取签名证书");
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         byte[] h = md.digest(cert);
         StringBuilder sb = new StringBuilder();
         for (byte b : h) sb.append(String.format("%02x", b));
-        if (!CERT_SHA256.equals(sb.toString())) {
+        String got = sb.toString();
+        if (!CERT_SHA256.equals(got)) {
             throw new SecurityException("非官方发布版：无法解密试题资源");
         }
+        return got;
     }
 
     private static byte[] signerCert(Context ctx) {
