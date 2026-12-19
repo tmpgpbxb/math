@@ -189,6 +189,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        // Mandatory update: the blocking dialog must not be bypassed with BACK.
+        if (Updater.isForceBlocking()) return;
         if (current != 0) { showTab(0); } else { super.onBackPressed(); }
     }
 
