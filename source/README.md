@@ -62,6 +62,31 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## 更新机制（强制更新）
+
+`data/version.json` 是客户端更新的唯一数据源：
+
+```json
+{
+  "versionCode": 6,
+  "versionName": "1.5",
+  "apk": "apk/gpbxb-math.apk",
+  "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
+  "size": 1246187,
+  "mandatory": true,
+  "minVersionCode": 6,
+  "notes": "..."
+}
+```
+
+- 客户端启动时立即检查，并每 60 秒复查一次 `version.json`。
+- 当 `versionCode > 已安装版本` 时：
+  - 若 `mandatory: true`（或 `force: true`），或已安装版本 `< minVersionCode` → **强制更新**：弹出不可取消、不可返回的「必须更新才能继续使用」窗口，只提供「应用内更新」和「浏览器更新」；更新完成前主界面被弹窗阻塞；取消安装、返回应用或重启应用都会再次弹出。
+  - 否则 → 可取消的普通更新提示。
+- **v1.5（versionCode 6）是第一个带强制更新逻辑的版本**。它自身的 `mandatory: true` 在服务器版本仍为 6 时不会触发；以后发布新版本时，只要把 `versionCode` 提高（并保持 `mandatory: true` 或把 `minVersionCode` 提高到新版本号），v1.5+ 用户就必须更新后才能使用。
+- 旧版 v1.4 及更早版本只有可取消的更新提示，服务端无法强制它们更新；需用户至少升级到 v1.5 一次。
+- 离线时无法获取 `version.json`：若之前已知道强制更新则继续阻塞；否则允许使用已缓存内容。
+
 ## 许可
 
 代码以 MIT 许可证开源（见 `LICENSE`）。课本、教师用书等内容的版权归原出版方所有，本项目仅用于学习与交流；题库/习题/答案的明文不随仓库分发。
