@@ -1,10 +1,10 @@
 {
   "active": true,
-  "versionCode": 9,
-  "versionName": "1.8",
-  "minVersionCode": 9,
-  "reason": "紧急更新：v1.8 已发布（修复应用内更新慢、紧急更新持久化与离线拦截）。请立即更新到 v1.8 后继续使用。",
+  "versionCode": 10,
+  "versionName": "1.9",
+  "minVersionCode": 10,
+  "reason": "紧急更新：v1.9 修复点击题库/考试模拟闪退问题，请立即更新到 v1.9 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "0d55df6d7837172e309ead292f3d6424b6109c8e5977b56ff7e2e3432719a108"
+  "sha256": "638b38f6070375741ed44df8b91d42b127fd185df8788cb38b212283b239f619"
 }
