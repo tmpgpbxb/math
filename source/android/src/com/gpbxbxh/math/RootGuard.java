@@ -51,11 +51,17 @@ final class RootGuard {
     private static Boolean cached = null;
     private static long checkedAt = 0L;
     private static boolean blocked = false;
+    private static boolean hookBlocked = false;
 
     private RootGuard() {}
 
     static boolean isBlocked() {
         return blocked;
+    }
+
+    /** True when a debugger / Frida / hooking framework is detected by the native guard. */
+    static boolean isHooked(Context c) {
+        try { return NativeGuard.isHooked(); } catch (Throwable t) { return false; }
     }
 
     /** True when the device looks rooted; cached for 4 seconds. */
@@ -103,11 +109,14 @@ final class RootGuard {
      */
     static boolean enforce(Activity a) {
         if (a == null || a.isFinishing()) return false;
-        if (!isRooted(a)) {
+        boolean hooked = isHooked(a);
+        if (!isRooted(a) && !hooked) {
             blocked = false;
+            hookBlocked = false;
             return false;
         }
         blocked = true;
+        hookBlocked = hooked && !isRooted(a);
         try { a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE); } catch (Exception ignored) {}
         if (a.findViewById(android.R.id.content) != null && a.getWindow().getDecorView().findViewWithTag("gpbxb_root_block") != null) {
             return true;
@@ -129,11 +138,12 @@ final class RootGuard {
         TextView logo = Ui.text(a, "狗屁数学", 16, Ui.ON_SURFACE_VARIANT, true);
         logo.setPadding(0, Ui.dp(a, 18), 0, 0);
         root.addView(logo);
-        TextView title = Ui.text(a, "检测到已 Root 设备", 24, Ui.ON_SURFACE, true);
+        TextView title = Ui.text(a, hookBlocked ? "检测到调试/注入环境" : "检测到已 Root 设备", 24, Ui.ON_SURFACE, true);
         title.setPadding(0, Ui.dp(a, 8), 0, 0);
         root.addView(title);
-        TextView msg = Ui.text(a,
-                "为了保障题库与考试安全，本应用在 Root 设备上无法使用。\n请恢复未 Root 的系统后再打开。",
+        TextView msg = Ui.text(a, hookBlocked
+                        ? "检测到调试器、Frida 或其他注入/钩子环境。\n为了保障题库与考试安全，本应用在此环境下无法使用。"
+                        : "为了保障题库与考试安全，本应用在 Root 设备上无法使用。\n请恢复未 Root 的系统后再打开。",
                 14, Ui.ON_SURFACE_VARIANT, false);
         msg.setGravity(Gravity.CENTER);
         msg.setLineSpacing(Ui.dp(a, 3), 1.1f);
