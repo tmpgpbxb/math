@@ -17,6 +17,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -30,8 +31,15 @@ import java.io.FileInputStream;
 import java.io.OutputStream;
 
 /**
- * Update checker: checks data/version.json every 60s; on a newer version shows a dialog with
- * "应用内更新" (download + PackageInstaller session) and "浏览器更新" (open APK URL in browser).
+ * Update checker.
+ *
+ * - version.json is checked at launch and every 60s.
+ * - If the server version is newer:
+ *     * mandatory update when version.json has "mandatory": true (or "force": true)
+ *       or the installed versionCode is lower than "minVersionCode";
+ *       a non-cancelable dialog blocks the whole app until the user updates
+ *       ("应用内更新" or "浏览器更新"); it reappears on every resume / next launch.
+ *     * otherwise the classic optional dialog is shown (应用内更新 / 浏览器更新).
  */
 public final class Updater {
     private static final long INTERVAL = 60_000L;
@@ -42,9 +50,28 @@ public final class Updater {
     private static boolean foreground = false;
     private static boolean scheduled = false;
     private static boolean dialogShowing = false;
+    private static boolean forceDialogShowing = false;
     private static int promptedCode = -1;
+    private static AlertDialog optionalDialog;
     private static File pendingFile;
     private static BroadcastReceiver receiver;
+
+    private static final class Forced {
+        final int code;
+        final String name;
+        final String notes;
+        final String url;
+
+        Forced(int code, String name, String notes, String url) {
+            this.code = code;
+            this.name = name;
+            this.notes = notes;
+            this.url = url;
+        }
+    }
+
+    /** Set once a mandatory update is known; survives dialog dismissal / resume. */
+    private static Forced pendingForced;
 
     private static final Runnable TICK = new Runnable() {
         public void run() {
@@ -68,22 +95,48 @@ public final class Updater {
             H.removeCallbacks(TICK);
             H.postDelayed(TICK, 1500L);
         }
+        // Check right away (instead of waiting for the first 60s tick): a mandatory update
+        // should block the app as early as possible.
+        H.postDelayed(new Runnable() {
+            public void run() {
+                Activity act = activity;
+                if (act != null && foreground && !act.isFinishing()) check(act, false);
+            }
+        }, 250L);
     }
 
     public static void stop(Activity a) {
         if (activity == a) {
             activity = null;
             foreground = false;
+            forceDialogShowing = false;
+            dialogShowing = false;
+            optionalDialog = null;
         }
     }
 
     public static void onResume(Activity a) {
         activity = a;
         foreground = true;
+        boolean installing = false;
         if (pendingFile != null && pendingFile.exists() && canInstall(a)) {
             File f = pendingFile;
             pendingFile = null;
             installApk(a, f);
+            installing = true;
+        }
+        if (!installing) {
+            Forced f = pendingForced;
+            if (f != null) {
+                if (currentVersionCode(a) < f.code) {
+                    if (!forceDialogShowing) showForceDialog(a, f);
+                } else {
+                    pendingForced = null;
+                }
+            } else if (forceDialogShowing) {
+                // dialog survived a pause/resume; keep blocking
+                forceDialogShowing = true;
+            }
         }
     }
 
@@ -95,6 +148,11 @@ public final class Updater {
         activity = a;
         foreground = true;
         check(a, manual);
+    }
+
+    /** True while a mandatory-update dialog is blocking the UI. */
+    public static boolean isForceBlocking() {
+        return forceDialogShowing || pendingForced != null;
     }
 
     private static boolean canInstall(Activity a) {
@@ -125,6 +183,10 @@ public final class Updater {
                 if (a.isFinishing()) return;
                 if (body == null) {
                     if (manual) toast(a, "检查更新失败：" + (error == null ? "网络错误" : error.getMessage()));
+                    // Keep an already-known mandatory update blocking even if this refresh failed.
+                    if (pendingForced != null && !forceDialogShowing && currentVersionCode(a) < pendingForced.code) {
+                        showForceDialog(a, pendingForced);
+                    }
                     return;
                 }
                 try {
@@ -134,9 +196,17 @@ public final class Updater {
                     final String notes = o.optString("notes", "");
                     String apk = o.optString("apk", "apk/gpbxb-math.apk");
                     final String url = o.optString("url", MainActivity.BASE + apk);
+                    final int minCode = o.optInt("minVersionCode", 0);
+                    final boolean forced = o.optBoolean("mandatory", false) || o.optBoolean("force", false) || curBelow(a, minCode);
                     int cur = currentVersionCode(a);
                     if (code <= cur) {
+                        pendingForced = null;
                         if (manual) toast(a, "当前已是最新版本（v" + name + "）");
+                        return;
+                    }
+                    if (forced) {
+                        pendingForced = new Forced(code, name, notes, url);
+                        if (!forceDialogShowing) showForceDialog(a, pendingForced);
                         return;
                     }
                     if (!manual && promptedCode == code) return;
@@ -150,21 +220,81 @@ public final class Updater {
         });
     }
 
+    private static boolean curBelow(Activity a, int minCode) {
+        return minCode > 0 && currentVersionCode(a) < minCode;
+    }
+
     private static void showUpdateDialog(final Activity a, String name, String notes, final String url) {
         AlertDialog.Builder b = new AlertDialog.Builder(a);
         b.setTitle("发现新版本 v" + name);
         b.setMessage(notes.length() == 0 ? "有新的版本可用，是否更新？" : notes);
         b.setPositiveButton("应用内更新", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface d, int w) { startInApp(a, url); }
+            public void onClick(DialogInterface d, int w) { startInApp(a, url, false); }
         });
         b.setNegativeButton("浏览器更新", new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface d, int w) { openBrowser(a, url); }
         });
-        b.setOnDismissListener(new DialogInterface.OnDismissListener() {
-            public void onDismiss(DialogInterface d) { dialogShowing = false; }
+        final AlertDialog dlg = b.create();
+        dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface d) {
+                if (optionalDialog == d) optionalDialog = null;
+                dialogShowing = false;
+            }
         });
+        optionalDialog = dlg;
         dialogShowing = true;
-        b.show();
+        dlg.show();
+    }
+
+    /** Non-cancelable blocking dialog: the app cannot be used until it is updated. */
+    private static void showForceDialog(final Activity a, final Forced f) {
+        if (a == null || a.isFinishing()) return;
+        if (optionalDialog != null) {
+            try { optionalDialog.dismiss(); } catch (Exception ignored) {}
+            optionalDialog = null;
+        }
+        forceDialogShowing = true;
+        dialogShowing = true;
+        AlertDialog.Builder b = new AlertDialog.Builder(a);
+        b.setTitle("必须更新才能继续使用");
+        String msg = "当前版本已停止使用，请更新到 v" + f.name + " 后才能继续。\n\n"
+                + (f.notes.length() == 0 ? "请点击下方按钮完成更新。" : f.notes);
+        b.setMessage(msg);
+        b.setCancelable(false);
+        b.setPositiveButton("应用内更新", new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface d, int w) {
+                forceDialogShowing = false;
+                dialogShowing = false;
+                startInApp(a, f.url, true);
+            }
+        });
+        b.setNegativeButton("浏览器更新", new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface d, int w) {
+                forceDialogShowing = false;
+                dialogShowing = false;
+                openBrowser(a, f.url);
+            }
+        });
+        final AlertDialog dlg = b.create();
+        dlg.setCanceledOnTouchOutside(false);
+        dlg.setOnKeyListener(new DialogInterface.OnKeyListener() {
+            public boolean onKey(DialogInterface d, int keyCode, KeyEvent event) {
+                // Swallow BACK / search keys: this dialog must not be dismissed.
+                return keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_SEARCH;
+            }
+        });
+        dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface d) {
+                forceDialogShowing = false;
+                dialogShowing = false;
+            }
+        });
+        try {
+            dlg.show();
+        } catch (Exception e) {
+            forceDialogShowing = false;
+            dialogShowing = false;
+        }
     }
 
     private static void openBrowser(Activity a, String url) {
@@ -176,10 +306,11 @@ public final class Updater {
             a.startActivity(i);
         } catch (Exception e) {
             toast(a, "没有可用的浏览器");
+            if (pendingForced != null) showForceDialog(a, pendingForced);
         }
     }
 
-    private static void startInApp(final Activity a, final String url) {
+    private static void startInApp(final Activity a, final String url, final boolean force) {
         final File dir = new File(a.getFilesDir(), "update");
         if (!dir.exists()) dir.mkdirs();
         final File target = new File(dir, "gpbxb-math.apk");
@@ -199,7 +330,7 @@ public final class Updater {
         box.addView(bar, blp);
 
         final AlertDialog dlg = new AlertDialog.Builder(a)
-                .setTitle("应用内更新")
+                .setTitle(force ? "必须更新 · 正在下载" : "应用内更新")
                 .setView(box)
                 .setCancelable(false)
                 .show();
@@ -210,6 +341,7 @@ public final class Updater {
                 if (a.isFinishing()) return;
                 if (file == null) {
                     toast(a, "更新下载失败：" + (error == null ? "网络错误" : error.getMessage()));
+                    if (force && pendingForced != null) showForceDialog(a, pendingForced);
                     return;
                 }
                 beginInstall(a, file);
@@ -283,7 +415,13 @@ public final class Updater {
                             if (act != null) toast(act, "更新完成");
                         } else {
                             String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
-                            if (act != null) toast(act, "更新未完成：" + (msg == null ? "已取消" : msg));
+                            if (act != null) {
+                                toast(act, "更新未完成：" + (msg == null ? "已取消" : msg));
+                                // Mandatory update: if the install was cancelled/failed, block again.
+                                if (pendingForced != null && !forceDialogShowing && currentVersionCode(act) < pendingForced.code) {
+                                    showForceDialog(act, pendingForced);
+                                }
+                            }
                         }
                     }
                 };
@@ -298,6 +436,7 @@ public final class Updater {
             try { session.close(); } catch (Exception ignored) {}
         } catch (Exception e) {
             toast(a, "启动安装失败：" + e.getMessage());
+            if (pendingForced != null && !forceDialogShowing) showForceDialog(a, pendingForced);
         }
     }
 }
