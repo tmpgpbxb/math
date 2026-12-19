@@ -15,7 +15,7 @@ SPEC = {
     "scenes": [
         dict(key="m1", kind="hero", brand="狗屁数学", voice="狗屁数学，初中数学学习工具。七到九年级，北师大版，免费无广告。",
              title="狗屁数学", subs=["初中数学学习工具", "7–9 年级 · 北师大版 · 免费无广告"],
-             chips=["几何画板", "同步题库", "TTS 视频", "AI 重录课本"], icon=ICON, image=os.path.join(M, "web_home.png"),
+             chips=["几何画板", "同步题库", "TTS 视频", "AI 重录课本"], icon=ICON, image=os.path.join(M, "web_home_new.png"),
              img_box=(1240, 240, 540, 620), chips_y=800, min_dur=5.0),
         dict(key="m2", kind="bullets", brand="狗屁数学", voice="几何画板，随手画，随手量。拖动点、线、圆，图形实时联动；量角、测距、标注，一键完成；函数图象、几何构图，还有绿色主题。",
              title="几何画板", sub="随手画，随手量",
@@ -28,7 +28,7 @@ SPEC = {
              items=[dict(num="练", t="277 题同步题库", d="按知识点分类 · 即时判题 · 解析", bg=L.P_CONTAINER, color=L.PRIMARY),
                     dict(num="看", t="10 节 TTS 讲解视频", d="6 节全书复习课，每节 30 分钟内", bg=L.GREEN_C, color=L.GREEN),
                     dict(num="存", t="后台缓存 · 断点续传", d="退出 App 也继续下载，不杀进程", bg=L.AMBER_C, color=(150, 90, 0))],
-             image=os.path.join(M, "cdp_practice.png"), img_box=(1250, 250, 520, 650), min_dur=7.0),
+             image=os.path.join(M, "cdp_video.png"), img_box=(1250, 250, 520, 650), min_dur=7.0),
         dict(key="m4", kind="cards", brand="狗屁数学", voice="新版北师大版电子课本，七上、七下、八上、八下、九上、九下，六册全覆盖；一千一百一十页逐页文字，还有按章切分的课本原文。",
              title="新版北师大版电子课本", sub="6 册全覆盖 · 逐页文字 · 按章原文",
              items=[dict(icon="册", t="6 册课本", d="7上 / 7下 / 8上 / 8下 / 9上 / 9下", bg=L.P_CONTAINER, color=L.PRIMARY),
