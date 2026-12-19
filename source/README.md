@@ -50,17 +50,39 @@
 signing/
   gpbxb-math.keystore       # 发布签名密钥库（alias: gpbxb）
   signing.env               # KS_PASS / KEY_PASS / KS_ALIAS / CERT_SHA256
-  secure.key                # 32 字节加密密钥（64 位十六进制）
+  secure.key                # 32 字节加密密钥（64 位十六进制；用于生成 native 密钥）
 ```
+
+另外需要：
+- Android NDK r26d（用于编译 `libgpbxbnative.so`）——默认路径 `E:\goupibxb\tools\android-ndk-r26d`，或设置 `GPBXB_NDK`。
+- Android SDK build-tools 37.0.0（内含 R8，位于 `lib/d8.jar`）。
 
 ```powershell
 # 生成/更新加密资源（明文数据由维护者本地保管）
 java -cp tools\secure SecureTool encrypt <secure.key> problems.json data\secure\problems.enc
-# 构建 APK（自动注入 SecureKey.java 并打包含 assets/secure/*.enc）
+# 构建 APK（生成 native 密钥 → R8 混淆 → 打包 assets/secure/*.enc 与 lib/*/libgpbxbnative.so）
 powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android -SigningDir <signing>
 ```
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
+
+## 做题格式提示（v2.1）
+
+打开「题库」时自动弹出「做题格式 & 给分说明」：10 类作答格式（选择题、整数/小数/百分数、分数、根式、方程/根、坐标/点、代数式/不等式、多解与分类讨论、文字/关键词/开放题、判断题）+ 给分规则 + **5 张示例图**（`android/assets/help/fmt_1..5_*.jpg`，由 `source/tools/make_help_images.py` 生成）。
+弹窗可点「开始做题」或「不再自动提示」（保存到 SharedPreferences）；题库顶部始终保留提示条，考试模拟选卷页也有「查看做题格式」入口，可随时重新打开。核心类：`FormatHelp.java`。
+
+## APK 加固（R8 混淆 + 密钥 native 化）
+
+从 v2.1 起，官方 APK 增加了两层轻量加固：
+
+1. **R8 混淆/压缩**：`build_apk.ps1` 用 Android SDK 自带的 R8（`build-tools/37.0.0/lib/d8.jar` 内的 `com.android.tools.r8.R8`）替代 d8；规则见 `source/android/proguard-rules.pro`。只保留 Manifest 组件（各 Activity、DownloadService）、`NativeKey`、`R` 与 native 方法；其余类与方法被重命名/裁剪（`classes.dex` 里业务类变成 `a0`、`a1`…），并输出 `build/mapping.txt` 供崩溃回溯。
+2. **密钥 native 化**：删除 `SecureKey.java`，新增 `NativeKey.java`（`System.loadLibrary("gpbxbnative")` + `static native byte[] getKey()`）。构建时由 `signing/secure.key` 生成 XOR 混淆数组，写入临时 `android/native/gpbxbnative.c`，用 NDK 编译出 `libgpbxbnative.so`（arm64-v8a / armeabi-v7a / x86_64）并打进 APK 的 `lib/`；Java 层不再包含密钥。
+   - 生成的 `gpbxbnative.c`、`.so`、`mapping.txt` 仅保留在维护者本地（`E:\goupibxb\tools\android-ndk-r26d` 为 NDK，`build/` 为产物），**不进公开仓库**；仓库只含 `native/gpbxbnative.c.tmpl` 与编译脚本。
+   - 运行时 `SecureData` 先校验 APK 签名证书指纹，再调用 `NativeKey.getKey()` 取 32 字节密钥，AES-256-GCM 解密 + gzip 解压。
+   - NDK 路径可用环境变量 `GPBXB_NDK` 指定，默认 `E:\goupibxb\tools\android-ndk-r26d`。
+
+**安全边界**：加固显著提高逆向/提取密钥的成本（无 Java 密钥常量、类名方法名混淆、密钥仅以混淆数组存在于 native），但**不是绝对安全**：官方 APK 仍可被动态调试/内存 dump、native 也可被逆向；任何纯客户端方案都只能提高门槛。若要更强，应把题库/判分放到服务端 + 商业加固（360/腾讯乐固/梆梆等）。
+
 
 ## 题库与考试模拟
 
