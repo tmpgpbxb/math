@@ -1,10 +1,11 @@
 {
   "active": true,
-  "versionCode": 14,
-  "versionName": "2.3",
-  "minVersionCode": 14,
-  "reason": "紧急更新：检测到严重问题，请立即更新到 v2.3 后继续使用。",
+  "versionCode": 16,
+  "versionName": "2.4",
+  "minVersionCode": 16,
+  "reason": "紧急更新：检测到严重问题，请立即更新到 v2.4 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
+  "size": 0,
   "sha256": "把新 APK 的 SHA-256 填在这里（可选）"
 }
