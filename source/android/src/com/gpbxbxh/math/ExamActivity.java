@@ -27,6 +27,11 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -57,6 +62,10 @@ public class ExamActivity extends Activity {
     private int remaining = 0;
     private boolean running = false;
     private boolean finished = false;
+    // answers[cur]: choice letter or fill text; shown only after 交卷
+    private String[] answers;
+    // whether this exam's progress is saved (chosen at the start dialog)
+    private boolean saveMode = true;
     private TextView timerTxt;
     private final Handler timer = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
@@ -171,6 +180,61 @@ public class ExamActivity extends Activity {
         return t;
     }
 
+    /* ------------------------------------------------------------ progress save */
+
+    private File progressFile() { return new File(getFilesDir(), "exam_progress.json"); }
+
+    private static byte[] readAllBytes(File f) throws Exception {
+        InputStream in = new FileInputStream(f);
+        try {
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            return bo.toByteArray();
+        } finally { try { in.close(); } catch (Exception ignored) {} }
+    }
+
+    private JSONObject readProgress() {
+        try {
+            File f = progressFile();
+            if (!f.exists()) return null;
+            return new JSONObject(new String(readAllBytes(f), "UTF-8"));
+        } catch (Exception e) { return null; }
+    }
+
+    private void clearProgress() {
+        try { File f = progressFile(); if (f.exists()) f.delete(); } catch (Exception ignored) {}
+    }
+
+    /** Persist the running exam so it can be resumed after leaving the app. */
+    private void saveProgress() {
+        if (!running || !saveMode || paper == null || answers == null || qs.isEmpty()) return;
+        try {
+            JSONObject o = new JSONObject();
+            o.put("paperTitle", paper.optString("title", ""));
+            JSONArray a = new JSONArray();
+            for (String x : answers) a.put(x == null ? "" : x);
+            o.put("answers", a);
+            JSONArray d = new JSONArray();
+            for (boolean b : done) d.put(b);
+            o.put("done", d);
+            JSONArray sc = new JSONArray();
+            for (int v : scores) sc.put(v);
+            o.put("scores", sc);
+            o.put("cur", cur);
+            o.put("remaining", remaining);
+            o.put("savedAt", System.currentTimeMillis());
+            File f = progressFile();
+            File tmp = new File(f.getParentFile(), f.getName() + ".tmp");
+            FileOutputStream os = new FileOutputStream(tmp);
+            os.write(o.toString().getBytes("UTF-8"));
+            os.close();
+            if (f.exists()) f.delete();
+            tmp.renameTo(f);
+        } catch (Exception ignored) {}
+    }
+
     /* ------------------------------------------------------------ picker */
     private void showPicker() {
         running = false;
@@ -184,7 +248,7 @@ public class ExamActivity extends Activity {
         c.setOrientation(LinearLayout.VERTICAL);
         c.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 28));
 
-        TextView intro = Ui.text(this, "31 省 × 3 难度 × 2 套 = 186 套模拟卷。难度按各省备考难度系数与「基础 / 提高 / 压轴」分层组卷（系数为备考参考，非官方数据）。\n只给题目，不显示答案；作答后按答案关键词给分，也支持语音说出关键词。", 13, Ui.ON_SURFACE_VARIANT, false);
+        TextView intro = Ui.text(this, "31 省 × 3 难度 × 2 套 = 186 套模拟卷。难度按各省备考难度系数与「基础 / 提高 / 压轴」分层组卷（系数为备考参考，非官方数据）。\n只给题目，交卷后统一显示答案与解析；开考时可选择保存或不保存进度，保存后退出也能继续作答。", 13, Ui.ON_SURFACE_VARIANT, false);
         intro.setLineSpacing(Ui.dp(this, 2), 1.05f);
         c.addView(intro);
         TextView helpLink = Ui.text(this, "📖 查看做题格式 & 给分说明（分数 / 多解 / 分类讨论 / 语音）→", 13, Ui.PRIMARY, true);
@@ -193,6 +257,55 @@ public class ExamActivity extends Activity {
             public void onClick(View v) { FormatHelp.show(ExamActivity.this); }
         });
         c.addView(helpLink);
+
+        // 续做上次考试（只有选择“保存进度”的考试才会留下记录）
+        final JSONObject savedProg = readProgress();
+        if (savedProg != null) {
+            LinearLayout rc = Ui.card(this);
+            rc.setBackgroundDrawable(Ui.roundStroke(Ui.PRIMARY_CONTAINER, Ui.PRIMARY, 16, this));
+            rc.addView(Ui.text(this, "继续上次考试", 14, Ui.ON_PRIMARY_CONTAINER, true));
+            int ansCount = 0;
+            JSONArray dArr = savedProg.optJSONArray("done");
+            if (dArr != null) for (int i = 0; i < dArr.length(); i++) if (dArr.optBoolean(i, false)) ansCount++;
+            int rem = savedProg.optInt("remaining", 0);
+            TextView info = Ui.text(this, savedProg.optString("paperTitle", "模拟卷") + " · 已答 " + ansCount + " 题 · 剩余 "
+                    + String.format("%02d:%02d", rem / 60, rem % 60), 12, Ui.ON_PRIMARY_CONTAINER, false);
+            info.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
+            rc.addView(info);
+            LinearLayout rb = new LinearLayout(this);
+            rb.setOrientation(LinearLayout.HORIZONTAL);
+            TextView goOn = Ui.button(this, "继续作答", Ui.PRIMARY, 0xFF3F8F00, Ui.ON_PRIMARY);
+            goOn.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    String title = savedProg.optString("paperTitle", "");
+                    JSONObject found = null;
+                    for (int i = 0; examPapers != null && i < examPapers.length(); i++) {
+                        JSONObject p = examPapers.optJSONObject(i);
+                        if (p != null && title.equals(p.optString("title", ""))) { found = p; break; }
+                    }
+                    if (found == null) {
+                        clearProgress();
+                        toast("找不到上次的试卷（题库已更新），已清除进度");
+                        showPicker();
+                        return;
+                    }
+                    resumeSaved(found, savedProg);
+                }
+            });
+            rb.addView(goOn);
+            TextView drop = Ui.button(this, "放弃进度", 0xFFFFFFFF, 0xFFEDEDED, Ui.ON_SURFACE_VARIANT);
+            drop.setBackgroundDrawable(Ui.roundStroke(0xFFFFFFFF, Ui.OUTLINE_VARIANT, 24, this));
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            dlp.leftMargin = Ui.dp(this, 8);
+            drop.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { clearProgress(); showPicker(); }
+            });
+            rb.addView(drop, dlp);
+            rc.addView(rb);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rlp.topMargin = Ui.dp(this, 12);
+            c.addView(rc, rlp);
+        }
 
         c.addView(Ui.spacer(this, 12));
         c.addView(Ui.text(this, "选择省份", 13, Ui.ON_SURFACE_VARIANT, true));
@@ -283,6 +396,28 @@ public class ExamActivity extends Activity {
 
     /* ------------------------------------------------------------ exam */
     private void startPaper(JSONObject p) {
+        startPaper(p, false);
+    }
+
+    private void startPaper(final JSONObject p, boolean skipDialog) {
+        if (!skipDialog) {
+            new AlertDialog.Builder(this)
+                    .setTitle("保存考试进度？")
+                    .setMessage("开启后：作答过程会自动保存，退出/切后台后可在选卷页「继续上次考试」接着做；\n关闭后：本场考试不保存进度，退出即作废。")
+                    .setPositiveButton("保存进度", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface d, int w) { beginRun(p, true); }
+                    })
+                    .setNegativeButton("不保存", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface d, int w) { beginRun(p, false); }
+                    })
+                    .setNeutralButton("取消", null)
+                    .show();
+            return;
+        }
+        beginRun(p, true);
+    }
+
+    private void preparePaper(JSONObject p) {
         paper = p;
         qs.clear();
         pts.clear();
@@ -299,7 +434,37 @@ public class ExamActivity extends Activity {
         }
         scores = new int[qs.size()];
         done = new boolean[qs.size()];
+        answers = new String[qs.size()];
         remaining = p.optInt("minutes", 90) * 60;
+    }
+
+    private void beginRun(JSONObject p, boolean save) {
+        preparePaper(p);
+        saveMode = save;
+        running = true;
+        finished = false;
+        if (save) saveProgress(); else clearProgress();
+        renderExam();
+        startTimer();
+    }
+
+    /** Restore a saved exam (answers are kept; answers/explanations stay hidden until 交卷). */
+    private void resumeSaved(JSONObject p, JSONObject saved) {
+        preparePaper(p);
+        saveMode = true;
+        try {
+            JSONArray a = saved.optJSONArray("answers");
+            JSONArray d = saved.optJSONArray("done");
+            JSONArray sc = saved.optJSONArray("scores");
+            for (int i = 0; i < qs.size(); i++) {
+                answers[i] = a != null ? a.optString(i, "") : "";
+                done[i] = d != null && d.optBoolean(i, false);
+                scores[i] = sc != null ? sc.optInt(i, 0) : 0;
+            }
+            cur = Math.max(0, Math.min(qs.size() - 1, saved.optInt("cur", 0)));
+            remaining = saved.optInt("remaining", p.optInt("minutes", 90) * 60);
+            if (remaining <= 0) remaining = p.optInt("minutes", 90) * 60;
+        } catch (Exception ignored) {}
         running = true;
         finished = false;
         renderExam();
@@ -336,6 +501,12 @@ public class ExamActivity extends Activity {
         info.addView(prog, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         timerTxt = Ui.text(this, "00:00", 16, Ui.PRIMARY, true);
         info.addView(timerTxt);
+        TextView handIn = Ui.text(this, "交卷", 13, Ui.ERROR, true);
+        handIn.setPadding(Ui.dp(this, 14), Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4));
+        handIn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { confirmFinish(); }
+        });
+        info.addView(handIn);
         root.addView(info);
         updateTimer();
 
@@ -350,7 +521,7 @@ public class ExamActivity extends Activity {
 
     private View renderQuestion() {
         JSONObject q = qs.get(cur);
-        int points = pts.get(cur);
+        final int points = pts.get(cur);
         boolean isChoice = "choice".equals(q.optString("type", "choice"));
         String diff = q.optInt("difficulty", 2) == 1 ? "简单" : (q.optInt("difficulty", 2) == 2 ? "中等" : "进阶");
         LinearLayout card = Ui.card(this);
@@ -376,37 +547,39 @@ public class ExamActivity extends Activity {
         currentActions = actions;
 
         final JSONObject fq = q;
-        final int fpoints = points;
         currentEdit = null;
         if (isChoice) {
             final JSONArray opts = q.optJSONArray("options");
-            final int ans = q.optInt("answer", -1);
             final List<TextView> views = new ArrayList<TextView>();
+            final String chosen = answers[cur];
             for (int i = 0; i < (opts == null ? 0 : opts.length()); i++) {
                 final int oi = i;
                 final String letter = String.valueOf("ABCD".charAt(i));
                 TextView o = Ui.text(this, letter + ". " + opts.optString(i), 15, Ui.ON_SURFACE, false);
                 o.setPadding(Ui.dp(this, 14), Ui.dp(this, 11), Ui.dp(this, 14), Ui.dp(this, 11));
-                o.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, this));
+                boolean sel = chosen != null && chosen.equals(letter);
+                o.setBackgroundDrawable(sel ? Ui.roundStroke(Ui.PRIMARY_CONTAINER, Ui.PRIMARY, 14, this)
+                        : Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, this));
                 LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
                 olp.topMargin = Ui.dp(this, 8);
                 o.setLayoutParams(olp);
                 views.add(o);
                 o.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        if (done[cur]) return;
+                        if (finished) return;
+                        answers[cur] = letter;
+                        done[cur] = true;
+                        // 交卷前只记录选择，不显示对错与正确答案
+                        scores[cur] = (oi == fq.optInt("answer", -1)) ? fpointsOf() : 0;
                         for (int k = 0; k < views.size(); k++) {
-                            TextView tv = views.get(k);
-                            if (k == ans) {
-                                tv.setBackgroundDrawable(Ui.roundStroke(Ui.SUCCESS_CONTAINER, Ui.SUCCESS, 14, ExamActivity.this));
-                            } else if (k == oi) {
-                                tv.setBackgroundDrawable(Ui.roundStroke(Ui.ERROR_CONTAINER, Ui.ERROR, 14, ExamActivity.this));
-                            } else {
-                                tv.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, ExamActivity.this));
-                            }
+                            views.get(k).setBackgroundDrawable(k == oi
+                                    ? Ui.roundStroke(Ui.PRIMARY_CONTAINER, Ui.PRIMARY, 14, ExamActivity.this)
+                                    : Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, ExamActivity.this));
                         }
-                        int sc = (oi == ans) ? fpoints : 0;
-                        commitAnswer(fq, fpoints, sc, "选择 " + letter + "（正确答案：" + "ABCD".charAt(ans) + "）", feedback, actions);
+                        feedback.setText("已选择 " + letter + "，交卷后统一判分。");
+                        feedback.setTextColor(Ui.PRIMARY);
+                        if (saveMode) saveProgress();
+                        showNextActions(actions, fq);
                     }
                 });
                 card.addView(o);
@@ -420,12 +593,13 @@ public class ExamActivity extends Activity {
             input.setInputType(InputType.TYPE_CLASS_TEXT);
             input.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, this));
             input.setPadding(Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 14), Ui.dp(this, 12));
+            if (answers[cur] != null && answers[cur].length() > 0) input.setText(answers[cur]);
             card.addView(input);
             currentEdit = input;
             LinearLayout btns = new LinearLayout(this);
             btns.setOrientation(LinearLayout.HORIZONTAL);
             btns.setPadding(0, Ui.dp(this, 10), 0, 0);
-            TextView submit = Ui.button(this, "提交答案", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
+            TextView submit = Ui.button(this, "保存答案", Ui.PRIMARY, 0xFF3F8F00, Ui.ON_PRIMARY);
             btns.addView(submit);
             TextView voice = Ui.button(this, "语音作答", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
             LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -433,80 +607,89 @@ public class ExamActivity extends Activity {
             btns.addView(voice, vlp);
             card.addView(btns);
             submit.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { submitFill(fq, fpoints, feedback, actions); }
+                public void onClick(View v) { submitFill(fq, fpointsOf(), feedback, actions); }
             });
             voice.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { askVoice(); }
             });
-            TextView skip = Ui.text(this, "不会，看答案（得 0 分）", 13, Ui.PRIMARY, true);
-            skip.setPadding(0, Ui.dp(this, 12), 0, 0);
-            skip.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (done[cur]) return;
-                    commitAnswer(fq, fpoints, 0, "未作答", feedback, actions);
-                }
-            });
-            card.addView(skip);
         }
+        if (done[cur]) {
+            if (answers[cur] != null && answers[cur].length() > 0) {
+                feedback.setText(isChoice ? ("已选择 " + answers[cur] + "，交卷后统一判分。") : "已记录答案，交卷后统一显示得分、参考答案与解析。");
+                feedback.setTextColor(Ui.PRIMARY);
+            }
+            showNextActions(actions, fq);
+        }
+        TextView skip = Ui.text(this, "跳过本题（交卷前可回来补答）", 13, Ui.PRIMARY, true);
+        skip.setPadding(0, Ui.dp(this, 12), 0, 0);
+        skip.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (finished) return;
+                if (cur + 1 >= qs.size()) { toast("已是最后一题，可点右上角「交卷」"); return; }
+                cur++;
+                if (saveMode) saveProgress();
+                renderExam();
+            }
+        });
         card.addView(feedback);
         card.addView(actions);
+        card.addView(skip);
         return card;
     }
 
-    private void submitFill(JSONObject q, int points, TextView feedback, LinearLayout actions) {
-        if (done[cur] || currentEdit == null) return;
-        String in = currentEdit.getText().toString();
-        if (Score.norm(in).isEmpty()) { toast("请先输入或说出答案关键词"); return; }
-        int[] r = Score.fillScore(q, in, points);
-        String extra = r[2] > 1 ? "（关键词命中 " + r[1] + "/" + r[2] + "）" : (r[0] >= points ? "（关键词命中）" : "");
-        commitAnswer(q, points, r[0], extra, feedback, actions);
-    }
+    private int fpointsOf() { return pts.get(cur); }
 
-    private void commitAnswer(JSONObject q, int points, int sc, String how, TextView feedback, LinearLayout actions) {
-        if (done[cur]) return;
-        done[cur] = true;
-        scores[cur] = sc;
-        totalScore += sc;
-        stopSpeech();
-        if (currentEdit != null) currentEdit.setEnabled(false);
-        String kw = "";
-        JSONArray kws = q.optJSONArray("keywords");
-        if (kws != null) {
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < kws.length(); i++) {
-                if (i > 0) sb.append(" / ");
-                sb.append(kws.optString(i, ""));
-            }
-            kw = sb.toString();
-        }
-        String line = (sc >= points ? "✓ " : (sc > 0 ? "◐ " : "✗ ")) + "得分 " + sc + "/" + points + " 分　" + how
-                + "\n参考答案：" + q.optString("answerText", "")
-                + (kw.length() > 0 ? "\n答案关键词：" + kw : "")
-                + "\n" + q.optString("explain", "");
-        feedback.setText(line);
-        feedback.setTextColor(sc >= points ? Ui.SUCCESS : (sc > 0 ? 0xFF9A6700 : Ui.ERROR));
+    private void showNextActions(final LinearLayout actions, final JSONObject q) {
         actions.removeAllViews();
-        TextView next = Ui.button(this, cur + 1 >= qs.size() ? "交卷 · 查看成绩" : "下一题", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
+        TextView next = Ui.button(this, cur + 1 >= qs.size() ? "交卷 · 查看成绩" : "下一题", Ui.PRIMARY, 0xFF3F8F00, Ui.ON_PRIMARY);
         next.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (cur + 1 >= qs.size()) {
-                    finishExam(false);
+                    confirmFinish();
                 } else {
                     cur++;
+                    if (saveMode) saveProgress();
                     renderExam();
                 }
             }
         });
         actions.addView(next);
-        if (cur + 1 < qs.size()) {
-            TextView listBtn = Ui.button(this, "题号", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = Ui.dp(this, 8);
-            actions.addView(listBtn, lp);
-            listBtn.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { showJump(); }
-            });
-        }
+        TextView listBtn = Ui.button(this, "题号", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = Ui.dp(this, 8);
+        actions.addView(listBtn, lp);
+        listBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { showJump(); }
+        });
+    }
+
+    private void submitFill(JSONObject q, int points, TextView feedback, LinearLayout actions) {
+        if (finished || currentEdit == null) return;
+        String in = currentEdit.getText().toString();
+        if (Score.norm(in).isEmpty()) { toast("请先输入或说出答案关键词"); return; }
+        answers[cur] = in;
+        done[cur] = true;
+        int[] r = Score.fillScore(q, in, points);
+        scores[cur] = r[0];
+        feedback.setText("已记录答案，交卷后统一显示得分、参考答案与解析。");
+        feedback.setTextColor(Ui.PRIMARY);
+        if (saveMode) saveProgress();
+        showNextActions(actions, q);
+    }
+
+    private void confirmFinish() {
+        if (qs.isEmpty() || finished) return;
+        int unanswered = 0;
+        for (boolean b : done) if (!b) unanswered++;
+        String msg = unanswered > 0
+                ? "还有 " + unanswered + " 题未作答，未答按 0 分计。确认交卷？"
+                : "确认交卷？交卷后将显示成绩、参考答案与解析。";
+        new AlertDialog.Builder(this).setTitle("交卷")
+                .setMessage(msg)
+                .setPositiveButton("确认交卷", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { finishExam(false); }
+                })
+                .setNegativeButton("继续答题", null).show();
     }
 
     private void finishExam(boolean timeUp) {
@@ -515,6 +698,9 @@ public class ExamActivity extends Activity {
         stopTimer();
         stopSpeech();
         if (qs.isEmpty()) { showPicker(); return; }
+        clearProgress();
+        totalScore = 0;
+        if (scores != null) for (int v : scores) totalScore += v;
         int total = 0;
         for (int p : pts) total += p;
         int pct = total > 0 ? (int) Math.round(totalScore * 100.0 / total) : 0;
@@ -544,7 +730,8 @@ public class ExamActivity extends Activity {
             LinearLayout card = Ui.card(this);
             TextView head = Ui.text(this, (i + 1) + ". " + (s >= p ? "✓" : (s > 0 ? "◐" : "✗")) + " " + s + "/" + p + " 分 · " + q.optString("topic", ""), 13, s >= p ? Ui.SUCCESS : (s > 0 ? 0xFF9A6700 : Ui.ERROR), true);
             card.addView(head);
-            TextView body = Ui.text(this, q.optString("q", "") + "\n参考答案：" + q.optString("answerText", "") + "\n" + q.optString("explain", ""), 13, Ui.ON_SURFACE_VARIANT, false);
+            String mine = answers != null && answers[i] != null && answers[i].length() > 0 ? answers[i] : "未作答";
+            TextView body = Ui.text(this, q.optString("q", "") + "\n你的答案：" + mine + "\n参考答案：" + q.optString("answerText", "") + "\n" + q.optString("explain", ""), 13, Ui.ON_SURFACE_VARIANT, false);
             body.setLineSpacing(Ui.dp(this, 2), 1.05f);
             body.setPadding(0, Ui.dp(this, 6), 0, 0);
             card.addView(body);
@@ -556,7 +743,7 @@ public class ExamActivity extends Activity {
         btns.setOrientation(LinearLayout.HORIZONTAL);
         btns.setPadding(0, Ui.dp(this, 14), 0, 0);
         TextView again = Ui.button(this, "重做本卷", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
-        again.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startPaper(paper); } });
+        again.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startPaper(paper, true); } });
         btns.addView(again);
         TextView back = Ui.button(this, "返回选卷", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -572,7 +759,7 @@ public class ExamActivity extends Activity {
         final String[] items = new String[qs.size()];
         for (int i = 0; i < qs.size(); i++) {
             JSONObject q = qs.get(i);
-            items[i] = "第 " + (i + 1) + " 题 · " + q.optString("topic", "") + (done[i] ? "  ✓" : "");
+            items[i] = "第 " + (i + 1) + " 题 · " + q.optString("topic", "") + (done[i] ? "  · 已答" : "  · 未答");
         }
         new AlertDialog.Builder(this).setTitle("跳到题目")
                 .setItems(items, new DialogInterface.OnClickListener() {
@@ -584,12 +771,33 @@ public class ExamActivity extends Activity {
     }
 
     private void confirmQuit() {
-        new AlertDialog.Builder(this).setTitle("退出考试？")
-                .setMessage("当前已答 " + answeredCount() + " 题，退出后本次作答不会保存。")
-                .setPositiveButton("退出考试", new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface d, int w) { running = false; stopTimer(); stopSpeech(); showPicker(); }
-                })
-                .setNegativeButton("继续答题", null).show();
+        if (running && saveMode) {
+            new AlertDialog.Builder(this).setTitle("退出考试？")
+                    .setMessage("当前已答 " + answeredCount() + " 题。已开启进度保存，退出后可在选卷页「继续上次考试」接着做。")
+                    .setPositiveButton("保存并退出", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface d, int w) {
+                            saveProgress();
+                            running = false; stopTimer(); stopSpeech(); showPicker();
+                        }
+                    })
+                    .setNeutralButton("不保存退出", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface d, int w) {
+                            saveMode = false; clearProgress();
+                            running = false; stopTimer(); stopSpeech(); showPicker();
+                        }
+                    })
+                    .setNegativeButton("继续答题", null).show();
+        } else {
+            new AlertDialog.Builder(this).setTitle("退出考试？")
+                    .setMessage("当前已答 " + answeredCount() + " 题。本场未开启进度保存，退出后本次作答不会保留。")
+                    .setPositiveButton("退出考试", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface d, int w) {
+                            clearProgress();
+                            running = false; stopTimer(); stopSpeech(); showPicker();
+                        }
+                    })
+                    .setNegativeButton("继续答题", null).show();
+        }
     }
 
     private int answeredCount() {
@@ -687,6 +895,7 @@ public class ExamActivity extends Activity {
     protected void onPause() {
         super.onPause();
         Updater.onPause(this);
+        if (running && saveMode) saveProgress();
         stopTimer();
         stopSpeech();
     }
