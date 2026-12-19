@@ -1,9 +1,9 @@
 {
-  "versionCode": 17,
-  "versionName": "3.1",
+  "versionCode": 18,
+  "versionName": "3.2",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "size": 1494545,
-  "sha256": "cff8f70ba17082182989c7f88a6d56418e5e0045d7ce50a1dae84976bcc3724a",
-  "notes": "v3.1 更新：\\n• 界面全面改为 Material 3：M3 绿色调色板、16dp 圆角卡片、药丸按钮+水波纹、24dp Material 矢量图标（替代 emoji，对齐统一）、M3 底部导航（选中胶囊指示器）、首页学习路径重做；\\n• 视频/PPT/完成页的猫头鹰换成透明通道 G 图标；\\n• 课时视频补全开始：7 上 19 个课时已上线（每节一个视频 + 对应 PPT），连同 6 个精选课时、6 节全书复习课、4 个旧版短视频；其余册分批上线；\\n• 保留：交卷后看答案、考试进度保存/续做、视频内互动答题、更新通知/断点续传、5 秒检查、R8+密钥 native 化。"
+  "size": 1498641,
+  "sha256": "59c592155942722c37c33dbc988204ac97ed2b36ba4668085c874234e92ab51e",
+  "notes": "v3.2 更新：\\n• 新增：做题时禁止截图/录屏（题库、考试、视频互动题启用 FLAG_SECURE）；\\n• 新增：Root 检测与强制禁止——检测 su/Magisk/SuperSU/KingRoot/root 管理包/test-keys 等，发现 Root 后整个应用不可用（不可取消的拦截页 + 仅可退出），且 Root 设备拒绝解密题库；\\n• 界面全面 Material 3：M3 绿色调色板、圆角卡片、药丸按钮+水波纹、24dp Material 矢量图标（替代 emoji，对齐统一）、M3 底部导航、首页学习路径重做；\\n• 视频/PPT/完成页的猫头鹰换成透明通道 G 图标；\\n• 7 上 19 个课时视频（每节一个 + PPT）已上线，另有 6 个精选课时、6 节全书复习课、4 个旧版短视频；其余册分批上线；\\n• 安全：关闭 allowBackup 与明文流量；保留 R8 混淆+密钥 native 化、5 秒更新检查、更新通知/断点续传、交卷后看答案、考试进度保存。"
 }
