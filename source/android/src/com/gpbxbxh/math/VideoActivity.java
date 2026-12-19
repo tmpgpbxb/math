@@ -1,160 +1,272 @@
 package com.gpbxbxh.math;
 
 import android.app.Activity;
+import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
+import android.graphics.Color;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
+import android.text.TextUtils;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.widget.VideoView;
 
-import java.io.File;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/** Video lesson player: local cache, download progress, seek bar, speed, fullscreen. */
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Lesson player (v3.0, Duolingo-style):
+ *  - streams immediately (cached copy used when present), remembers position;
+ *  - chapters (知识讲解 / 例题精讲 / 互动 / 课后练习 / 小结) + -10s/+10s + speed + fullscreen;
+ *  - interactive quizzes pause the video at their timestamp, give instant feedback and +XP;
+ *  - completion marks the lesson done (+XP) and updates the learning path;
+ *  - PPT download (system DownloadManager) and optional offline video cache.
+ */
 public class VideoActivity extends Activity {
-    private VideoView videoView;
-    private TextView status;
-    private TextView playBtn;
-    private TextView timeLabel;
-    private TextView speedBtn;
-    private TextView sizeLabel;
-    private SeekBar seekBar;
-    private ProgressBar progressBar;
-    private LinearLayout loadingBox;
-    private MediaPlayer player;
-    private final Handler ui = new Handler(Looper.getMainLooper());
-    private boolean dragging = false;
-    private boolean landscape = false;
+    private static final String PREFS = "gpbxb_prefs";
     private final float[] speeds = {1.0f, 1.25f, 1.5f, 2.0f};
     private int speedIndex = 0;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+
+    private FrameLayout root;
+    private LinearLayout mainCol, infoBox;
+    private VideoView videoView;
+    private MediaPlayer player;
+    private FrameLayout stage;
+    private LinearLayout loadingBox;
+    private TextView statusTxt, sizeLabel, bigPlay, timeLabel, speedBtn, chapterLabel, cacheBtn, pptBtn;
+    private ProgressBar loadingBar;
+    private SeekBar seekBar;
+    private LinearLayout chapterRow, quizRow;
+    private ScrollView quizOverlay, doneOverlay;
+    private LinearLayout quizCol, quizOptions, doneCol;
+    private TextView quizTag, quizQ, quizFeedback, quizContinue, quizFeedback2;
+
+    private JSONObject lesson;
+    private JSONArray quizzes, sections;
+    private String lessonId = "", title = "课时视频", url = "", ppt = "", grade = "";
+    private final List<Integer> answered = new ArrayList<Integer>();
+    private final List<Integer> handled = new ArrayList<Integer>();
+    private int quizIndex = -1;
+    private boolean dragging = false, landscape = false, prepared = false, quizActive = false, doneShown = false;
+    private int duration = 0;
+    private boolean firstCompletion = false;
+    private long lastSave = 0;
+    private String dlRel = null;
     private BroadcastReceiver dlReceiver;
     private boolean dlRegistered = false;
-    private String dlRel = null;
 
-    private final Runnable ticker = new Runnable() {
-        public void run() {
-            if (videoView != null && !dragging) {
-                int pos = videoView.getCurrentPosition();
-                int dur = videoView.getDuration();
-                if (dur > 0) {
-                    seekBar.setMax(dur);
-                    seekBar.setProgress(pos);
-                    timeLabel.setText(fmt(pos) + " / " + fmt(dur));
-                }
-                playBtn.setText(videoView.isPlaying() ? "❚❚" : "▶");
-            }
-            ui.postDelayed(this, 500);
-        }
-    };
+    private SharedPreferences prefs() { return getSharedPreferences(PREFS, Context.MODE_PRIVATE); }
+
+    private static String todayKey() {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        return String.format("%04d%02d%02d", c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH) + 1, c.get(java.util.Calendar.DAY_OF_MONTH));
+    }
 
     private static String fmt(int ms) {
+        if (ms < 0) ms = 0;
         int s = ms / 1000;
         return String.format("%02d:%02d", s / 60, s % 60);
     }
 
-    private static String mb(long bytes) {
-        return String.format("%.1f MB", bytes / 1048576.0);
-    }
+    private void toast(String s) { try { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {} }
+
+    private final Runnable ticker = new Runnable() {
+        public void run() {
+            if (videoView != null && prepared) {
+                int pos = videoView.getCurrentPosition();
+                int dur = videoView.getDuration();
+                if (dur > 0 && duration <= 0) duration = dur;
+                if (!dragging && dur > 0) {
+                    seekBar.setMax(dur);
+                    seekBar.setProgress(pos);
+                    timeLabel.setText(fmt(pos) + " / " + fmt(dur));
+                }
+                bigPlay.setVisibility(videoView.isPlaying() || quizActive || doneShown ? View.GONE : View.VISIBLE);
+                if (chapterLabel != null && sections != null) {
+                    String cur = "";
+                    for (int i = 0; i < sections.length(); i++) {
+                        JSONObject s = sections.optJSONObject(i);
+                        if (s != null && pos >= (int) (s.optDouble("t", 0) * 1000)) cur = s.optString("title", "");
+                    }
+                    if (cur.length() > 0 && !cur.equals(chapterLabel.getText().toString())) chapterLabel.setText(cur);
+                    highlightChapter(pos);
+                }
+                // interactive quizzes: pause when reaching their timestamp
+                if (!quizActive && !doneShown && quizzes != null && videoView.isPlaying()) {
+                    for (int i = 0; i < quizzes.length(); i++) {
+                        if (answered.contains(i) || handled.contains(i)) continue;
+                        int t = (int) (quizzes.optJSONObject(i).optDouble("t", 0) * 1000);
+                        if (pos >= t && pos < t + 1800) {
+                            showQuiz(i);
+                            break;
+                        }
+                    }
+                }
+                long now = System.currentTimeMillis();
+                if (now - lastSave > 3000 && !quizActive && !doneShown) {
+                    lastSave = now;
+                    if (pos > 2000 && pos < dur - 2000) prefs().edit().putInt("vpos_" + lessonId, pos).apply();
+                }
+            }
+            ui.postDelayed(this, 250);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        final String title = getIntent().getStringExtra("title");
-        final String url = getIntent().getStringExtra("url");
+        title = getIntent().getStringExtra("title") == null ? "课时视频" : getIntent().getStringExtra("title");
+        url = getIntent().getStringExtra("url") == null ? "" : getIntent().getStringExtra("url");
+        lessonId = getIntent().getStringExtra("id") == null ? "" : getIntent().getStringExtra("id");
+        String lj = getIntent().getStringExtra("lesson");
+        if (lj != null) {
+            try {
+                lesson = new JSONObject(lj);
+                title = lesson.optString("title", title);
+                String u = lesson.optString("url", "");
+                if (u.length() > 0 && !u.startsWith("http")) url = MainActivity.BASE + u;
+                ppt = lesson.optString("ppt", "");
+                grade = lesson.optString("grade", "");
+                quizzes = lesson.optJSONArray("quizzes");
+                sections = lesson.optJSONArray("sections");
+                if (lessonId.length() == 0) lessonId = lesson.optString("id", "");
+            } catch (Exception ignored) {}
+        }
+        if (url.startsWith("videos/") || url.startsWith("pptx/")) url = MainActivity.BASE + url;
+        try { answeredFromPrefs(); } catch (Exception ignored) {}
 
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0B0F14);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Ui.SURFACE);
+        mainCol = new LinearLayout(this);
+        mainCol.setOrientation(LinearLayout.VERTICAL);
+        mainCol.setBackgroundColor(Ui.SURFACE);
 
+        // ---------------- top bar ----------------
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 12), Ui.dp(this, 8));
-        bar.setBackgroundColor(0xFF121821);
-        TextView back = Ui.text(this, "←", 22, 0xFFE6EAF2, true);
-        back.setPadding(0, 0, Ui.dp(this, 10), 0);
+        bar.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
+        bar.setBackgroundColor(Ui.SURFACE);
+        TextView back = Ui.text(this, "←", 24, Ui.ON_SURFACE, true);
+        back.setPadding(Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 10), Ui.dp(this, 2));
         back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { finish(); } });
         bar.addView(back);
-        bar.addView(Ui.text(this, title == null ? "教学视频" : title, 15, 0xFFE6EAF2, true));
-        View sp = new View(this);
-        bar.addView(sp, new LinearLayout.LayoutParams(0, 1, 1));
-        TextView full = Ui.text(this, "全屏", 13, 0xFF9EC6FF, true);
-        full.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 6), 0);
-        full.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { toggleOrientation(); }
-        });
+        TextView titleTv = Ui.text(this, title, 16, Ui.ON_SURFACE, true);
+        titleTv.setSingleLine(true);
+        titleTv.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        bar.addView(titleTv, tlp);
+        if (ppt != null && ppt.length() > 0) {
+            pptBtn = Ui.text(this, "PPT ⬇", 13, Ui.PRIMARY_DARK, true);
+            pptBtn.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 14, this));
+            pptBtn.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+            pptBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { downloadPpt(); } });
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            plp.leftMargin = Ui.dp(this, 6);
+            bar.addView(pptBtn, plp);
+        }
+        TextView full = Ui.text(this, "全屏", 13, Ui.ON_SURFACE_VARIANT, true);
+        full.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 6), Ui.dp(this, 5));
+        full.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleOrientation(); } });
         bar.addView(full);
-        TextView open = Ui.text(this, "浏览器", 13, 0xFF9EC6FF, true);
-        open.setPadding(Ui.dp(this, 10), 0, 0, 0);
-        open.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
-                catch (Exception e) { toast("没有可用的浏览器"); }
-            }
-        });
-        bar.addView(open);
-        root.addView(bar, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        mainCol.addView(bar);
 
-        FrameLayout stage = new FrameLayout(this);
+        // ---------------- video stage ----------------
+        stage = new FrameLayout(this);
         stage.setBackgroundColor(0xFF000000);
         videoView = new VideoView(this);
         stage.addView(videoView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        videoView.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { togglePlay(); }
+        });
+
         loadingBox = new LinearLayout(this);
         loadingBox.setOrientation(LinearLayout.VERTICAL);
         loadingBox.setGravity(Gravity.CENTER);
         loadingBox.setBackgroundColor(0xCC000000);
-        status = Ui.text(this, "正在准备视频…", 14, 0xFFE6EAF2, false);
-        status.setGravity(Gravity.CENTER);
-        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        progressBar.setMax(100);
-        progressBar.setProgress(0);
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(Ui.dp(this, 220), Ui.dp(this, 8));
-        plp.topMargin = Ui.dp(this, 14);
-        sizeLabel = Ui.text(this, "", 12, 0xFFB7C0CC, false);
+        statusTxt = Ui.text(this, "正在准备视频…", 14, 0xFFFFFFFF, false);
+        statusTxt.setGravity(Gravity.CENTER);
+        loadingBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        loadingBar.setMax(100);
+        loadingBar.setProgress(0);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(Ui.dp(this, 200), Ui.dp(this, 8));
+        plp.topMargin = Ui.dp(this, 12);
+        sizeLabel = Ui.text(this, "", 12, 0xFFCCCCCC, false);
         sizeLabel.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = Ui.dp(this, 10);
-        loadingBox.addView(status);
-        loadingBox.addView(progressBar, plp);
-        loadingBox.addView(sizeLabel, slp);
+        loadingBox.addView(statusTxt);
+        loadingBox.addView(loadingBar, plp);
+        loadingBox.addView(sizeLabel);
         stage.addView(loadingBox, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        root.addView(stage, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
+        // chapter label pill
+        chapterLabel = Ui.text(this, "", 12, 0xFFFFFFFF, true);
+        chapterLabel.setBackgroundDrawable(Ui.round(0xCC000000, 12, this));
+        chapterLabel.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        clp.leftMargin = Ui.dp(this, 12);
+        clp.topMargin = Ui.dp(this, 10);
+        stage.addView(chapterLabel, clp);
+
+        // big play button
+        bigPlay = Ui.text(this, "▶", 34, 0xFFFFFFFF, true);
+        bigPlay.setGravity(Gravity.CENTER);
+        bigPlay.setBackgroundDrawable(Ui.round(0x99000000, 44, this));
+        bigPlay.setLayoutParams(new FrameLayout.LayoutParams(Ui.dp(this, 78), Ui.dp(this, 78), Gravity.CENTER));
+        bigPlay.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { togglePlay(); } });
+        stage.addView(bigPlay);
+        mainCol.addView(stage);
+        applyLayout();
+
+        // ---------------- controls ----------------
         LinearLayout controls = new LinearLayout(this);
         controls.setOrientation(LinearLayout.VERTICAL);
-        controls.setBackgroundColor(0xFF121821);
-        controls.setPadding(Ui.dp(this, 12), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 8));
+        controls.setBackgroundColor(Ui.SURFACE);
+        controls.setPadding(Ui.dp(this, 12), Ui.dp(this, 4), Ui.dp(this, 12), Ui.dp(this, 6));
 
         seekBar = new SeekBar(this);
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
-                if (fromUser) timeLabel.setText(fmt(progress) + " / " + fmt(videoView.getDuration()));
+                if (fromUser) timeLabel.setText(fmt(progress) + " / " + fmt(duration));
             }
             public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
             public void onStopTrackingTouch(SeekBar sb) {
                 dragging = false;
                 videoView.seekTo(sb.getProgress());
-                if (videoView.isPlaying()) videoView.start();
+                if (videoView.isPlaying()) { videoView.start(); applySpeed(); }
             }
         });
         controls.addView(seekBar, new LinearLayout.LayoutParams(
@@ -163,22 +275,28 @@ public class VideoActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        playBtn = Ui.text(this, "▶", 20, 0xFFE6EAF2, true);
-        playBtn.setGravity(Gravity.CENTER);
-        playBtn.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), Ui.dp(this, 10), Ui.dp(this, 6));
-        playBtn.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if (videoView.isPlaying()) { videoView.pause(); playBtn.setText("▶"); }
-                else { videoView.start(); applySpeed(); playBtn.setText("❚❚"); }
-            }
+        TextView play = Ui.text(this, "▶/❚❚", 16, Ui.ON_SURFACE, true);
+        play.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 6));
+        play.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { togglePlay(); } });
+        row.addView(play);
+        TextView minus = Ui.text(this, "-10s", 12, Ui.ON_SURFACE_VARIANT, true);
+        minus.setPadding(Ui.dp(this, 7), Ui.dp(this, 6), Ui.dp(this, 7), Ui.dp(this, 6));
+        minus.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { seekBy(-10000); }
         });
-        row.addView(playBtn);
-        timeLabel = Ui.text(this, "00:00 / 00:00", 12, 0xFFB7C0CC, false);
+        row.addView(minus);
+        TextView plus = Ui.text(this, "+10s", 12, Ui.ON_SURFACE_VARIANT, true);
+        plus.setPadding(Ui.dp(this, 7), Ui.dp(this, 6), Ui.dp(this, 7), Ui.dp(this, 6));
+        plus.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { seekBy(10000); }
+        });
+        row.addView(plus);
+        timeLabel = Ui.text(this, "00:00 / 00:00", 11.5f, Ui.ON_SURFACE_VARIANT, false);
         row.addView(timeLabel);
-        View sp2 = new View(this);
-        row.addView(sp2, new LinearLayout.LayoutParams(0, 1, 1f));
-        speedBtn = Ui.text(this, "1.0x", 13, 0xFF9EC6FF, true);
-        speedBtn.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), Ui.dp(this, 10), Ui.dp(this, 6));
+        View sp = new View(this);
+        row.addView(sp, new LinearLayout.LayoutParams(0, 1, 1f));
+        speedBtn = Ui.text(this, "1.0x", 12, Ui.BLUE, true);
+        speedBtn.setPadding(Ui.dp(this, 7), Ui.dp(this, 6), Ui.dp(this, 7), Ui.dp(this, 6));
         speedBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 speedIndex = (speedIndex + 1) % speeds.length;
@@ -187,58 +305,453 @@ public class VideoActivity extends Activity {
             }
         });
         row.addView(speedBtn);
+        cacheBtn = Ui.text(this, "缓存", 12, Ui.PRIMARY_DARK, true);
+        cacheBtn.setPadding(Ui.dp(this, 7), Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 6));
+        cacheBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cacheVideo(); } });
+        row.addView(cacheBtn);
         controls.addView(row);
-        root.addView(controls, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        // chapter chips
+        chapterRow = new LinearLayout(this);
+        chapterRow.setOrientation(LinearLayout.HORIZONTAL);
+        HorizontalScrollView chs = new HorizontalScrollView(this);
+        chs.setHorizontalScrollBarEnabled(false);
+        chs.addView(chapterRow);
+        chapterRow.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 2));
+        controls.addView(chs);
+        buildChapterChips();
+
+        // quiz chips
+        quizRow = new LinearLayout(this);
+        quizRow.setOrientation(LinearLayout.HORIZONTAL);
+        HorizontalScrollView qhs = new HorizontalScrollView(this);
+        qhs.setHorizontalScrollBarEnabled(false);
+        qhs.addView(quizRow);
+        qhs.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 2));
+        controls.addView(qhs);
+        buildQuizChips();
+        mainCol.addView(controls);
+
+        // info box
+        infoBox = new LinearLayout(this);
+        infoBox.setOrientation(LinearLayout.VERTICAL);
+        infoBox.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 16), Ui.dp(this, 22));
+        if (lesson != null) {
+            infoBox.addView(Ui.text(this, grade + " · " + lesson.optString("chapter", ""), 12.5f, Ui.ON_SURFACE_VARIANT, true));
+            TextView sub = Ui.text(this, lesson.optString("subtitle", ""), 17, Ui.ON_SURFACE, true);
+            sub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
+            infoBox.addView(sub);
+            TextView desc = Ui.text(this, lesson.optString("desc", "") + "\n看完视频后可以在学习路径看到完成标记；答对互动题额外 +5 XP。", 12.5f, Ui.ON_SURFACE_VARIANT, false);
+            desc.setLineSpacing(Ui.dp(this, 2), 1.05f);
+            infoBox.addView(desc);
+            LinearLayout acts = new LinearLayout(this);
+            acts.setOrientation(LinearLayout.HORIZONTAL);
+            acts.setPadding(0, Ui.dp(this, 10), 0, 0);
+            if (ppt != null && ppt.length() > 0) {
+                TextView dl = Ui.button(this, "下载本节 PPT", Ui.PRIMARY, 0xFF3F8F00, Ui.ON_PRIMARY);
+                dl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                dl.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { downloadPpt(); } });
+                acts.addView(dl);
+            }
+            TextView tips = Ui.text(this, "看视频时遇到互动题会自动暂停，答完继续播放", 11.5f, Ui.ON_SURFACE_VARIANT, false);
+            tips.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), 0, 0);
+            acts.addView(tips);
+            infoBox.addView(acts);
+        }
+        mainCol.addView(infoBox);
+        root.addView(mainCol, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        // ---------------- quiz overlay (full screen) ----------------
+        quizOverlay = new ScrollView(this);
+        quizOverlay.setBackgroundColor(Ui.SURFACE);
+        quizOverlay.setVisibility(View.GONE);
+        quizCol = new LinearLayout(this);
+        quizCol.setOrientation(LinearLayout.VERTICAL);
+        quizCol.setPadding(Ui.dp(this, 20), Ui.dp(this, 28), Ui.dp(this, 20), Ui.dp(this, 28));
+        quizTag = Ui.text(this, "互动题 · 答对 +5 XP", 13, Ui.BLUE_T, true);
+        quizTag.setBackgroundDrawable(Ui.round(Ui.SECONDARY_CONTAINER, 14, this));
+        quizTag.setPadding(Ui.dp(this, 12), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 6));
+        quizCol.addView(quizTag);
+        quizQ = Ui.text(this, "", 24, Ui.ON_SURFACE, true);
+        quizQ.setLineSpacing(Ui.dp(this, 3), 1.08f);
+        quizQ.setPadding(0, Ui.dp(this, 18), 0, Ui.dp(this, 14));
+        quizCol.addView(quizQ);
+        quizOptions = new LinearLayout(this);
+        quizOptions.setOrientation(LinearLayout.VERTICAL);
+        quizCol.addView(quizOptions);
+        quizFeedback2 = Ui.text(this, "", 14, Ui.ON_SURFACE, false);
+        quizFeedback2.setVisibility(View.GONE);
+        quizFeedback2.setPadding(Ui.dp(this, 4), Ui.dp(this, 14), Ui.dp(this, 4), 0);
+        quizFeedback2.setLineSpacing(Ui.dp(this, 2), 1.06f);
+        quizCol.addView(quizFeedback2);
+        quizContinue = Ui.button(this, "继续观看", Ui.PRIMARY, 0xFF3F8F00, Ui.ON_PRIMARY);
+        quizContinue.setVisibility(View.GONE);
+        quizContinue.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { closeQuiz(true); } });
+        LinearLayout.LayoutParams qclp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        qclp.topMargin = Ui.dp(this, 16);
+        quizCol.addView(quizContinue, qclp);
+        TextView skip = Ui.text(this, "先跳过这题，继续看视频", 13, Ui.ON_SURFACE_VARIANT, true);
+        skip.setPadding(0, Ui.dp(this, 16), 0, 0);
+        skip.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { closeQuiz(true); } });
+        quizCol.addView(skip);
+        quizOverlay.addView(quizCol);
+        root.addView(quizOverlay, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        // ---------------- completion overlay ----------------
+        doneOverlay = new ScrollView(this);
+        doneOverlay.setBackgroundColor(Ui.SURFACE);
+        doneOverlay.setVisibility(View.GONE);
+        doneCol = new LinearLayout(this);
+        doneCol.setOrientation(LinearLayout.VERTICAL);
+        doneCol.setGravity(Gravity.CENTER_HORIZONTAL);
+        doneCol.setPadding(Ui.dp(this, 24), Ui.dp(this, 70), Ui.dp(this, 24), Ui.dp(this, 28));
+        root.addView(doneOverlay, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         setContentView(root);
 
+        // ---------------- player wiring ----------------
         videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
             public void onPrepared(MediaPlayer mp) {
                 player = mp;
+                prepared = true;
+                duration = videoView.getDuration();
                 loadingBox.setVisibility(View.GONE);
                 applySpeed();
+                int pos = prefs().getInt("vpos_" + lessonId, 0);
+                if (pos > 3000 && pos < duration - 5000) {
+                    videoView.seekTo(pos);
+                    toast("已从上次位置继续播放（" + fmt(pos) + "）");
+                }
                 videoView.start();
                 ui.removeCallbacks(ticker);
                 ui.post(ticker);
             }
         });
         videoView.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-            public void onCompletion(MediaPlayer mp) { playBtn.setText("▶"); }
+            public void onCompletion(MediaPlayer mp) {
+                bigPlay.setVisibility(View.VISIBLE);
+                markDone();
+            }
         });
         videoView.setOnErrorListener(new MediaPlayer.OnErrorListener() {
             public boolean onError(MediaPlayer mp, int what, int extra) {
                 loadingBox.setVisibility(View.VISIBLE);
-                progressBar.setVisibility(View.GONE);
-                status.setText("播放出错（" + what + "/" + extra + "），可点右上角用浏览器打开");
+                loadingBar.setVisibility(View.GONE);
+                statusTxt.setText("播放出错（" + what + "/" + extra + "）\n可点「缓存」重试，或检查网络");
                 sizeLabel.setText("");
                 return true;
             }
         });
 
-        if (url == null || url.length() == 0) { status.setText("视频地址为空"); return; }
-        final File target = Store.local(this, "videos", url);
-        if (Store.has(target)) {
-            sizeLabel.setText("已缓存 " + mb(target.length()));
-            startPlay(target);
+        if (url == null || url.length() == 0) {
+            statusTxt.setText("视频地址为空");
             return;
         }
         final String rel = url.startsWith(MainActivity.BASE) ? url.substring(MainActivity.BASE.length()) : url;
         dlRel = rel;
-        registerDlReceiver(target);
-        if (DownloadService.isDownloading(rel)) {
-            progressBar.setProgress(Math.max(0, DownloadService.percent));
-            status.setText("正在后台下载并缓存视频… " + Math.max(0, DownloadService.percent) + "%（可退出应用）");
-            sizeLabel.setText(DownloadService.totalBytes > 0
-                    ? mb(DownloadService.doneBytes) + " / " + mb(DownloadService.totalBytes)
-                    : mb(DownloadService.doneBytes));
+        registerDlReceiver();
+        final File cached = Store.local(this, "videos", url);
+        if (Store.has(cached)) {
+            loadingBox.setVisibility(View.GONE);
+            cacheBtn.setText("已缓存");
+            startPlay(cached.getAbsolutePath());
         } else {
-            status.setText("已转入后台下载并缓存视频（可退出应用，完成后自动播放）…");
-            DownloadService.start(this, new String[]{rel}, new String[]{"videos"}, new String[]{title == null ? "教学视频" : title});
+            // stream immediately; offline caching is optional (缓存 button)
+            statusTxt.setText("正在加载视频…");
+            loadingBar.setVisibility(View.GONE);
+            videoView.setVideoURI(Uri.parse(url));
+            if (DownloadService.isDownloading(rel)) {
+                cacheBtn.setText("缓存中 " + Math.max(0, DownloadService.percent) + "%");
+            }
         }
     }
 
-    private void registerDlReceiver(final File target) {
+    private void answeredFromPrefs() {
+        String s = prefs().getString("quiz_" + lessonId, "");
+        if (s == null || s.length() == 0) return;
+        for (String p : s.split(",")) {
+            try { answered.add(Integer.parseInt(p.trim())); } catch (Exception ignored) {}
+        }
+    }
+
+    private void saveAnswered() {
+        StringBuilder sb = new StringBuilder();
+        for (int i : answered) { if (sb.length() > 0) sb.append(","); sb.append(i); }
+        prefs().edit().putString("quiz_" + lessonId, sb.toString()).apply();
+    }
+
+    private void applyLayout() {
+        if (stage == null) return;
+        int sw = getResources().getDisplayMetrics().widthPixels;
+        int sh = getResources().getDisplayMetrics().heightPixels;
+        int h = landscape ? (int) (sh * 0.62) : (int) (sw * 9 / 16.0);
+        ViewGroup.LayoutParams lp = stage.getLayoutParams();
+        lp.height = h;
+        stage.setLayoutParams(lp);
+        if (infoBox != null) infoBox.setVisibility(landscape ? View.GONE : View.VISIBLE);
+    }
+
+    private void startPlay(String path) {
+        try {
+            loadingBox.setVisibility(View.VISIBLE);
+            loadingBar.setVisibility(View.GONE);
+            statusTxt.setText("正在加载视频…");
+            videoView.setVideoPath(path);
+        } catch (Exception e) {
+            statusTxt.setText("播放失败：" + e.getMessage());
+        }
+    }
+
+    private void togglePlay() {
+        if (!prepared || quizActive || doneShown) return;
+        if (videoView.isPlaying()) { videoView.pause(); bigPlay.setVisibility(View.VISIBLE); }
+        else { videoView.start(); applySpeed(); bigPlay.setVisibility(View.GONE); }
+    }
+
+    private void seekBy(int delta) {
+        if (!prepared || quizActive || doneShown) return;
+        int pos = Math.max(0, Math.min(duration, videoView.getCurrentPosition() + delta));
+        videoView.seekTo(pos);
+        if (videoView.isPlaying()) { videoView.start(); applySpeed(); }
+    }
+
+    private void applySpeed() {
+        if (player == null || Build.VERSION.SDK_INT < 23) return;
+        try { player.setPlaybackParams(player.getPlaybackParams().setSpeed(speeds[speedIndex])); } catch (Exception ignored) {}
+    }
+
+    /* ------------------------------------------------------------ chapters / quizzes */
+
+    private void buildChapterChips() {
+        chapterRow.removeAllViews();
+        if (sections == null) return;
+        for (int i = 0; i < sections.length(); i++) {
+            final JSONObject s = sections.optJSONObject(i);
+            if (s == null) continue;
+            final int t = (int) (s.optDouble("t", 0) * 1000);
+            TextView c = Ui.text(this, s.optString("title", ""), 12, Ui.ON_SURFACE_VARIANT, true);
+            c.setPadding(Ui.dp(this, 11), Ui.dp(this, 5), Ui.dp(this, 11), Ui.dp(this, 5));
+            c.setBackgroundDrawable(Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 14, this));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = Ui.dp(this, 6);
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (!prepared || quizActive || doneShown) return;
+                    videoView.seekTo(t);
+                    if (videoView.isPlaying()) { videoView.start(); applySpeed(); } else { videoView.start(); applySpeed(); }
+                }
+            });
+            chapterRow.addView(c, lp);
+        }
+    }
+
+    private void highlightChapter(int pos) {
+        if (chapterRow == null || sections == null) return;
+        int cur = -1;
+        for (int i = 0; i < sections.length() && i < chapterRow.getChildCount(); i++) {
+            JSONObject s = sections.optJSONObject(i);
+            if (s != null && pos >= (int) (s.optDouble("t", 0) * 1000)) cur = i;
+        }
+        for (int i = 0; i < chapterRow.getChildCount(); i++) {
+            View v = chapterRow.getChildAt(i);
+            if (!(v instanceof TextView)) continue;
+            boolean on = i == cur;
+            v.setBackgroundDrawable(on ? Ui.round(Ui.PRIMARY_CONTAINER, 14, this) : Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 14, this));
+            ((TextView) v).setTextColor(on ? Ui.ON_PRIMARY_CONTAINER : Ui.ON_SURFACE_VARIANT);
+        }
+    }
+
+    private void buildQuizChips() {
+        quizRow.removeAllViews();
+        if (quizzes == null || quizzes.length() == 0) return;
+        for (int i = 0; i < quizzes.length(); i++) {
+            final int idx = i;
+            boolean ok = answered.contains(i);
+            TextView c = Ui.text(this, (ok ? "✓ " : "▶ ") + "互动题 " + (i + 1), 12, ok ? Ui.PRIMARY_DARK : Ui.BLUE_T, true);
+            c.setBackgroundDrawable(Ui.round(ok ? Ui.PRIMARY_CONTAINER : Ui.SECONDARY_CONTAINER, 14, this));
+            c.setPadding(Ui.dp(this, 11), Ui.dp(this, 5), Ui.dp(this, 11), Ui.dp(this, 5));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = Ui.dp(this, 6);
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (!prepared || doneShown || quizActive) return;
+                    JSONObject q = quizzes.optJSONObject(idx);
+                    int t = (int) (q.optDouble("t", 0) * 1000);
+                    videoView.seekTo(t);
+                    if (!answered.contains(idx)) { showQuiz(idx); }
+                    else if (videoView.isPlaying()) { videoView.start(); applySpeed(); }
+                }
+            });
+            quizRow.addView(c, lp);
+        }
+    }
+
+    private void showQuiz(final int idx) {
+        if (quizActive || doneShown || quizzes == null || idx < 0 || idx >= quizzes.length()) return;
+        final JSONObject q = quizzes.optJSONObject(idx);
+        if (q == null) return;
+        quizIndex = idx;
+        quizActive = true;
+        try { if (videoView.isPlaying()) videoView.pause(); } catch (Exception ignored) {}
+        bigPlay.setVisibility(View.GONE);
+        quizOptions.removeAllViews();
+        quizTag.setText("互动题 " + (idx + 1) + " / " + quizzes.length() + " · 答对 +" + q.optInt("xp", 5) + " XP");
+        quizQ.setText(q.optString("q", ""));
+        final JSONArray opts = q.optJSONArray("options");
+        final int ans = q.optInt("answer", 0);
+        final List<TextView> views = new ArrayList<TextView>();
+        for (int i = 0; i < (opts == null ? 0 : opts.length()); i++) {
+            final int oi = i;
+            TextView o = Ui.text(this, "ABCD".charAt(i) + ". " + opts.optString(i), 18, Ui.ON_SURFACE, false);
+            o.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
+            o.setBackgroundDrawable(Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 16, this));
+            LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            olp.topMargin = Ui.dp(this, 10);
+            views.add(o);
+            o.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (quizFeedback2.getVisibility() == View.VISIBLE) return;
+                    boolean right = oi == ans;
+                    for (int k = 0; k < views.size(); k++) {
+                        if (k == ans) views.get(k).setBackgroundDrawable(Ui.roundStroke(Ui.PRIMARY_CONTAINER, Ui.PRIMARY, 16, VideoActivity.this));
+                        else if (k == oi) views.get(k).setBackgroundDrawable(Ui.roundStroke(Ui.ERROR_CONTAINER, Ui.ERROR, 16, VideoActivity.this));
+                        else views.get(k).setBackgroundDrawable(Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 16, VideoActivity.this));
+                    }
+                    quizFeedback2.setVisibility(View.VISIBLE);
+                    quizFeedback2.setTextColor(right ? Ui.PRIMARY_DARK : Ui.ERROR);
+                    quizFeedback2.setText((right ? "✓ 回答正确！" : "✗ 再想想～ 正确答案是 " + "ABCD".charAt(ans) + "。")
+                            + "\n" + q.optString("explain", ""));
+                    if (right && !answered.contains(idx)) {
+                        answered.add(idx);
+                        saveAnswered();
+                        addXp(q.optInt("xp", 5));
+                        buildQuizChips();
+                        quizTag.setText("互动题 " + (idx + 1) + " / " + quizzes.length() + " · 已答对 +" + q.optInt("xp", 5) + " XP");
+                    }
+                    quizContinue.setVisibility(View.VISIBLE);
+                }
+            });
+            quizOptions.addView(o, olp);
+        }
+        quizFeedback2.setVisibility(View.GONE);
+        quizContinue.setVisibility(View.GONE);
+        quizOverlay.setVisibility(View.VISIBLE);
+        quizOverlay.scrollTo(0, 0);
+    }
+
+    private void closeQuiz(boolean resume) {
+        if (quizIndex >= 0 && !answered.contains(quizIndex)) handled.add(quizIndex);
+        quizOverlay.setVisibility(View.GONE);
+        quizActive = false;
+        quizIndex = -1;
+        if (resume && prepared && !videoView.isPlaying()) {
+            videoView.start();
+            applySpeed();
+        }
+    }
+
+    private void addXp(int xp) {
+        SharedPreferences sp = prefs();
+        sp.edit().putInt("xp", sp.getInt("xp", 0) + xp).apply();
+    }
+
+    /* ------------------------------------------------------------ completion */
+
+    private void markDone() {
+        if (doneShown) return;
+        doneShown = true;
+        SharedPreferences sp = prefs();
+        Set<String> done = new HashSet<String>(sp.getStringSet("done_lessons", new HashSet<String>()));
+        firstCompletion = !done.contains(lessonId);
+        int xp = lesson == null ? 20 : lesson.optInt("xp", 20);
+        if (firstCompletion) {
+            done.add(lessonId);
+            int newXp = sp.getInt("xp", 0) + xp;
+            int td = todayKey().equals(sp.getString("today_day", "")) ? sp.getInt("today_done", 0) : 0;
+            sp.edit().putStringSet("done_lessons", done).putInt("xp", newXp)
+                    .putString("today_day", todayKey()).putInt("today_done", td + 1).apply();
+        }
+        sp.edit().remove("vpos_" + lessonId).apply();
+        showDone();
+    }
+
+    private void showDone() {
+        doneCol.removeAllViews();
+        TextView owl = Ui.text(this, "🦉", 64, Ui.PRIMARY, true);
+        owl.setGravity(Gravity.CENTER);
+        doneCol.addView(owl);
+        TextView h = Ui.text(this, "本节完成！", 30, Ui.ON_SURFACE, true);
+        h.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 6));
+        doneCol.addView(h);
+        int xp = lesson == null ? 20 : lesson.optInt("xp", 20);
+        TextView sub = Ui.text(this, title, 15, Ui.ON_SURFACE_VARIANT, true);
+        doneCol.addView(sub);
+        TextView gain = Ui.text(this, (firstCompletion ? "+" + xp + " XP" : "复习完成（不重复加 XP）") + "\n例题 · 互动 · 课后练习全部完成", 15, Ui.PRIMARY_DARK, true);
+        gain.setGravity(Gravity.CENTER);
+        gain.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 8));
+        doneCol.addView(gain);
+        TextView replay = Ui.button(this, "重播本节", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
+        replay.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                doneOverlay.setVisibility(View.GONE);
+                doneShown = false;
+                videoView.seekTo(0);
+                videoView.start();
+                applySpeed();
+            }
+        });
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = Ui.dp(this, 18);
+        doneCol.addView(replay, rlp);
+        TextView back = Ui.button(this, "返回学习路径", Ui.PRIMARY, 0xFF3F8F00, Ui.ON_PRIMARY);
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { finish(); } });
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        blp.topMargin = Ui.dp(this, 10);
+        doneCol.addView(back, blp);
+        doneOverlay.addView(doneCol);
+        doneOverlay.setVisibility(View.VISIBLE);
+        doneOverlay.scrollTo(0, 0);
+    }
+
+    /* ------------------------------------------------------------ downloads */
+
+    private void downloadPpt() {
+        if (ppt == null || ppt.length() == 0) { toast("本节暂无 PPT"); return; }
+        String u = ppt.startsWith("http") ? ppt : MainActivity.BASE + ppt;
+        try {
+            DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(u));
+            req.setTitle(title + " · 课件 PPT");
+            req.setDescription("狗屁数学课时课件（PPT）");
+            req.setMimeType("application/vnd.openxmlformats-officedocument.presentationml.presentation");
+            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            String fn = "gpbxb-" + (lessonId.length() > 0 ? lessonId : "lesson") + ".pptx";
+            req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fn);
+            dm.enqueue(req);
+            toast("PPT 开始下载，完成后在「下载」中打开");
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)));
+            } catch (Exception e2) {
+                toast("下载 PPT 失败：" + e.getMessage());
+            }
+        }
+    }
+
+    private void cacheVideo() {
+        if (dlRel == null || dlRel.length() == 0) { toast("没有可缓存的视频地址"); return; }
+        File target = Store.local(this, "videos", url);
+        if (Store.has(target)) { toast("视频已缓存，可离线观看"); cacheBtn.setText("已缓存"); return; }
+        if (DownloadService.isDownloading(dlRel)) { toast("正在后台缓存视频…"); return; }
+        DownloadService.start(this, new String[]{dlRel}, new String[]{"videos"}, new String[]{title});
+        cacheBtn.setText("缓存中…");
+        toast("已开始后台缓存视频，可退出应用");
+    }
+
+    private void registerDlReceiver() {
         if (dlRegistered) return;
         dlReceiver = new BroadcastReceiver() {
             public void onReceive(Context context, Intent intent) {
@@ -246,20 +759,16 @@ public class VideoActivity extends Activity {
                 if (DownloadService.ACTION_STATE.equals(action)) {
                     if (dlRel != null && dlRel.equals(intent.getStringExtra("url"))) {
                         int pct = intent.getIntExtra("percent", 0);
-                        progressBar.setProgress(Math.max(0, pct));
-                        long done = intent.getLongExtra("doneBytes", 0);
-                        long tot = intent.getLongExtra("totalBytes", 0);
-                        sizeLabel.setText(tot > 0 ? mb(done) + " / " + mb(tot) : (done > 0 ? mb(done) : "0%"));
-                        status.setText(pct < 0 ? "下载失败，正在切换下载源…" : "正在后台下载并缓存视频… " + pct + "%（可退出应用）");
+                        if (pct >= 0) cacheBtn.setText("缓存中 " + pct + "%");
                     }
                 } else if (DownloadService.ACTION_DONE.equals(action)) {
+                    File target = Store.local(VideoActivity.this, "videos", url);
                     if (Store.has(target)) {
-                        progressBar.setVisibility(View.GONE);
-                        sizeLabel.setText("已缓存 " + mb(target.length()));
-                        status.setText("缓存完成，开始播放");
-                        startPlay(target);
+                        cacheBtn.setText("已缓存");
+                        toast("视频已缓存，下次将离线播放");
                     } else {
-                        status.setText("下载未完成，可稍后重试，或点右上角用浏览器打开");
+                        cacheBtn.setText("缓存");
+                        toast("视频缓存未完成，可稍后重试");
                     }
                 }
             }
@@ -272,50 +781,51 @@ public class VideoActivity extends Activity {
         dlRegistered = true;
     }
 
-    private void applySpeed() {
-        if (player == null || Build.VERSION.SDK_INT < 23) return;
-        try {
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(speeds[speedIndex]));
-        } catch (Exception ignored) {}
-    }
-
-    private void toast(String s) {
-        android.widget.Toast.makeText(this, s, android.widget.Toast.LENGTH_SHORT).show();
-    }
-
     private void toggleOrientation() {
         landscape = !landscape;
         setRequestedOrientation(landscape ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
                 : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         if (landscape) getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        applyLayout();
     }
 
-    private void startPlay(File file) {
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyLayout();
+    }
+
+    private void savePosition() {
         try {
-            videoView.setVideoPath(file.getAbsolutePath());
-        } catch (Exception e) {
-            status.setText("播放失败：" + e.getMessage());
-        }
+            if (prepared && videoView != null && !doneShown && duration > 0) {
+                int pos = videoView.getCurrentPosition();
+                if (pos > 2000 && pos < duration - 2000) prefs().edit().putInt("vpos_" + lessonId, pos).apply();
+            }
+        } catch (Exception ignored) {}
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         Updater.onResume(this);
+        if (prepared && !quizActive && !doneShown && videoView != null && !videoView.isPlaying()) {
+            bigPlay.setVisibility(View.VISIBLE);
+        }
     }
 
     @Override
     protected void onPause() {
         super.onPause();
         Updater.onPause(this);
-        if (videoView != null && videoView.isPlaying()) videoView.pause();
+        savePosition();
+        try { if (videoView != null && videoView.isPlaying() && !quizActive && !doneShown) videoView.pause(); } catch (Exception ignored) {}
     }
 
     @Override
     protected void onDestroy() {
         ui.removeCallbacks(ticker);
-        if (videoView != null) videoView.stopPlayback();
+        savePosition();
         if (dlRegistered && dlReceiver != null) {
             try { unregisterReceiver(dlReceiver); } catch (Exception ignored) {}
             dlRegistered = false;
