@@ -62,30 +62,37 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
-## 更新机制（强制更新）
+## 更新机制（普通更新 + 服务器紧急更新）
 
-`data/version.json` 是客户端更新的唯一数据源：
+两个独立文件：
+
+| 文件 | 作用 | 行为 |
+| --- | --- | --- |
+| `data/version.json` | 普通发布 | `versionCode` 大于已装版本时，弹出**可取消**的更新提示（应用内更新 / 浏览器更新）；不强制 |
+| `data/emergency.json` | 紧急更新（默认不存在） | 仅当该文件存在且 `active` 为 true、且已装版本 `< max(versionCode, minVersionCode)` 时，弹出**不可取消**的「紧急更新 · 必须更新才能继续使用」窗口，阻塞全部页面；删除该文件或设 `active: false` 即解除 |
+
+- 客户端启动、每 60 秒、每次回到前台、取消安装/从浏览器返回时都会重新拉取（带时间戳防缓存）`data/emergency.json`；服务器撤销紧急文件后，已弹出的强制窗口会自动消失。
+- 紧急更新窗口只提供「应用内更新」和「浏览器更新」；返回键、点外部均无效；主界面被阻塞；取消安装、浏览器返回、重启应用都会再次弹出。
+- 紧急更新目标以 `emergency.json` 的 `versionCode` / `minVersionCode` 为准；`data/version.json` 仍应同步为同一新版本，正常更新 APK 的地址由 `url` 或 `apk` 指定。
+
+发布紧急更新：
 
 ```json
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "apk": "apk/gpbxb-math.apk",
-  "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "size": 1246187,
-  "mandatory": true,
-  "minVersionCode": 6,
-  "notes": "..."
+  "active": true,
+  "versionCode": 8,
+  "versionName": "1.7",
+  "minVersionCode": 8,
+  "reason": "紧急更新：检测到严重问题，请立即更新到 v1.7 后继续使用。",
+  "apk": "apk/gpbxb-math.apk"
 }
 ```
 
-- 客户端启动时立即检查，并每 60 秒复查一次 `version.json`。
-- 当 `versionCode > 已安装版本` 时：
-  - 若 `mandatory: true`（或 `force: true`），或已安装版本 `< minVersionCode` → **强制更新**：弹出不可取消、不可返回的「必须更新才能继续使用」窗口，只提供「应用内更新」和「浏览器更新」；更新完成前主界面被弹窗阻塞；取消安装、返回应用或重启应用都会再次弹出。
-  - 否则 → 可取消的普通更新提示。
-- **v1.5（versionCode 6）是第一个带强制更新逻辑的版本**。它自身的 `mandatory: true` 在服务器版本仍为 6 时不会触发；以后发布新版本时，只要把 `versionCode` 提高（并保持 `mandatory: true` 或把 `minVersionCode` 提高到新版本号），v1.5+ 用户就必须更新后才能使用。
-- 旧版 v1.4 及更早版本只有可取消的更新提示，服务端无法强制它们更新；需用户至少升级到 v1.5 一次。
-- 离线时无法获取 `version.json`：若之前已知道强制更新则继续阻塞；否则允许使用已缓存内容。
+1. 先构建并上传新 APK，更新 `data/version.json` 到同一版本；
+2. 把上面的内容上传为 `data/emergency.json`（示例见 `data/emergency.example.json`）；
+3. 撤销：删除 `data/emergency.json` 或改为 `"active": false`。
+
+版本说明：`v1.5` 曾内置过「有新版本就强制」的旧逻辑；`v1.6` 起改为**只有服务器紧急更新 JSON 才强制**。因此 v1.5 及更早版本不会响应 `emergency.json`（v1.4 及更早连强制窗口都没有），需至少升级到 v1.6 一次。
 
 ## 许可
 
