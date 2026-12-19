@@ -1,9 +1,9 @@
 {
-  "versionCode": 18,
-  "versionName": "3.2",
+  "versionCode": 19,
+  "versionName": "3.3",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "size": 1498641,
-  "sha256": "59c592155942722c37c33dbc988204ac97ed2b36ba4668085c874234e92ab51e",
-  "notes": "v3.2 更新：\\n• 新增：做题时禁止截图/录屏（题库、考试、视频互动题启用 FLAG_SECURE）；\\n• 新增：Root 检测与强制禁止——检测 su/Magisk/SuperSU/KingRoot/root 管理包/test-keys 等，发现 Root 后整个应用不可用（不可取消的拦截页 + 仅可退出），且 Root 设备拒绝解密题库；\\n• 界面全面 Material 3：M3 绿色调色板、圆角卡片、药丸按钮+水波纹、24dp Material 矢量图标（替代 emoji，对齐统一）、M3 底部导航、首页学习路径重做；\\n• 视频/PPT/完成页的猫头鹰换成透明通道 G 图标；\\n• 7 上 19 个课时视频（每节一个 + PPT）已上线，另有 6 个精选课时、6 节全书复习课、4 个旧版短视频；其余册分批上线；\\n• 安全：关闭 allowBackup 与明文流量；保留 R8 混淆+密钥 native 化、5 秒更新检查、更新通知/断点续传、交卷后看答案、考试进度保存。"
+  "size": 1494545,
+  "sha256": "fe1e2e5b4531d587c57fe4ff81a6ee1be303c9c67287b0258af7a425ec51d048",
+  "notes": "v3.3 更新（自建加强）：\\n• R8 收紧反反编译：Activity 只保留类名+构造（MainActivity 同名方法 621→75），其余方法与字段全部混淆/裁剪；-repackageclasses 压平包名；自定义混淆字典；去掉内部类/泛型/行号元数据；\\n• native 门禁：密钥仅在「官方签名证书哈希匹配 + 未检测到调试/Frida/注入」时由 .so 返回；NativeGuard 检测 TracerPid 与 frida/gadget/xposed 等映射；\\n• Root 强制禁止 + 做题禁止截图（题库/考试/视频互动题 FLAG_SECURE）；Root 或调试/注入环境显示不可取消拦截页，并拒绝解密题库；\\n• Material 3 界面 + 透明通道 G 图标 + 7 上 19 个课时视频/PPT；\\n• 安全：allowBackup=false、明文流量关闭；保留 5 秒更新检查、更新通知/断点续传、交卷后看答案、考试进度保存。\\n• 注意：仍非商业加壳；字符串/原生库仍可被逆向，彻底防扒需服务端判分或商业加固。"
 }
