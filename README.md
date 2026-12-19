@@ -5,6 +5,7 @@
 - 官网 / 下载：<https://tmpgpbxb.github.io/math/>
 - 网页版：<https://tmpgpbxb.github.io/math/web/>
 - 官方 APK：<https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk>
+- GitHub Release（v1.7 紧急更新）：<https://github.com/tmpgpbxb/math/releases/latest>
 - 狗屁补习班：<https://tmpgpbxb.github.io/gpbxb/>
 - 招生站：<https://tmpgpbxb.github.io/zhaosheng/>
 
