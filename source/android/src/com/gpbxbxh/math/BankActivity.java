@@ -65,7 +65,7 @@ public class BankActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 28));
 
-        TextView helpBanner = Ui.text(this, "📖 做题格式 & 给分说明：分数写 3/4，多解写 2,-3 或 2或-3，根号写 √3…（点此查看细化分类与示例图）", 13, Ui.ON_SURFACE, false);
+        TextView helpBanner = Ui.text(this, "做题格式 & 给分说明：分数写 3/4，多解写 2,-3 或 2或-3，根号写 √3…（点此查看细化分类与示例图）", 13, Ui.ON_SURFACE, false);
         helpBanner.setLineSpacing(Ui.dp(this, 2), 1.05f);
         helpBanner.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 16, this));
         helpBanner.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 10));
@@ -322,7 +322,7 @@ public class BankActivity extends Activity {
                                 tv.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, BankActivity.this));
                             }
                         }
-                        feedback.setText((ok ? "✓ 回答正确" : "✗ 回答错误") + "　正确答案：" + "ABCD".charAt(ans) + ". " + opts.optString(ans)
+                        feedback.setText((ok ? "回答正确" : "✗ 回答错误") + "　正确答案：" + "ABCD".charAt(ans) + ". " + opts.optString(ans)
                                 + "\n" + q.optString("explain", ""));
                         feedback.setTextColor(ok ? Ui.SUCCESS : Ui.ERROR);
                         showNext(nextRow);
@@ -355,7 +355,7 @@ public class BankActivity extends Activity {
                     int[] r = Score.fillScore(q, in, 1);
                     boolean ok = r[0] >= 1;
                     if (ok) correct++;
-                    feedback.setText((ok ? "✓ 回答正确" : "✗ 回答错误") + "　参考答案：" + q.optString("answerText", "")
+                    feedback.setText((ok ? "回答正确" : "✗ 回答错误") + "　参考答案：" + q.optString("answerText", "")
                             + (r[2] > 1 ? "（关键词命中 " + r[1] + "/" + r[2] + "）" : "")
                             + "\n" + q.optString("explain", ""));
                     feedback.setTextColor(ok ? Ui.SUCCESS : Ui.ERROR);
