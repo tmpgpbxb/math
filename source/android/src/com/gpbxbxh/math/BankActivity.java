@@ -41,6 +41,8 @@ public class BankActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        if (RootGuard.enforce(this)) return;
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Ui.SURFACE);
@@ -408,7 +410,7 @@ public class BankActivity extends Activity {
     }
 
     @Override
-    protected void onResume() { super.onResume(); Updater.onResume(this); }
+    protected void onResume() { super.onResume(); if (RootGuard.enforce(this)) return; Updater.onResume(this); }
 
     @Override
     protected void onPause() { super.onPause(); Updater.onPause(this); }
