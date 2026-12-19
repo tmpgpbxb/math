@@ -1,11 +1,11 @@
 {
   "active": true,
-  "versionCode": 16,
-  "versionName": "3.0",
-  "minVersionCode": 16,
-  "reason": "紧急更新：v3.0 多邻国风格 + 课时视频/PPT/互动答题 + 考试进度保存 + 交卷后看答案，请立即更新到 v3.0 后继续使用。",
+  "versionCode": 17,
+  "versionName": "3.1",
+  "minVersionCode": 17,
+  "reason": "紧急更新：v3.1 全新 Material 3 界面 + 透明 G 图标 + 7 上 19 个课时视频上线，请立即更新到 v3.1 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "f70f816591b7030edca9d747af9c8cf0b2828d5d873f4f67a95e09cb20d8eea4",
-  "size": 1439373
+  "sha256": "cff8f70ba17082182989c7f88a6d56418e5e0045d7ce50a1dae84976bcc3724a",
+  "size": 1494545
 }
