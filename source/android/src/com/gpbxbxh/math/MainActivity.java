@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -12,6 +13,7 @@ import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -50,6 +52,8 @@ public class MainActivity extends Activity {
 
     // Duolingo-style home / progress
     private TextView streakTxt, xpTxt;
+    private ImageView[] navIcons;
+    private View[] navPills;
     private int homeSeq = 0;
 
     // videos
@@ -128,8 +132,8 @@ public class MainActivity extends Activity {
             streak = 1;
             sp.edit().putInt("streak", streak).apply();
         }
-        if (streakTxt != null) streakTxt.setText("🔥 " + streak);
-        if (xpTxt != null) xpTxt.setText("⚡ " + sp.getInt("xp", 0));
+        if (streakTxt != null) streakTxt.setText(String.valueOf(streak));
+        if (xpTxt != null) xpTxt.setText(String.valueOf(sp.getInt("xp", 0)));
     }
 
     private void refreshHome() {
@@ -143,23 +147,26 @@ public class MainActivity extends Activity {
     }
 
     private int unitColor(String name) {
-        if ("blue".equals(name)) return Ui.BLUE;
-        if ("yellow".equals(name)) return Ui.YELLOW;
-        if ("orange".equals(name)) return Ui.ORANGE;
-        if ("purple".equals(name)) return Ui.PURPLE;
-        return Ui.PRIMARY;
+        if ("blue".equals(name)) return Ui.SECONDARY_CONTAINER;
+        if ("yellow".equals(name)) return Ui.TERTIARY_CONTAINER;
+        if ("purple".equals(name)) return Ui.TERTIARY_CONTAINER;
+        if ("orange".equals(name)) return Ui.SECONDARY_CONTAINER;
+        return Ui.PRIMARY_CONTAINER;
     }
 
     private int unitDark(String name) {
-        if ("yellow".equals(name)) return 0xFF6B4E00;
-        return 0xFFFFFFFF;
+        if ("blue".equals(name)) return Ui.ON_SECONDARY_CONTAINER;
+        if ("yellow".equals(name)) return Ui.ON_TERTIARY_CONTAINER;
+        if ("purple".equals(name)) return Ui.ON_TERTIARY_CONTAINER;
+        if ("orange".equals(name)) return Ui.ON_SECONDARY_CONTAINER;
+        return Ui.ON_PRIMARY_CONTAINER;
     }
 
     private int unitLight(String name) {
         if ("blue".equals(name)) return Ui.SECONDARY_CONTAINER;
         if ("yellow".equals(name)) return Ui.TERTIARY_CONTAINER;
-        if ("purple".equals(name)) return 0xFFF4E6FF;
-        if ("orange".equals(name)) return 0xFFFFEDD5;
+        if ("purple".equals(name)) return Ui.TERTIARY_CONTAINER;
+        if ("orange".equals(name)) return Ui.SECONDARY_CONTAINER;
         return Ui.PRIMARY_CONTAINER;
     }
 
@@ -186,30 +193,38 @@ public class MainActivity extends Activity {
     }
 
     private View buildTopBar() {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(Ui.dp(this, 16), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
-        android.widget.ImageView logo = new android.widget.ImageView(this);
-        logo.setImageResource(R.mipmap.ic_launcher);
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(Ui.dp(this, 34), Ui.dp(this, 34));
-        logoLp.rightMargin = Ui.dp(this, 8);
-        bar.addView(logo, logoLp);
-        bar.addView(Ui.text(this, "狗屁数学", 21, Ui.ON_SURFACE, true));
-        View sp = new View(this);
-        bar.addView(sp, new LinearLayout.LayoutParams(0, 1, 1));
-        streakTxt = Ui.text(this, "🔥 1", 14, 0xFFFF9600, true);
-        streakTxt.setBackgroundDrawable(Ui.round(0xFFFFF1C2, 16, this));
-        streakTxt.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
-        bar.addView(streakTxt);
-        xpTxt = Ui.text(this, "⚡ 0", 14, 0xFF1CB0F6, true);
-        xpTxt.setBackgroundDrawable(Ui.round(Ui.SECONDARY_CONTAINER, 16, this));
-        xpTxt.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+        LinearLayout bar = Ui.row(this);
+        bar.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
+        bar.setBackgroundColor(Ui.SURFACE);
+        bar.addView(Ui.logo(this, 36));
+        TextView title = Ui.text(this, "狗屁数学", 20, Ui.ON_SURFACE, true);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        tlp.leftMargin = Ui.dp(this, 8);
+        bar.addView(title, tlp);
+        bar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        // streak chip
+        LinearLayout sc = Ui.row(this);
+        sc.setBackgroundDrawable(Ui.round(Ui.SURFACE_CONTAINER_HIGH, 16, this));
+        sc.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+        sc.addView(Ui.icon(this, R.drawable.ic_fire, 0xFFB35400, 16));
+        streakTxt = Ui.text(this, "1", 13, Ui.ON_SURFACE, true);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        slp.leftMargin = Ui.dp(this, 2);
+        sc.addView(streakTxt, slp);
+        bar.addView(sc);
+        // xp chip
+        LinearLayout xc = Ui.row(this);
+        xc.setBackgroundDrawable(Ui.round(Ui.SURFACE_CONTAINER_HIGH, 16, this));
+        xc.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+        xc.addView(Ui.icon(this, R.drawable.ic_bolt, Ui.PRIMARY, 16));
+        xpTxt = Ui.text(this, "0", 13, Ui.ON_SURFACE, true);
         LinearLayout.LayoutParams xlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        xlp.leftMargin = Ui.dp(this, 6);
-        bar.addView(xpTxt, xlp);
-        TextView settings = Ui.text(this, "⚙", 20, Ui.ON_SURFACE_VARIANT, true);
-        settings.setPadding(Ui.dp(this, 12), Ui.dp(this, 2), Ui.dp(this, 6), Ui.dp(this, 2));
+        xlp.leftMargin = Ui.dp(this, 2);
+        xc.addView(xpTxt, xlp);
+        LinearLayout.LayoutParams xclp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        xclp.leftMargin = Ui.dp(this, 6);
+        bar.addView(xc, xclp);
+        ImageView settings = Ui.iconButton(this, R.drawable.ic_settings, Ui.ON_SURFACE_VARIANT);
         settings.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }
         });
@@ -221,29 +236,33 @@ public class MainActivity extends Activity {
         LinearLayout nav = new LinearLayout(this);
         nav.setOrientation(LinearLayout.HORIZONTAL);
         nav.setGravity(Gravity.CENTER);
-        nav.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE_CONTAINER, Ui.OUTLINE_VARIANT, 0, this));
-        nav.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
-
-        String[] glyphs = {"⌂", "△", "✎", "▶", "▤"};
+        nav.setBackgroundColor(Ui.SURFACE);
+        nav.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 10));
+        int[] icons = {R.drawable.ic_home, R.drawable.ic_board, R.drawable.ic_quiz, R.drawable.ic_video, R.drawable.ic_book};
         String[] labels = {"首页", "画板", "题库", "视频", "课本"};
-        navItems = new TextView[glyphs.length];
-        for (int i = 0; i < glyphs.length; i++) {
+        navItems = new TextView[glyphsLen(icons)];
+        navIcons = new ImageView[icons.length];
+        navPills = new View[icons.length];
+        for (int i = 0; i < icons.length; i++) {
             final int idx = i;
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
-            item.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
-            item.setLayoutParams(new LinearLayout.LayoutParams(0, Ui.dp(this, 56), 1f));
-
-            TextView icon = Ui.text(this, glyphs[i], 18, Ui.ON_SURFACE_VARIANT, false);
-            icon.setGravity(Gravity.CENTER);
-            item.addView(icon);
-            TextView label = Ui.text(this, labels[i], 11, Ui.ON_SURFACE_VARIANT, true);
+            item.setPadding(0, Ui.dp(this, 2), 0, 0);
+            item.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            FrameLayout pill = new FrameLayout(this);
+            pill.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 64), Ui.dp(this, 32)));
+            ImageView ic = Ui.icon(this, icons[i], Ui.ON_SURFACE_VARIANT, 24);
+            FrameLayout.LayoutParams ilp = new FrameLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24), Gravity.CENTER);
+            pill.addView(ic, ilp);
+            item.addView(pill);
+            TextView label = Ui.text(this, labels[i], 12, Ui.ON_SURFACE_VARIANT, false);
             label.setGravity(Gravity.CENTER);
+            label.setPadding(0, Ui.dp(this, 2), 0, 0);
             item.addView(label);
-
             navItems[i] = label;
-            item.setTag(icon);
+            navIcons[i] = ic;
+            navPills[i] = pill;
             item.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { showTab(idx); }
             });
@@ -251,6 +270,8 @@ public class MainActivity extends Activity {
         }
         return nav;
     }
+
+    private static int glyphsLen(int[] a) { return a.length; }
 
     private void showTab(int idx) {
         if (idx < 0 || idx >= panels.length) return;
@@ -276,16 +297,15 @@ public class MainActivity extends Activity {
         }
         for (int i = 0; i < navItems.length; i++) {
             if (navItems[i] == null) continue;
-            navItems[i].setTextColor(i == idx ? Ui.PRIMARY : Ui.ON_SURFACE_VARIANT);
-            View item = (View) navItems[i].getParent();
-            View icon = (View) item.getTag();
-            if (icon instanceof TextView) {
-                ((TextView) icon).setTextColor(i == idx ? Ui.PRIMARY : Ui.ON_SURFACE_VARIANT);
+            boolean on = i == idx;
+            navItems[i].setTextColor(on ? Ui.ON_SURFACE : Ui.ON_SURFACE_VARIANT);
+            navItems[i].setTypeface(android.graphics.Typeface.create("sans-serif", on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+            if (navIcons != null && i < navIcons.length) {
+                navIcons[i].setColorFilter(on ? Ui.ON_SECONDARY_CONTAINER : Ui.ON_SURFACE_VARIANT);
             }
-            item.animate().scaleX(i == idx ? 1.08f : 1f).scaleY(i == idx ? 1.08f : 1f).setDuration(160).start();
-            item.setBackgroundDrawable(i == idx
-                    ? Ui.round(Ui.PRIMARY_CONTAINER, 16, this)
-                    : null);
+            if (navPills != null && i < navPills.length) {
+                navPills[i].setBackgroundDrawable(on ? Ui.round(Ui.SECONDARY_CONTAINER, 16, this) : null);
+            }
         }
     }
 
@@ -302,99 +322,102 @@ public class MainActivity extends Activity {
         final int seq = ++homeSeq;
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
+        sv.setBackgroundColor(Ui.SURFACE);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 28));
+        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 96));
 
-        // ---- Duolingo-style hero: mascot + encouragement + daily goal ----
-        LinearLayout hero = new LinearLayout(this);
+        // ---- M3 tonal hero: G mascot + greeting + daily goal ----
+        LinearLayout hero = Ui.tonalCard(this);
         hero.setOrientation(LinearLayout.HORIZONTAL);
         hero.setGravity(Gravity.CENTER_VERTICAL);
-        hero.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 24, this));
-        hero.setPadding(Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16));
-        android.widget.ImageView owl = new android.widget.ImageView(this);
-        owl.setImageResource(R.mipmap.ic_launcher);
-        LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(Ui.dp(this, 66), Ui.dp(this, 66));
-        olp.rightMargin = Ui.dp(this, 14);
-        hero.addView(owl, olp);
+        hero.addView(Ui.logo(this, 68));
         LinearLayout hcol = new LinearLayout(this);
         hcol.setOrientation(LinearLayout.VERTICAL);
-        hcol.addView(Ui.text(this, "继续学习吧！", 22, Ui.ON_PRIMARY_CONTAINER, true));
+        LinearLayout.LayoutParams hclp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        hclp.leftMargin = Ui.dp(this, 16);
+        hcol.addView(Ui.text(this, "继续学习", 22, Ui.ON_SURFACE, true));
         SharedPreferences sp = prefs();
-        int done = sp.getStringSet("done_lessons", new HashSet<String>()).size();
-        TextView hs = Ui.text(this, "已学完 " + done + " 个课时 · 每个课时 = 例题 + 课后练习 + 互动题", 12.5f, Ui.ON_PRIMARY_CONTAINER, false);
-        hs.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
+        int doneL = sp.getStringSet("done_lessons", new HashSet<String>()).size();
+        TextView hs = Ui.text(this, "已学完 " + doneL + " 个课时 · 一个课时 = 例题 + 课后练习 + 互动", 13, Ui.ON_SURFACE_VARIANT, false);
+        hs.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
         hcol.addView(hs);
-        // daily goal bar: 3 lessons a day
         int todayDone = sp.getInt("today_done", 0);
         if (!todayKey().equals(sp.getString("today_day", ""))) todayDone = 0;
         android.widget.ProgressBar goal = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         goal.setMax(3);
         goal.setProgress(Math.min(3, todayDone));
+        try {
+            goal.setProgressTintList(ColorStateList.valueOf(Ui.PRIMARY));
+            goal.setProgressBackgroundTintList(ColorStateList.valueOf(Ui.SURFACE_CONTAINER_HIGHEST));
+        } catch (Exception ignored) {}
         hcol.addView(goal, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(this, 8)));
-        TextView gl = Ui.text(this, "今日目标 " + Math.min(3, todayDone) + "/3 课时 · 完成得 ⚡ XP", 11.5f, Ui.ON_PRIMARY_CONTAINER, false);
-        gl.setPadding(0, Ui.dp(this, 4), 0, 0);
+        TextView gl = Ui.text(this, "今日目标 " + Math.min(3, todayDone) + "/3 课时", 12, Ui.ON_SURFACE_VARIANT, false);
+        gl.setPadding(0, Ui.dp(this, 6), 0, 0);
         hcol.addView(gl);
-        hero.addView(hcol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        hero.addView(hcol, hclp);
         root.addView(hero);
 
-        root.addView(Ui.spacer(this, 16));
+        root.addView(Ui.spacer(this, 20));
+        // ---- learning path ----
         LinearLayout pathHead = Ui.row(this);
-        pathHead.addView(Ui.text(this, "学习路径", 19, Ui.ON_SURFACE, true));
-        View phsp = new View(this);
-        pathHead.addView(phsp, new LinearLayout.LayoutParams(0, 1, 1));
-        TextView refresh = Ui.text(this, "刷新", 13, Ui.PRIMARY, true);
+        pathHead.addView(Ui.text(this, "学习路径", 20, Ui.ON_SURFACE, true));
+        pathHead.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        ImageView refresh = Ui.iconButton(this, R.drawable.ic_refresh, Ui.ON_SURFACE_VARIANT);
         refresh.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { refreshHome(); }
         });
         pathHead.addView(refresh);
         root.addView(pathHead);
-        TextView phSub = Ui.text(this, "一个课时一个视频：先看例题，再做课后练习，视频里还会暂停考考你。", 12.5f, Ui.ON_SURFACE_VARIANT, false);
-        phSub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 10));
+        TextView phSub = Ui.text(this, "按教材每一节，一个课时一个视频：知识讲解 → 例题 → 互动 → 课后练习 → 小结；旧版全书复习课也保留在下方。", 13, Ui.ON_SURFACE_VARIANT, false);
+        phSub.setLineSpacing(Ui.dp(this, 2), 1.05f);
+        phSub.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 12));
         root.addView(phSub);
 
         final LinearLayout pathBox = new LinearLayout(this);
         pathBox.setOrientation(LinearLayout.VERTICAL);
-        pathBox.addView(Ui.text(this, "正在加载课时…", 13, Ui.ON_SURFACE_VARIANT, false));
+        TextView loading = Ui.text(this, "正在加载课时…", 13, Ui.ON_SURFACE_VARIANT, false);
+        loading.setPadding(0, Ui.dp(this, 8), 0, 0);
+        pathBox.addView(loading);
         root.addView(pathBox);
 
-        // ---- more features: Duolingo-style quick cards ----
-        root.addView(Ui.spacer(this, 20));
-        root.addView(Ui.text(this, "更多玩法", 19, Ui.ON_SURFACE, true));
-        root.addView(Ui.spacer(this, 8));
-        LinearLayout grid1 = new LinearLayout(this);
-        grid1.setOrientation(LinearLayout.HORIZONTAL);
-        grid1.addView(quickCard("✎", "10000+ 题库", "简单 / 中等 / 进阶 · 跳题", Ui.PRIMARY, Ui.ON_PRIMARY, new Runnable() {
+        // ---- more features ----
+        root.addView(Ui.spacer(this, 24));
+        root.addView(Ui.text(this, "更多功能", 20, Ui.ON_SURFACE, true));
+        root.addView(Ui.spacer(this, 10));
+        LinearLayout g1 = new LinearLayout(this);
+        g1.setOrientation(LinearLayout.HORIZONTAL);
+        g1.addView(quickCard(R.drawable.ic_quiz, "10000+ 题库", "简单 / 中等 / 进阶 · 跳题", Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER, new Runnable() {
             public void run() { startActivity(new Intent(MainActivity.this, BankActivity.class)); }
         }), quickLp(0));
-        grid1.addView(quickCard("模", "考试模拟", "186 套卷 · 交卷后看答案", Ui.BLUE, Ui.ON_PRIMARY, new Runnable() {
+        g1.addView(quickCard(R.drawable.ic_trophy, "考试模拟", "186 套卷 · 交卷后看答案", Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER, new Runnable() {
             public void run() { startActivity(new Intent(MainActivity.this, ExamActivity.class)); }
         }), quickLp(10));
-        root.addView(grid1);
+        root.addView(g1);
         root.addView(Ui.spacer(this, 10));
-        LinearLayout grid2 = new LinearLayout(this);
-        grid2.setOrientation(LinearLayout.HORIZONTAL);
-        grid2.addView(quickCard("△", "数学画板", "点 / 线 / 圆 · 拖动联动", Ui.PURPLE, Ui.ON_PRIMARY, new Runnable() {
+        LinearLayout g2 = new LinearLayout(this);
+        g2.setOrientation(LinearLayout.HORIZONTAL);
+        g2.addView(quickCard(R.drawable.ic_board, "数学画板", "点 / 线 / 圆 · 拖动联动", Ui.TERTIARY_CONTAINER, Ui.ON_TERTIARY_CONTAINER, new Runnable() {
             public void run() { showTab(1); }
         }), quickLp(0));
-        grid2.addView(quickCard("▤", "电子课本", "北师大版 7-9 年级", Ui.ORANGE, Ui.ON_PRIMARY, new Runnable() {
+        g2.addView(quickCard(R.drawable.ic_book, "电子课本", "北师大版 7-9 年级", Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER, new Runnable() {
             public void run() { showTab(4); }
         }), quickLp(10));
-        root.addView(grid2);
+        root.addView(g2);
         root.addView(Ui.spacer(this, 10));
-        LinearLayout grid3 = new LinearLayout(this);
-        grid3.setOrientation(LinearLayout.HORIZONTAL);
-        grid3.addView(quickCard("★", "知识清单", "7-9 年级公式速记", Ui.YELLOW, 0xFF6B4E00, new Runnable() {
+        LinearLayout g3 = new LinearLayout(this);
+        g3.setOrientation(LinearLayout.HORIZONTAL);
+        g3.addView(quickCard(R.drawable.ic_star, "知识清单", "7-9 年级公式速记", Ui.TERTIARY_CONTAINER, Ui.ON_TERTIARY_CONTAINER, new Runnable() {
             public void run() { startActivity(new Intent(MainActivity.this, KnowledgeActivity.class)); }
         }), quickLp(0));
-        grid3.addView(quickCard("✎", "课后习题", "课本原文 · 教师答案", 0xFF1CB0F6, Ui.ON_PRIMARY, new Runnable() {
+        g3.addView(quickCard(R.drawable.ic_edit, "课后习题", "课本原文 · 教师答案", Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER, new Runnable() {
             public void run() { startActivity(new Intent(MainActivity.this, ExercisesActivity.class)); }
         }), quickLp(10));
-        root.addView(grid3);
+        root.addView(g3);
 
         sv.addView(root);
 
-        // load learning path
+        // load path
         Net.getFresh(BASE + "data/lessons.json?t=" + System.currentTimeMillis(), new Net.Cb() {
             public void done(String body, Exception error) {
                 if (seq != homeSeq || isFinishing()) return;
@@ -419,25 +442,20 @@ public class MainActivity extends Activity {
                         String colorName = unit.optString("color", "green");
                         int uc = unitColor(colorName);
                         int ud = unitDark(colorName);
-                        int ul = unitLight(colorName);
-                        // unit header
-                        LinearLayout uh = new LinearLayout(MainActivity.this);
-                        uh.setOrientation(LinearLayout.HORIZONTAL);
-                        uh.setGravity(Gravity.CENTER_VERTICAL);
-                        uh.setPadding(0, Ui.dp(MainActivity.this, 10), 0, Ui.dp(MainActivity.this, 6));
-                        TextView badge = Ui.text(MainActivity.this, "单元 " + unitNo, 12, ud, true);
-                        badge.setBackgroundDrawable(Ui.round(uc, 14, MainActivity.this));
-                        badge.setPadding(Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 5), Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 5));
-                        uh.addView(badge);
-                        TextView ut = Ui.text(MainActivity.this, " " + unit.optString("title", ""), 17, Ui.ON_SURFACE, true);
-                        uh.addView(ut);
-                        View usp = new View(MainActivity.this);
-                        uh.addView(usp, new LinearLayout.LayoutParams(0, 1, 1));
-                        uh.addView(Ui.text(MainActivity.this, ls.length() + " 课时", 12, Ui.ON_SURFACE_VARIANT, false));
+                        // unit header card
                         LinearLayout uhWrap = new LinearLayout(MainActivity.this);
                         uhWrap.setOrientation(LinearLayout.VERTICAL);
-                        uhWrap.setBackgroundDrawable(Ui.round(ul, 18, MainActivity.this));
-                        uhWrap.setPadding(Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 12));
+                        uhWrap.setBackgroundDrawable(Ui.round(Ui.SURFACE_CONTAINER, 20, MainActivity.this));
+                        uhWrap.setPadding(Ui.dp(MainActivity.this, 14), Ui.dp(MainActivity.this, 10), Ui.dp(MainActivity.this, 14), Ui.dp(MainActivity.this, 10));
+                        LinearLayout uh = Ui.row(MainActivity.this);
+                        TextView badge = Ui.text(MainActivity.this, "单元 " + unitNo, 12, ud, true);
+                        badge.setBackgroundDrawable(Ui.round(uc, 8, MainActivity.this));
+                        badge.setPadding(Ui.dp(MainActivity.this, 10), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 10), Ui.dp(MainActivity.this, 4));
+                        uh.addView(badge);
+                        TextView ut = Ui.text(MainActivity.this, "  " + unit.optString("title", ""), 17, Ui.ON_SURFACE, true);
+                        uh.addView(ut);
+                        uh.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(0, 1, 1f));
+                        uh.addView(Ui.text(MainActivity.this, ls.length() + " 课时", 12, Ui.ON_SURFACE_VARIANT, false));
                         uhWrap.addView(uh);
                         pathBox.addView(uhWrap, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
                         // nodes
@@ -446,56 +464,51 @@ public class MainActivity extends Activity {
                             if (l == null) continue;
                             final String id = l.optString("id", "");
                             boolean isDone = doneSet.contains(id);
-                            // connector
                             View line = new View(MainActivity.this);
-                            line.setBackgroundColor(0xFFE5E5E5);
-                            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 18));
+                            line.setBackgroundColor(Ui.OUTLINE_VARIANT);
+                            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 2), Ui.dp(MainActivity.this, 18));
                             llp.gravity = Gravity.CENTER_HORIZONTAL;
                             pathBox.addView(line, llp);
-                            // node row (alternate left/right for a path feel)
                             LinearLayout row = new LinearLayout(MainActivity.this);
                             row.setOrientation(LinearLayout.HORIZONTAL);
                             row.setGravity(Gravity.CENTER_VERTICAL);
                             int side = (i % 2 == 0) ? 1 : 0;
-                            if (side == 1) {
-                                View spc = new View(MainActivity.this);
-                                row.addView(spc, new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 14), 1));
-                            }
+                            if (side == 1) row.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 20), 1));
                             LinearLayout node = new LinearLayout(MainActivity.this);
                             node.setOrientation(LinearLayout.VERTICAL);
                             node.setGravity(Gravity.CENTER_HORIZONTAL);
-                            node.setPadding(Ui.dp(MainActivity.this, 6), 0, Ui.dp(MainActivity.this, 6), 0);
-                            TextView circle = Ui.text(MainActivity.this, isDone ? "✓" : "▶", 26, isDone ? Ui.ON_PRIMARY : Ui.ON_PRIMARY, true);
-                            circle.setGravity(Gravity.CENTER);
-                            circle.setBackgroundDrawable(isDone
-                                    ? Ui.round(Ui.PRIMARY, 40, MainActivity.this)
-                                    : (i == 0 || doneSet.contains(id) ? Ui.round(uc, 40, MainActivity.this) : Ui.round(Ui.BLUE, 40, MainActivity.this)));
-                            circle.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 68), Ui.dp(MainActivity.this, 68)));
-                            circle.setElevation(Ui.dp(MainActivity.this, 3));
+                            node.setPadding(Ui.dp(MainActivity.this, 4), 0, Ui.dp(MainActivity.this, 4), 0);
+                            FrameLayout circle = new FrameLayout(MainActivity.this);
+                            int circleBg = isDone ? Ui.PRIMARY : Ui.SURFACE_CONTAINER_HIGH;
+                            circle.setBackgroundDrawable(Ui.ripple(circleBg, 32, MainActivity.this));
+                            circle.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 64), Ui.dp(MainActivity.this, 64)));
+                            ImageView ni = Ui.icon(MainActivity.this, isDone ? R.drawable.ic_check : R.drawable.ic_play,
+                                    isDone ? Ui.ON_PRIMARY : Ui.ON_SURFACE_VARIANT, 26);
+                            circle.addView(ni, new FrameLayout.LayoutParams(Ui.dp(MainActivity.this, 26), Ui.dp(MainActivity.this, 26), Gravity.CENTER));
                             node.addView(circle);
                             String ttl = l.optString("title", "课时");
                             TextView nt = Ui.text(MainActivity.this, ttl, 15, Ui.ON_SURFACE, true);
-                            nt.setPadding(0, Ui.dp(MainActivity.this, 6), 0, 0);
+                            nt.setGravity(Gravity.CENTER);
+                            nt.setPadding(0, Ui.dp(MainActivity.this, 8), 0, 0);
                             node.addView(nt);
-                            TextView nd = Ui.text(MainActivity.this, l.optString("desc", ""), 11.5f, Ui.ON_SURFACE_VARIANT, false);
+                            String meta = l.optString("desc", "");
+                            TextView nd = Ui.text(MainActivity.this, meta, 11.5f, Ui.ON_SURFACE_VARIANT, false);
                             nd.setGravity(Gravity.CENTER);
                             nd.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
                             node.addView(nd);
                             int secs = (int) Math.round(l.optDouble("duration", 0));
-                            TextView nm = Ui.text(MainActivity.this, (secs > 0 ? String.format("%d:%02d", secs / 60, secs % 60) + " · " : "") + "+" + l.optInt("xp", 20) + " XP" + (isDone ? " · 已完成" : ""), 11, isDone ? Ui.PRIMARY_DARK : Ui.BLUE, true);
+                            String xp = "+" + l.optInt("xp", 20) + " XP" + (isDone ? " · 已完成" : "");
+                            TextView nm = Ui.text(MainActivity.this, (secs > 0 ? String.format("%d:%02d", secs / 60, secs % 60) + " · " : "") + xp, 11, isDone ? Ui.PRIMARY : Ui.ON_SURFACE_VARIANT, true);
                             nm.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
                             node.addView(nm);
                             node.setOnClickListener(new View.OnClickListener() {
                                 public void onClick(View v) { openLesson(l); }
                             });
                             row.addView(node);
-                            if (side == 0) {
-                                View spc = new View(MainActivity.this);
-                                row.addView(spc, new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 14), 1));
-                            }
+                            if (side == 0) row.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 20), 1));
                             pathBox.addView(row, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
                         }
-                        pathBox.addView(Ui.spacer(MainActivity.this, 6));
+                        pathBox.addView(Ui.spacer(MainActivity.this, 10));
                     }
                 } catch (Exception e) {
                     pathBox.addView(Ui.text(MainActivity.this, "学习路径解析失败：" + e.getMessage(), 13, Ui.ERROR, false));
@@ -511,18 +524,17 @@ public class MainActivity extends Activity {
         return lp;
     }
 
-    private View quickCard(String glyph, String title, String sub, int bg, int fg, final Runnable action) {
+    private View quickCard(int iconRes, String title, String sub, int bg, int fg, final Runnable action) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundDrawable(Ui.round(bg, 20, this));
-        card.setPadding(Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
-        TextView g = Ui.text(this, glyph, 24, fg, true);
-        card.addView(g);
+        card.setBackgroundDrawable(Ui.ripple(bg, 16, this));
+        card.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
+        card.addView(Ui.icon(this, iconRes, fg, 26));
         TextView t = Ui.text(this, title, 15, fg, true);
-        t.setPadding(0, Ui.dp(this, 6), 0, 0);
+        t.setPadding(0, Ui.dp(this, 8), 0, 0);
         card.addView(t);
         TextView s = Ui.text(this, sub, 11.5f, fg, false);
-        s.setAlpha(0.9f);
+        s.setAlpha(0.85f);
         s.setPadding(0, Ui.dp(this, 2), 0, 0);
         card.addView(s);
         card.setOnClickListener(new View.OnClickListener() {
@@ -915,12 +927,15 @@ public class MainActivity extends Activity {
 
     private View buildVideo() {
         ScrollView sv = new ScrollView(this);
+        sv.setBackgroundColor(Ui.SURFACE);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 24));
-        root.addView(sectionHead("课时视频"));
-        root.addView(Ui.text(this, "一个课时一个视频：知识讲解 → 例题精讲 → 互动题 → 课后练习 → 小结；可以在看视频时答题，也能下载对应 PPT。", 13, Ui.ON_SURFACE_VARIANT, false));
-        root.addView(Ui.spacer(this, 10));
+        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 100));
+        root.addView(Ui.text(this, "课时视频", 22, Ui.ON_SURFACE, true));
+        TextView sub = Ui.text(this, "一个课时一个视频：知识讲解 → 例题精讲 → 互动答题 → 课后练习 → 小结；可下载对应 PPT，看视频时能互动答题。", 13, Ui.ON_SURFACE_VARIANT, false);
+        sub.setLineSpacing(Ui.dp(this, 2), 1.05f);
+        sub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
+        root.addView(sub);
         vChips = new HorizontalScrollView(this);
         vChips.setHorizontalScrollBarEnabled(false);
         root.addView(vChips);
@@ -979,8 +994,8 @@ public class MainActivity extends Activity {
         for (int i = 0; i < all.size(); i++) {
             final String t = all.get(i);
             TextView chip = Ui.text(this, t == null ? "全部" : t, 13, Ui.ON_SURFACE_VARIANT, true);
-            chip.setPadding(Ui.dp(this, 13), Ui.dp(this, 7), Ui.dp(this, 13), Ui.dp(this, 7));
-            chip.setBackgroundDrawable(Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 16, this));
+            chip.setPadding(Ui.dp(this, 14), Ui.dp(this, 7), Ui.dp(this, 14), Ui.dp(this, 7));
+            chip.setBackgroundDrawable(Ui.rippleStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 8, this));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = Ui.dp(this, 8);
@@ -999,9 +1014,8 @@ public class MainActivity extends Activity {
             for (int i = 0; i < chips.getChildCount(); i++) {
                 View c = chips.getChildAt(i);
                 boolean active = (cat == null && i == 0) || (cat != null && ((TextView) c).getText().toString().equals(cat));
-                c.setBackgroundDrawable(Ui.round(active ? Ui.PRIMARY_CONTAINER : Ui.WHITE, 16, this));
-                if (!active) c.setBackgroundDrawable(Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 16, this));
-                ((TextView) c).setTextColor(active ? Ui.ON_PRIMARY_CONTAINER : Ui.ON_SURFACE_VARIANT);
+                c.setBackgroundDrawable(active ? Ui.ripple(Ui.SECONDARY_CONTAINER, 8, this) : Ui.rippleStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 8, this));
+                ((TextView) c).setTextColor(active ? Ui.ON_SECONDARY_CONTAINER : Ui.ON_SURFACE_VARIANT);
             }
         }
         SharedPreferences sp = prefs();
@@ -1012,41 +1026,37 @@ public class MainActivity extends Activity {
             String desc = l.optString("desc", "");
             boolean isDone = doneSet.contains(l.optString("id", ""));
             int color = unitColor(l.optString("unitColor", "green"));
-            int light = unitLight(l.optString("unitColor", "green"));
             int dark = unitDark(l.optString("unitColor", "green"));
             LinearLayout card = Ui.card(MainActivity.this);
+            card.setBackgroundDrawable(Ui.rippleStroke(Ui.SURFACE_CONTAINER_LOWEST, Ui.OUTLINE_VARIANT, 16, MainActivity.this));
             LinearLayout row = Ui.row(MainActivity.this);
-            TextView play = Ui.text(MainActivity.this, isDone ? "✓" : "▶", 22, Ui.ON_PRIMARY, true);
-            play.setGravity(Gravity.CENTER);
-            play.setBackgroundDrawable(Ui.round(isDone ? Ui.PRIMARY : color, 30, MainActivity.this));
-            play.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 52), Ui.dp(MainActivity.this, 52)));
-            row.addView(play);
+            FrameLayout icWrap = new FrameLayout(MainActivity.this);
+            icWrap.setBackgroundDrawable(Ui.round(isDone ? Ui.PRIMARY : color, 26, MainActivity.this));
+            icWrap.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 52), Ui.dp(MainActivity.this, 52)));
+            ImageView ic = Ui.icon(MainActivity.this, isDone ? R.drawable.ic_check : R.drawable.ic_play, isDone ? Ui.ON_PRIMARY : dark, 24);
+            icWrap.addView(ic, new FrameLayout.LayoutParams(Ui.dp(MainActivity.this, 24), Ui.dp(MainActivity.this, 24), Gravity.CENTER));
+            row.addView(icWrap);
             LinearLayout col = new LinearLayout(MainActivity.this);
             col.setOrientation(LinearLayout.VERTICAL);
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
             clp.leftMargin = Ui.dp(MainActivity.this, 12);
-            TextView tt = Ui.text(MainActivity.this, title, 16, Ui.ON_SURFACE, true);
-            col.addView(tt);
-            TextView sub = Ui.text(MainActivity.this, l.optString("grade", "") + " · " + l.optString("subtitle", ""), 12, Ui.ON_SURFACE_VARIANT, false);
-            sub.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
-            col.addView(sub);
-            TextView meta = Ui.text(MainActivity.this, desc + " · +" + l.optInt("xp", 20) + " XP" + (isDone ? " · 已完成" : ""), 11.5f, isDone ? Ui.PRIMARY_DARK : Ui.BLUE, true);
+            col.addView(Ui.text(MainActivity.this, title, 16, Ui.ON_SURFACE, true));
+            TextView sm = Ui.text(MainActivity.this, l.optString("grade", "") + " · " + l.optString("subtitle", ""), 12, Ui.ON_SURFACE_VARIANT, false);
+            sm.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
+            col.addView(sm);
+            TextView meta = Ui.text(MainActivity.this, desc + " · +" + l.optInt("xp", 20) + " XP" + (isDone ? " · 已完成" : ""), 11.5f, Ui.ON_SURFACE_VARIANT, false);
             meta.setPadding(0, Ui.dp(MainActivity.this, 4), 0, 0);
             col.addView(meta);
             row.addView(col, clp);
             card.addView(row);
             LinearLayout tags = Ui.row(MainActivity.this);
             tags.setPadding(0, Ui.dp(MainActivity.this, 10), 0, 0);
-            TextView pptTag = Ui.text(MainActivity.this, "PPT 可下载", 11, dark, true);
-            pptTag.setBackgroundDrawable(Ui.round(light, 12, MainActivity.this));
-            pptTag.setPadding(Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4));
-            tags.addView(pptTag);
-            TextView quizTag = Ui.text(MainActivity.this, "视频内互动答题", 11, Ui.ON_SECONDARY_CONTAINER, true);
-            quizTag.setBackgroundDrawable(Ui.round(Ui.SECONDARY_CONTAINER, 12, MainActivity.this));
-            quizTag.setPadding(Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4));
-            LinearLayout.LayoutParams qlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            qlp.leftMargin = Ui.dp(MainActivity.this, 6);
-            tags.addView(quizTag, qlp);
+            if (l.optString("ppt", "").length() > 0) {
+                tags.addView(tagChip(R.drawable.ic_slideshow, "PPT 可下载", Ui.TERTIARY_CONTAINER, Ui.ON_TERTIARY_CONTAINER));
+            }
+            if (l.optJSONArray("quizzes") != null && l.optJSONArray("quizzes").length() > 0) {
+                tags.addView(tagChip(R.drawable.ic_help, "视频内互动答题", Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER));
+            }
             card.addView(tags);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1056,6 +1066,21 @@ public class MainActivity extends Activity {
             });
             vList.addView(card, lp);
         }
+    }
+
+    private View tagChip(int iconRes, String text, int bg, int fg) {
+        LinearLayout c = Ui.row(this);
+        c.setBackgroundDrawable(Ui.round(bg, 8, this));
+        c.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+        c.addView(Ui.icon(this, iconRes, fg, 14));
+        TextView t = Ui.text(this, text, 11, fg, true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = Ui.dp(this, 4);
+        c.addView(t, lp);
+        LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        olp.rightMargin = Ui.dp(this, 6);
+        c.setLayoutParams(olp);
+        return c;
     }
 
     /* ------------------------------------------------------------ books */
