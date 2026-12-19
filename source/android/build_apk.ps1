@@ -75,7 +75,8 @@ for ($i = 0; $i -lt 32; $i++) {
   $m2 = (($i * 13 + 7) -band 0xff)
   $obf += ('0x{0:X2}' -f (($kb -bxor $m1 -bxor $m2) -band 0xff))
 }
-$c = (Get-Content -Raw -Encoding UTF8 $ctmpl).Replace('__OBF_BYTES__', ($obf -join ', '))
+$certSha = if ($CERT_SHA256) { $CERT_SHA256.Trim() } else { '' }
+$c = (Get-Content -Raw -Encoding UTF8 $ctmpl).Replace('__OBF_BYTES__', ($obf -join ', ')).Replace('__CERT_SHA256__', $certSha)
 [IO.File]::WriteAllText($cgen, $c, (New-Object System.Text.UTF8Encoding($false)))
 Write-Output ("   secure key injected: " + $(if ($hexOk) { 'yes' } else { 'NO (decrypt disabled)' }))
 $abis = @(@('arm64-v8a', 'aarch64-linux-android21'), @('armeabi-v7a', 'armv7a-linux-androideabi21'), @('x86_64', 'x86_64-linux-android21'))
@@ -113,8 +114,11 @@ if ($LASTEXITCODE -ne 0) { throw 'jar failed' }
 Write-Output '== r8 =='
 $r8log = Join-Path $build 'r8.log'
 $pgconf = Join-Path $androidDir 'proguard-rules.pro'
+Push-Location $androidDir
 & $java -cp $r8jar com.android.tools.r8.R8 --release --lib $androidJar --min-api 21 --output $dex --pg-conf $pgconf --pg-map-output (Join-Path $build 'mapping.txt') $classesJar 2>&1 | Out-File -Encoding UTF8 $r8log
-if ($LASTEXITCODE -ne 0) { Write-Output (Get-Content $r8log -Encoding UTF8 -Tail 20); throw 'r8 failed' }
+$r8rc = $LASTEXITCODE
+Pop-Location
+if ($r8rc -ne 0) { Write-Output (Get-Content $r8log -Encoding UTF8 -Tail 20); throw 'r8 failed' }
 $dexFile = Join-Path $dex 'classes.dex'
 if (-not (Test-Path $dexFile)) { throw 'r8 produced no classes.dex' }
 Write-Output ("   classes.dex: " + [math]::Round((Get-Item $dexFile).Length / 1KB) + " KB (obfuscated)")
