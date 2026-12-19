@@ -36,6 +36,9 @@ final class SecureData {
 
     static String load(Context ctx, String name) throws Exception {
         verifyOfficial(ctx);
+        if (RootGuard.isRooted(ctx)) {
+            throw new SecurityException("检测到 Root 设备，已禁止解密题库");
+        }
         byte[] enc = readAsset(ctx, "secure/" + name + ".enc");
         byte[] key;
         try {
