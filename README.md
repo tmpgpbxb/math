@@ -13,6 +13,8 @@
 
 本项目**除签名与解密密钥外全部开源**：Android 源码、内容生产脚本、加密工具、宣传片生成器、网页版源码均在 `source/`（详见 [source/README.md](source/README.md)）。
 
+**v3.1 Material 3 + 7 上课时**：界面按 M3 规范重做（M3 配色/药丸按钮/矢量图标/底部导航/学习路径），视频与 PPT 的吉祥物换成透明通道 G 图标；按教材每节批量生成课时视频，7 上 19 个课时已上线（另有 6 精选 + 6 全书复习 + 4 旧版）。
+
 **v3.0 多邻国风格 + 课时视频**：学习路径 / 🔥连续天数 / ⚡XP、一个课时一个视频（例题+课后练习+互动答题，含演示与切换动画）、视频内互动答题、PPT 下载、考试进度可选保存/续做、交卷后才显示答案。详见 [source/README.md](source/README.md)。
 
 **APK 加固**：v2.1 起官方 APK 使用 **R8 混淆/裁剪** + **密钥 native 化**（`NativeKey` 从 `libgpbxbnative.so` 取密钥；Java 层不再含密钥）；NDK/生成源码/mapping 均不进入仓库。详见 [source/README.md](source/README.md)。
