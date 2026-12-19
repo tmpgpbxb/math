@@ -50,6 +50,10 @@ public final class Store {
     }
 
     public static void downloadSync(String url, File out, Progress progress) throws Exception {
+        downloadSync(url, out, progress, 15000, 30000);
+    }
+
+    public static void downloadSync(String url, File out, Progress progress, int connectMs, int readMs) throws Exception {
         File tmp = new File(out.getParentFile(), out.getName() + ".part");
         HttpURLConnection conn = null;
         FileOutputStream os = null;
@@ -57,8 +61,8 @@ public final class Store {
             long existing = tmp.exists() ? tmp.length() : 0;
             URL u = new URL(url);
             conn = (HttpURLConnection) u.openConnection();
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout(30000);
+            conn.setConnectTimeout(connectMs);
+            conn.setReadTimeout(readMs);
             conn.setInstanceFollowRedirects(true);
             conn.setRequestProperty("User-Agent", "gpbxbxh-math-app/1.3");
             conn.setRequestProperty("Accept-Encoding", "identity");
