@@ -1,10 +1,8 @@
 {
-    "size":  1246187,
-    "apk":  "apk/gpbxb-math.apk",
-    "minVersionCode":  6,
-    "mandatory":  true,
-    "url":  "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-    "versionCode":  6,
-    "notes":  "v1.5 更新：\n• 新增强制更新：检测到新版本时必须更新，不更新无法继续使用；\n• 更新窗口不可取消，可选择「应用内更新」或「浏览器更新」；返回应用或重新打开仍会要求更新；\n• 题库 / 习题 / 答案继续使用 AES-256-GCM 加密，仅官方发布版可解密；\n• 修复若干问题。",
-    "versionName":  "1.5"
+  "versionCode": 7,
+  "versionName": "1.6",
+  "apk": "apk/gpbxb-math.apk",
+  "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
+  "size": 1246187,
+  "notes": "v1.6 更新：\n• 强制更新改为由服务器紧急更新文件 data/emergency.json 触发：只有服务器发布紧急更新时才强制更新；普通新版本仍为可选更新；\n• 取消安装 / 从浏览器返回 / 重启应用后，紧急更新窗口会再次弹出，直到完成更新或服务器撤销紧急更新；\n• 修复若干问题。"
 }
