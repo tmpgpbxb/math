@@ -26,6 +26,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
@@ -63,7 +64,8 @@ public class VideoActivity extends Activity {
     private MediaPlayer player;
     private FrameLayout stage;
     private LinearLayout loadingBox;
-    private TextView statusTxt, sizeLabel, bigPlay, timeLabel, speedBtn, chapterLabel, cacheBtn, pptBtn;
+    private TextView statusTxt, sizeLabel, timeLabel, speedBtn, chapterLabel, cacheBtn, pptBtn;
+    private ImageView bigPlay;
     private ProgressBar loadingBar;
     private SeekBar seekBar;
     private LinearLayout chapterRow, quizRow;
@@ -178,8 +180,7 @@ public class VideoActivity extends Activity {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
         bar.setBackgroundColor(Ui.SURFACE);
-        TextView back = Ui.text(this, "←", 24, Ui.ON_SURFACE, true);
-        back.setPadding(Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 10), Ui.dp(this, 2));
+        ImageView back = Ui.iconButton(this, R.drawable.ic_back, Ui.ON_SURFACE);
         back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { finish(); } });
         bar.addView(back);
         TextView titleTv = Ui.text(this, title, 16, Ui.ON_SURFACE, true);
@@ -188,16 +189,15 @@ public class VideoActivity extends Activity {
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         bar.addView(titleTv, tlp);
         if (ppt != null && ppt.length() > 0) {
-            pptBtn = Ui.text(this, "PPT ⬇", 13, Ui.PRIMARY_DARK, true);
-            pptBtn.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 14, this));
-            pptBtn.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+            pptBtn = Ui.text(this, "PPT", 13, Ui.ON_TERTIARY_CONTAINER, true);
+            pptBtn.setBackgroundDrawable(Ui.ripple(Ui.TERTIARY_CONTAINER, 8, this));
+            pptBtn.setPadding(Ui.dp(this, 12), Ui.dp(this, 7), Ui.dp(this, 12), Ui.dp(this, 7));
             pptBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { downloadPpt(); } });
             LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            plp.leftMargin = Ui.dp(this, 6);
+            plp.leftMargin = Ui.dp(this, 4);
             bar.addView(pptBtn, plp);
         }
-        TextView full = Ui.text(this, "全屏", 13, Ui.ON_SURFACE_VARIANT, true);
-        full.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 6), Ui.dp(this, 5));
+        ImageView full = Ui.iconButton(this, R.drawable.ic_fullscreen, Ui.ON_SURFACE_VARIANT);
         full.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleOrientation(); } });
         bar.addView(full);
         mainCol.addView(bar);
@@ -242,9 +242,12 @@ public class VideoActivity extends Activity {
         stage.addView(chapterLabel, clp);
 
         // big play button
-        bigPlay = Ui.text(this, "▶", 34, 0xFFFFFFFF, true);
-        bigPlay.setGravity(Gravity.CENTER);
+        bigPlay = new ImageView(this);
+        bigPlay.setImageResource(R.drawable.ic_play);
+        bigPlay.setColorFilter(0xFFFFFFFF);
+        bigPlay.setScaleType(ImageView.ScaleType.CENTER);
         bigPlay.setBackgroundDrawable(Ui.round(0x99000000, 44, this));
+        bigPlay.setPadding(Ui.dp(this, 20), Ui.dp(this, 20), Ui.dp(this, 20), Ui.dp(this, 20));
         bigPlay.setLayoutParams(new FrameLayout.LayoutParams(Ui.dp(this, 78), Ui.dp(this, 78), Gravity.CENTER));
         bigPlay.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { togglePlay(); } });
         stage.addView(bigPlay);
@@ -275,8 +278,8 @@ public class VideoActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView play = Ui.text(this, "▶/❚❚", 16, Ui.ON_SURFACE, true);
-        play.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 6));
+        ImageView play = Ui.iconButton(this, R.drawable.ic_play, Ui.ON_SURFACE);
+        play.setTag("play");
         play.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { togglePlay(); } });
         row.addView(play);
         TextView minus = Ui.text(this, "-10s", 12, Ui.ON_SURFACE_VARIANT, true);
@@ -570,7 +573,7 @@ public class VideoActivity extends Activity {
         for (int i = 0; i < quizzes.length(); i++) {
             final int idx = i;
             boolean ok = answered.contains(i);
-            TextView c = Ui.text(this, (ok ? "✓ " : "▶ ") + "互动题 " + (i + 1), 12, ok ? Ui.PRIMARY_DARK : Ui.BLUE_T, true);
+            TextView c = Ui.text(this, (ok ? "" : "") + "互动题 " + (i + 1), 12, ok ? Ui.PRIMARY_DARK : Ui.BLUE_T, true);
             c.setBackgroundDrawable(Ui.round(ok ? Ui.PRIMARY_CONTAINER : Ui.SECONDARY_CONTAINER, 14, this));
             c.setPadding(Ui.dp(this, 11), Ui.dp(this, 5), Ui.dp(this, 11), Ui.dp(this, 5));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -622,7 +625,7 @@ public class VideoActivity extends Activity {
                     }
                     quizFeedback2.setVisibility(View.VISIBLE);
                     quizFeedback2.setTextColor(right ? Ui.PRIMARY_DARK : Ui.ERROR);
-                    quizFeedback2.setText((right ? "✓ 回答正确！" : "✗ 再想想～ 正确答案是 " + "ABCD".charAt(ans) + "。")
+                    quizFeedback2.setText((right ? "回答正确！" : "✗ 再想想～ 正确答案是 " + "ABCD".charAt(ans) + "。")
                             + "\n" + q.optString("explain", ""));
                     if (right && !answered.contains(idx)) {
                         answered.add(idx);
@@ -680,9 +683,7 @@ public class VideoActivity extends Activity {
 
     private void showDone() {
         doneCol.removeAllViews();
-        TextView owl = Ui.text(this, "🦉", 64, Ui.PRIMARY, true);
-        owl.setGravity(Gravity.CENTER);
-        doneCol.addView(owl);
+        doneCol.addView(Ui.logo(this, 84));
         TextView h = Ui.text(this, "本节完成！", 30, Ui.ON_SURFACE, true);
         h.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 6));
         doneCol.addView(h);
