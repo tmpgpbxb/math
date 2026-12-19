@@ -1,0 +1,17 @@
+# R8 / ProGuard rules for 狗屁数学
+-keepattributes InnerClasses,EnclosingMethod,Signature
+-keep class com.gpbxbxh.math.MainActivity { *; }
+-keep class com.gpbxbxh.math.BankActivity { *; }
+-keep class com.gpbxbxh.math.ExamActivity { *; }
+-keep class com.gpbxbxh.math.ExercisesActivity { *; }
+-keep class com.gpbxbxh.math.KnowledgeActivity { *; }
+-keep class com.gpbxbxh.math.PdfActivity { *; }
+-keep class com.gpbxbxh.math.VideoActivity { *; }
+-keep class com.gpbxbxh.math.SettingsActivity { *; }
+-keep class com.gpbxbxh.math.DownloadService { *; }
+-keep class com.gpbxbxh.math.NativeKey { *; }
+-keepclasseswithmembers class * { native <methods>; }
+-keep class com.gpbxbxh.math.R { *; }
+-keep class com.gpbxbxh.math.R$* { *; }
+-dontwarn android.**
+-dontwarn org.json.**
