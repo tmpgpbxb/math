@@ -95,26 +95,53 @@ public class ExamActivity extends Activity {
     private void toast(String s) { try { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {} }
 
     private void loadData() {
-        try {
-            String bankBody = SecureData.load(this, "problems");
-            JSONArray arr = new JSONObject(bankBody).getJSONArray("questions");
-            for (int i = 0; i < arr.length(); i++) {
-                JSONObject q = arr.getJSONObject(i);
-                bank.put(q.optInt("id", 0), q);
+        root.removeAllViews();
+        root.addView(bar("考试模拟", new Runnable() { public void run() { finish(); } }));
+        TextView loading = Ui.text(this, "正在加载 10000+ 题库与 186 套试卷…", 14, Ui.ON_SURFACE_VARIANT, false);
+        loading.setPadding(Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 16));
+        root.addView(loading);
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    final String bankBody = SecureData.load(ExamActivity.this, "problems");
+                    final String examBody = SecureData.load(ExamActivity.this, "exams");
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (isFinishing()) return;
+                            try {
+                                bank.clear();
+                                JSONArray arr = new JSONObject(bankBody).getJSONArray("questions");
+                                for (int i = 0; i < arr.length(); i++) {
+                                    JSONObject q = arr.getJSONObject(i);
+                                    bank.put(q.optInt("id", 0), q);
+                                }
+                                JSONObject ex = new JSONObject(examBody);
+                                examProvinces = ex.optJSONArray("provinces");
+                                examLevels = ex.optJSONArray("levels");
+                                examPapers = ex.optJSONArray("papers");
+                                showPicker();
+                            } catch (Exception e) {
+                                showLoadError(e);
+                            }
+                        }
+                    });
+                } catch (final Exception e) {
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (!isFinishing()) showLoadError(e);
+                        }
+                    });
+                }
             }
-            String examBody = SecureData.load(this, "exams");
-            JSONObject ex = new JSONObject(examBody);
-            examProvinces = ex.optJSONArray("provinces");
-            examLevels = ex.optJSONArray("levels");
-            examPapers = ex.optJSONArray("papers");
-            showPicker();
-        } catch (Exception e) {
-            root.removeAllViews();
-            root.addView(bar("考试模拟", null));
-            TextView t = Ui.text(this, "试卷已加密，仅官方发布版（release）可解密：" + e.getMessage(), 14, Ui.ON_SURFACE_VARIANT, false);
-            t.setPadding(Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 16));
-            root.addView(t);
-        }
+        }).start();
+    }
+
+    private void showLoadError(Exception e) {
+        root.removeAllViews();
+        root.addView(bar("考试模拟", new Runnable() { public void run() { finish(); } }));
+        TextView t = Ui.text(this, "加载失败（仅官方发布版可解密）：" + e.getMessage(), 14, Ui.ON_SURFACE_VARIANT, false);
+        t.setPadding(Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 16));
+        root.addView(t);
     }
 
     private LinearLayout bar(String title, final Runnable backAction) {
