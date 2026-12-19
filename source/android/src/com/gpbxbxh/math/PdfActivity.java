@@ -65,6 +65,7 @@ public class PdfActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (RootGuard.enforce(this)) return;
         final String url = getIntent().getStringExtra("url");
         String title = getIntent().getStringExtra("title");
 
