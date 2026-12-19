@@ -207,4 +207,22 @@ public class ExercisesActivity extends Activity {
                 .setPositiveButton("关闭", null)
                 .show();
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Updater.onResume(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Updater.onPause(this);
+    }
+
+    @Override
+    protected void onDestroy() {
+        Updater.stop(this);
+        super.onDestroy();
+    }
 }
