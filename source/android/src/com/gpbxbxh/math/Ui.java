@@ -1,52 +1,75 @@
 package com.gpbxbxh.math;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * UI helpers — Duolingo-inspired theme (v3.0):
- * bright green primary, chunky 3D buttons, rounded cards, rounded typeface, playful accents.
+ * Material 3 theme + small UI helpers (v3.1).
+ *
+ * Color roles follow a green-seeded M3 tonal scheme: primary #386A20, primaryContainer #B8F397,
+ * secondaryContainer #D9E7CB, tertiaryContainer #BBEBEC, surface #F9FAF5, surfaceContainer
+ * #EDEEE9, outlineVariant #C3C8BB ... Gamification (learning path, streak/XP, G mascot) stays,
+ * but components follow M3: pill buttons with ripple, 16dp cards with 1dp outline, 24dp
+ * Material icons (vector drawables, never emoji), 48dp touch targets, M3 navigation bar.
  */
 public final class Ui {
-    public static final int PRIMARY = 0xFF58CC02;
-    public static final int PRIMARY_DARK = 0xFF3F8F00;
+    // M3 color roles (green seed)
+    public static final int PRIMARY = 0xFF386A20;
     public static final int ON_PRIMARY = 0xFFFFFFFF;
-    public static final int PRIMARY_CONTAINER = 0xFFD7FFB8;
-    public static final int ON_PRIMARY_CONTAINER = 0xFF2E5A00;
-    public static final int SECONDARY_CONTAINER = 0xFFDDF4FF;
-    public static final int ON_SECONDARY_CONTAINER = 0xFF0A4A6B;
-    public static final int TERTIARY_CONTAINER = 0xFFFFF1C2;
-    public static final int ON_TERTIARY_CONTAINER = 0xFF6B4E00;
-    public static final int SURFACE = 0xFFFFFFFF;
-    public static final int SURFACE_CONTAINER = 0xFFF7F7F7;
-    public static final int SURFACE_CONTAINER_HIGH = 0xFFEFEFEF;
-    public static final int ON_SURFACE = 0xFF3C3C3C;
-    public static final int ON_SURFACE_VARIANT = 0xFF777777;
-    public static final int OUTLINE = 0xFFAFAFAF;
-    public static final int OUTLINE_VARIANT = 0xFFE5E5E5;
-    public static final int ERROR = 0xFFFF4B4B;
-    public static final int ERROR_CONTAINER = 0xFFFFDFE0;
-    public static final int SUCCESS = 0xFF3F8F00;
-    public static final int SUCCESS_CONTAINER = 0xFFD7FFB8;
+    public static final int PRIMARY_CONTAINER = 0xFFB8F397;
+    public static final int ON_PRIMARY_CONTAINER = 0xFF042100;
+    public static final int SECONDARY = 0xFF55624C;
+    public static final int ON_SECONDARY = 0xFFFFFFFF;
+    public static final int SECONDARY_CONTAINER = 0xFFD9E7CB;
+    public static final int ON_SECONDARY_CONTAINER = 0xFF131F0D;
+    public static final int TERTIARY = 0xFF386667;
+    public static final int ON_TERTIARY = 0xFFFFFFFF;
+    public static final int TERTIARY_CONTAINER = 0xFFBBEBEC;
+    public static final int ON_TERTIARY_CONTAINER = 0xFF002020;
+    public static final int SURFACE = 0xFFF9FAF5;
+    public static final int SURFACE_CONTAINER_LOWEST = 0xFFFFFFFF;
+    public static final int SURFACE_CONTAINER_LOW = 0xFFF3F4EF;
+    public static final int SURFACE_CONTAINER = 0xFFEDEEE9;
+    public static final int SURFACE_CONTAINER_HIGH = 0xFFE7E8E3;
+    public static final int SURFACE_CONTAINER_HIGHEST = 0xFFE2E3DE;
+    public static final int SURFACE_VARIANT = 0xFFE2E3DE;
+    public static final int ON_SURFACE = 0xFF1A1C18;
+    public static final int ON_SURFACE_VARIANT = 0xFF43483E;
+    public static final int OUTLINE = 0xFF74796D;
+    public static final int OUTLINE_VARIANT = 0xFFC3C8BB;
+    public static final int ERROR = 0xFFBA1A1A;
+    public static final int ON_ERROR = 0xFFFFFFFF;
+    public static final int ERROR_CONTAINER = 0xFFFFDAD6;
+    public static final int ON_ERROR_CONTAINER = 0xFF410002;
+    public static final int SUCCESS = 0xFF386A20;
+    public static final int SUCCESS_CONTAINER = 0xFFB8F397;
     public static final int WHITE = 0xFFFFFFFF;
-    public static final int BLUE = 0xFF1CB0F6;
-    public static final int BLUE_T = 0xFF0A4A6B;
-    public static final int GREEN_T = 0xFF2E5A00;
-    public static final int YELLOW_T = 0xFF6B4E00;
-    public static final int YELLOW = 0xFFFFC800;
-    public static final int PURPLE = 0xFFCE82FF;
-    public static final int ORANGE = 0xFFFF9600;
-    public static final int RED = 0xFFFF4B4B;
+    // accent / compatibility aliases
+    public static final int PRIMARY_DARK = 0xFF2E5A00;
+    public static final int GREEN_DARK = 0xFF2E5A00;
+    public static final int GREEN_T = 0xFF042100;
+    public static final int BLUE = 0xFF00658F;
+    public static final int BLUE_T = 0xFF004E6E;
+    public static final int BLUE_L = 0xFFD9E7CB;
+    public static final int YELLOW = 0xFF7D5700;
+    public static final int YELLOW_T = 0xFF5C4000;
+    public static final int YELLOW_L = 0xFFBBEBEC;
+    public static final int PURPLE = 0xFF6B5778;
+    public static final int ORANGE = 0xFF8B5000;
+    public static final int RED = 0xFFBA1A1A;
 
     private Ui() {}
 
@@ -66,7 +89,7 @@ public final class Ui {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fill);
         d.setCornerRadius(dp(c, radiusDp));
-        d.setStroke(dp(c, 2), stroke);
+        d.setStroke(Math.max(1, dp(c, 1)), stroke);
         return d;
     }
 
@@ -78,21 +101,17 @@ public final class Ui {
         return s;
     }
 
-    private static int darken(int color, float factor) {
-        int r = (int) (Color.red(color) * factor);
-        int g = (int) (Color.green(color) * factor);
-        int b = (int) (Color.blue(color) * factor);
-        return Color.rgb(Math.max(0, Math.min(255, r)), Math.max(0, Math.min(255, g)), Math.max(0, Math.min(255, b)));
+    /** Ripple over a rounded fill (M3 interactive surface). */
+    public static Drawable ripple(int fill, float radiusDp, Context c) {
+        return new RippleDrawable(ColorStateList.valueOf(0x33000000), round(fill, radiusDp, c), null);
     }
 
-    /** Chunky "3D" button: face on a darker bottom lip (Duolingo-style). */
-    private static Drawable btnBg(int fill, boolean pressed, Context c) {
-        int dark = darken(fill, 0.74f);
-        GradientDrawable shadow = round(dark, 16, c);
-        GradientDrawable face = round(pressed ? dark : fill, 16, c);
-        LayerDrawable ld = new LayerDrawable(new Drawable[]{shadow, face});
-        ld.setLayerInset(1, 0, pressed ? dp(c, 3) : 0, 0, pressed ? dp(c, 1) : dp(c, 4));
-        return ld;
+    public static Drawable rippleStroke(int fill, int stroke, float radiusDp, Context c) {
+        return new RippleDrawable(ColorStateList.valueOf(0x22000000), roundStroke(fill, stroke, radiusDp, c), null);
+    }
+
+    public static Drawable rippleOnly(float radiusDp, Context c) {
+        return new RippleDrawable(ColorStateList.valueOf(0x22000000), null, round(0xFFFFFFFF, radiusDp, c));
     }
 
     public static TextView text(Context c, CharSequence s, float sp, int color, boolean bold) {
@@ -100,31 +119,54 @@ public final class Ui {
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
-        try {
-            t.setTypeface(Typeface.create("sans-serif-rounded", bold ? Typeface.BOLD : Typeface.NORMAL));
-        } catch (Exception e) {
-            if (bold) t.setTypeface(t.getTypeface(), Typeface.BOLD);
-        }
+        t.setTypeface(Typeface.create("sans-serif", bold ? Typeface.BOLD : Typeface.NORMAL));
         return t;
     }
 
+    /** M3 filled button: pill (20dp), 40dp height, label 14sp, ripple. */
     public static TextView button(Context c, CharSequence s, int fill, int fillPressed, int textColor) {
-        TextView t = text(c, s, 15, textColor, true);
+        TextView t = text(c, s, 14, textColor, true);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(c, 18), dp(c, 10), dp(c, 18), dp(c, 14));
-        StateListDrawable st = new StateListDrawable();
-        st.addState(new int[]{android.R.attr.state_pressed}, btnBg(fill, true, c));
-        st.addState(new int[]{}, btnBg(fill, false, c));
-        t.setBackgroundDrawable(st);
+        t.setPadding(dp(c, 22), dp(c, 10), dp(c, 22), dp(c, 10));
+        t.setBackgroundDrawable(ripple(fill, 20, c));
         t.setClickable(true);
+        t.setMinHeight(dp(c, 40));
         return t;
     }
 
+    /** M3 filled tonal button (secondaryContainer / onSecondaryContainer). */
+    public static TextView tonalButton(Context c, CharSequence s, int bg, int fg) {
+        return button(c, s, bg, bg, fg);
+    }
+
+    /** M3 outlined button (transparent surface, 1dp outline). */
+    public static TextView outlinedButton(Context c, CharSequence s, int fg) {
+        TextView t = text(c, s, 14, fg, true);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(c, 22), dp(c, 10), dp(c, 22), dp(c, 10));
+        t.setBackgroundDrawable(rippleStroke(SURFACE, OUTLINE, 20, c));
+        t.setClickable(true);
+        t.setMinHeight(dp(c, 40));
+        return t;
+    }
+
+    /** M3 filled card: 16dp radius, 1dp outlineVariant, 16dp padding, white surface. */
     public static LinearLayout card(Context c) {
         LinearLayout v = new LinearLayout(c);
         v.setOrientation(LinearLayout.VERTICAL);
-        v.setBackgroundDrawable(roundStroke(WHITE, OUTLINE_VARIANT, 18, c));
-        v.setPadding(dp(c, 16), dp(c, 16), dp(c, 16), dp(c, 16));
+        v.setBackgroundDrawable(roundStroke(SURFACE_CONTAINER_LOWEST, OUTLINE_VARIANT, 16, c));
+        int p = dp(c, 16);
+        v.setPadding(p, p, p, p);
+        return v;
+    }
+
+    /** Tonal card on surfaceContainer (for hero / grouped blocks). */
+    public static LinearLayout tonalCard(Context c) {
+        LinearLayout v = new LinearLayout(c);
+        v.setOrientation(LinearLayout.VERTICAL);
+        v.setBackgroundDrawable(round(SURFACE_CONTAINER, 24, c));
+        int p = dp(c, 20);
+        v.setPadding(p, p, p, p);
         return v;
     }
 
@@ -139,6 +181,41 @@ public final class Ui {
         View v = new View(c);
         v.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(c, heightDp)));
         return v;
+    }
+
+    /** Material icon (vector drawable) tinted with a color role. */
+    public static ImageView icon(Context c, int resId, int tintColor, int sizeDp) {
+        ImageView iv = new ImageView(c);
+        iv.setImageResource(resId);
+        iv.setColorFilter(tintColor);
+        iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int s = dp(c, sizeDp);
+        iv.setLayoutParams(new LinearLayout.LayoutParams(s, s));
+        return iv;
+    }
+
+    /** 48dp touch-target icon button with ripple; icon 24dp. */
+    public static ImageView iconButton(Context c, int resId, int tintColor) {
+        ImageView iv = new ImageView(c);
+        iv.setImageResource(resId);
+        iv.setColorFilter(tintColor);
+        iv.setScaleType(ImageView.ScaleType.CENTER);
+        int s = dp(c, 48);
+        iv.setLayoutParams(new LinearLayout.LayoutParams(s, s));
+        iv.setPadding(dp(c, 12), dp(c, 12), dp(c, 12), dp(c, 12));
+        iv.setBackgroundDrawable(rippleOnly(24, c));
+        iv.setClickable(true);
+        return iv;
+    }
+
+    /** App G logo (transparent PNG). */
+    public static ImageView logo(Context c, int sizeDp) {
+        ImageView iv = new ImageView(c);
+        iv.setImageResource(R.drawable.g_logo);
+        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        int s = dp(c, sizeDp);
+        iv.setLayoutParams(new LinearLayout.LayoutParams(s, s));
+        return iv;
     }
 
     public static int color(int hex) {
