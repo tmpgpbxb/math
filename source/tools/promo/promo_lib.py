@@ -129,8 +129,14 @@ def _bg_base():
     return img
 
 
+_BG_LAST = {"k": None, "img": None}
+
+
 def background(t, theme="math"):
-    """Animated M3 background (cached gradient/dots + moving blobs)."""
+    """Animated M3 background (cached gradient/dots + moving blobs, re-rendered at 2 fps)."""
+    key = int(t * 2)
+    if _BG_LAST["k"] == key and _BG_LAST["img"] is not None:
+        return _BG_LAST["img"].copy()
     img = _bg_base().copy()
     d = ImageDraw.Draw(img, "RGBA")
     # soft moving blobs
@@ -143,11 +149,16 @@ def background(t, theme="math"):
     for (fx, fy, rad, alpha, sp, col) in blobs:
         cx = int(W * fx + math.sin(t * sp * 0.8) * 46)
         cy = int(H * fy + math.cos(t * sp * 0.7) * 34)
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
         for k in range(7):
             rr = int(rad * (1 - k * 0.11))
-            a = int(255 * alpha * (0.030 + k * 0.006))
-            d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col + (a,))
-    return img
+            a = int(255 * alpha * (0.040 + k * 0.013))
+            ld.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col + (a,))
+        img = Image.alpha_composite(img, layer)
+    _BG_LAST["k"] = key
+    _BG_LAST["img"] = img
+    return img.copy()
 
 
 def brand_chip(d, kicker, x=100, y=74):
