@@ -11,6 +11,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -35,10 +36,13 @@ public final class Net {
     /** GitHub Pages origin (fallback). */
     public static final String GH_ROOT = "https://tmpgpbxb.github.io/math/";
     /** CDN mirrors, tried before GitHub Pages. */
+    /** Raw-file proxy that is usually fast and reliable in mainland China. */
+    public static final String PROXY_ROOT = "https://gh-proxy.com/https://raw.githubusercontent.com/tmpgpbxb/math/main/";
     public static final String[] MIRROR_BASES = {
-            "https://cdn.jsdelivr.net/gh/tmpgpbxb/math@main/",
-            "https://fastly.jsdelivr.net/gh/tmpgpbxb/math@main/",
+            PROXY_ROOT,
             "https://gcore.jsdelivr.net/gh/tmpgpbxb/math@main/",
+            "https://fastly.jsdelivr.net/gh/tmpgpbxb/math@main/",
+            "https://cdn.jsdelivr.net/gh/tmpgpbxb/math@main/",
             "https://raw.githubusercontent.com/tmpgpbxb/math/main/"
     };
 
@@ -55,7 +59,117 @@ public final class Net {
     }
 
     private static boolean isVersionCheck(String url) {
-        return url != null && url.endsWith("data/version.json");
+        return url != null && (url.contains("data/version.json") || url.contains("data/emergency.json"));
+    }
+
+    /**
+     * Fresh JSON fetch straight from GitHub Pages, with no mirror and no local cache fallback.
+     * Used for version.json / emergency.json: freshness matters more than speed here, and 404 /
+     * network errors must be distinguishable by the caller.
+     */
+    public static void getFresh(final String url, final Cb cb) {
+        new Thread(new Runnable() {
+            public void run() {
+                String body = null;
+                Exception error = null;
+                HttpURLConnection conn = null;
+                try {
+                    URL uu = new URL(url);
+                    conn = (HttpURLConnection) uu.openConnection();
+                    conn.setConnectTimeout(6000);
+                    conn.setReadTimeout(12000);
+                    conn.setInstanceFollowRedirects(true);
+                    conn.setRequestProperty("User-Agent", "gpbxbxh-math-app/1.4");
+                    conn.setRequestProperty("Accept", "application/json, text/plain, */*");
+                    conn.setRequestProperty("Accept-Encoding", "identity");
+                    conn.setRequestProperty("Cache-Control", "no-cache");
+                    int code = conn.getResponseCode();
+                    if (code >= 200 && code < 300) {
+                        InputStream in = conn.getInputStream();
+                        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                        byte[] buf = new byte[8192];
+                        int n;
+                        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                        in.close();
+                        body = new String(bo.toByteArray(), "UTF-8");
+                    } else {
+                        error = new Exception("HTTP " + code);
+                    }
+                } catch (Exception e) {
+                    error = e;
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+                final String result = body;
+                final Exception err = error;
+                MAIN.post(new Runnable() {
+                    public void run() { cb.done(result, err); }
+                });
+            }
+        }).start();
+    }
+
+    private static String sha256(File f) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        FileInputStream in = new FileInputStream(f);
+        byte[] buf = new byte[65536];
+        int n;
+        try {
+            while ((n = in.read(buf)) > 0) md.update(buf, 0, n);
+        } finally {
+            try { in.close(); } catch (Exception ignored) {}
+        }
+        byte[] h = md.digest();
+        StringBuilder sb = new StringBuilder();
+        for (byte b : h) sb.append(String.format("%02x", b));
+        return sb.toString();
+    }
+
+    /**
+     * Fast APK/resource download: tries mirrors in fast order, short timeouts, fresh .part for
+     * each candidate, and verifies SHA-256 when the server supplied one (so a stale CDN copy of
+     * an older APK is rejected and the next mirror is tried).
+     */
+    public static void downloadFast(final String url, final File target, final String expectedSha,
+                                    final FileCb cb, final PctCb pct) {
+        new Thread(new Runnable() {
+            public void run() {
+                Exception error = null;
+                boolean ok = false;
+                final File part = new File(target.getParentFile(), target.getName() + ".part");
+                for (String u : candidates(url)) {
+                    try {
+                        try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
+                        try { if (part.exists()) part.delete(); } catch (Exception ignored) {}
+                        Store.downloadSync(u, target, pct == null ? null : new Store.Progress() {
+                            public void onProgress(final int percent, final long done, final long total) {
+                                MAIN.post(new Runnable() {
+                                    public void run() { pct.onProgress(percent, done, total); }
+                                });
+                            }
+                        }, 5000, 12000);
+                        if (expectedSha != null && expectedSha.length() == 64) {
+                            String got = sha256(target);
+                            if (!got.equalsIgnoreCase(expectedSha)) {
+                                throw new Exception("镜像文件校验失败（可能为旧缓存）");
+                            }
+                        }
+                        ok = true;
+                        error = null;
+                        break;
+                    } catch (Exception e) {
+                        error = e;
+                        try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
+                        try { if (part.exists()) part.delete(); } catch (Exception ignored) {}
+                    }
+                }
+                final File f = ok ? target : null;
+                final Exception err = error;
+                MAIN.post(new Runnable() {
+                    public void run() { cb.done(f, err); }
+                });
+            }
+        }).start();
     }
 
     public static void get(final String url, final Cb cb) {
