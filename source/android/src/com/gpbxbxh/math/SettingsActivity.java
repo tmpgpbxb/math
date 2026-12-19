@@ -96,6 +96,36 @@ public class SettingsActivity extends Activity {
         });
         actions.addView(update, ulp);
         root.addView(actions);
+
+        // 更新调试（假更新）：验证紧急更新窗口 / 通知 / 进度缓存与断点续传 / 安装流程
+        LinearLayout debugRow = new LinearLayout(this);
+        debugRow.setOrientation(LinearLayout.HORIZONTAL);
+        debugRow.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 12));
+        TextView fake = Ui.button(this, "假更新调试", 0xFFFFFFFF, 0xFFEDEDED, Ui.PRIMARY);
+        fake.setBackgroundDrawable(Ui.roundStroke(0xFFFFFFFF, Ui.OUTLINE_VARIANT, 24, this));
+        fake.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { Updater.debugFakeUpdate(SettingsActivity.this); }
+        });
+        debugRow.addView(fake);
+        TextView exitFake = Ui.button(this, "关假更新", 0xFFFFFFFF, 0xFFEDEDED, Ui.ON_SURFACE_VARIANT);
+        exitFake.setBackgroundDrawable(Ui.roundStroke(0xFFFFFFFF, Ui.OUTLINE_VARIANT, 24, this));
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        flp.leftMargin = Ui.dp(this, 8);
+        exitFake.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { Updater.exitDebugFake(SettingsActivity.this); }
+        });
+        debugRow.addView(exitFake, flp);
+        TextView clearCache = Ui.button(this, "清缓存", 0xFFFFFFFF, 0xFFEDEDED, Ui.ERROR);
+        clearCache.setBackgroundDrawable(Ui.roundStroke(0xFFFFFFFF, Ui.OUTLINE_VARIANT, 24, this));
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        clp.leftMargin = Ui.dp(this, 8);
+        clearCache.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { Updater.clearUpdateCache(SettingsActivity.this); }
+        });
+        debugRow.addView(clearCache, clp);
+        root.addView(debugRow);
         setContentView(root);
 
         dlReceiver = new BroadcastReceiver() {
