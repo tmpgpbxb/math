@@ -6,9 +6,11 @@ import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.os.Build;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.security.MessageDigest;
+import java.util.zip.GZIPInputStream;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
@@ -49,7 +51,25 @@ final class SecureData {
         System.arraycopy(enc, MAGIC.length + NONCE, ct, 0, ct.length);
         Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
         c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, nonce));
-        return new String(c.doFinal(ct), "UTF-8");
+        byte[] plain = c.doFinal(ct);
+        return new String(maybeGunzip(plain), "UTF-8");
+    }
+
+    /** Newer resource packs are gzip-compressed before encryption (smaller APK). */
+    private static byte[] maybeGunzip(byte[] data) throws Exception {
+        if (data.length >= 2 && (data[0] & 0xFF) == 0x1f && (data[1] & 0xFF) == 0x8b) {
+            GZIPInputStream in = new GZIPInputStream(new ByteArrayInputStream(data));
+            try {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                return out.toByteArray();
+            } finally {
+                try { in.close(); } catch (Exception ignored) {}
+            }
+        }
+        return data;
     }
 
     private static void verifyOfficial(Context ctx) throws Exception {
