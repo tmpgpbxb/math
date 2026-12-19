@@ -33,13 +33,18 @@ import java.io.OutputStream;
 /**
  * Update checker.
  *
- * - version.json is checked at launch and every 60s.
- * - If the server version is newer:
- *     * mandatory update when version.json has "mandatory": true (or "force": true)
- *       or the installed versionCode is lower than "minVersionCode";
- *       a non-cancelable dialog blocks the whole app until the user updates
- *       ("应用内更新" or "浏览器更新"); it reappears on every resume / next launch.
- *     * otherwise the classic optional dialog is shown (应用内更新 / 浏览器更新).
+ * Two independent server files:
+ *   data/version.json    - normal releases. If versionCode > installed, a NORMAL, cancelable
+ *                          dialog offers 应用内更新 / 浏览器更新. No forcing here.
+ *   data/emergency.json  - ONLY present/active when the server declares an emergency update.
+ *                          When active and the installed version is below its target version,
+ *                          a non-cancelable "紧急更新" dialog blocks the whole app until the
+ *                          user updates (应用内更新 or 浏览器更新) or the server withdraws the
+ *                          emergency file. Removing the file (HTTP 404) or "active": false
+ *                          lifts the block again.
+ *
+ * The emergency file is fetched with a cache-busting timestamp at launch, every 60s, on every
+ * resume, and right after an install is cancelled / the browser is closed.
  */
 public final class Updater {
     private static final long INTERVAL = 60_000L;
@@ -53,24 +58,25 @@ public final class Updater {
     private static boolean forceDialogShowing = false;
     private static int promptedCode = -1;
     private static AlertDialog optionalDialog;
+    private static AlertDialog forceDialog;
     private static File pendingFile;
     private static BroadcastReceiver receiver;
 
     private static final class Forced {
         final int code;
         final String name;
-        final String notes;
+        final String reason;
         final String url;
 
-        Forced(int code, String name, String notes, String url) {
+        Forced(int code, String name, String reason, String url) {
             this.code = code;
             this.name = name;
-            this.notes = notes;
+            this.reason = reason;
             this.url = url;
         }
     }
 
-    /** Set once a mandatory update is known; survives dialog dismissal / resume. */
+    /** Non-null while the server's emergency update is active and we are still outdated. */
     private static Forced pendingForced;
 
     private static final Runnable TICK = new Runnable() {
@@ -95,8 +101,7 @@ public final class Updater {
             H.removeCallbacks(TICK);
             H.postDelayed(TICK, 1500L);
         }
-        // Check right away (instead of waiting for the first 60s tick): a mandatory update
-        // should block the app as early as possible.
+        // Check right away as well: an emergency update should block as early as possible.
         H.postDelayed(new Runnable() {
             public void run() {
                 Activity act = activity;
@@ -112,6 +117,7 @@ public final class Updater {
             forceDialogShowing = false;
             dialogShowing = false;
             optionalDialog = null;
+            forceDialog = null;
         }
     }
 
@@ -125,18 +131,17 @@ public final class Updater {
             installApk(a, f);
             installing = true;
         }
-        if (!installing) {
-            Forced f = pendingForced;
-            if (f != null) {
-                if (currentVersionCode(a) < f.code) {
-                    if (!forceDialogShowing) showForceDialog(a, f);
-                } else {
-                    pendingForced = null;
-                }
-            } else if (forceDialogShowing) {
-                // dialog survived a pause/resume; keep blocking
-                forceDialogShowing = true;
+        if (!installing && pendingForced != null) {
+            if (currentVersionCode(a) >= pendingForced.code) {
+                pendingForced = null;
+                dismissForceDialog();
+            } else if (!forceDialogShowing) {
+                showForceDialog(a, pendingForced);
             }
+        }
+        // Re-read the emergency file whenever something might have changed.
+        if (pendingForced != null || forceDialogShowing) {
+            check(a, false);
         }
     }
 
@@ -150,7 +155,7 @@ public final class Updater {
         check(a, manual);
     }
 
-    /** True while a mandatory-update dialog is blocking the UI. */
+    /** True while a mandatory emergency-update dialog is blocking the UI. */
     public static boolean isForceBlocking() {
         return forceDialogShowing || pendingForced != null;
     }
@@ -176,17 +181,86 @@ public final class Updater {
         try { Toast.makeText(a, msg, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
     }
 
+    private static boolean is404(Exception e) {
+        return e != null && e.getMessage() != null && e.getMessage().contains("404");
+    }
+
+    /** Step 1: emergency file. Step 2: normal version.json (only if not blocked). */
     private static void check(final Activity a, final boolean manual) {
         if (a == null || a.isFinishing()) return;
-        Net.get(MainActivity.BASE + "data/version.json", new Net.Cb() {
+        final String eurl = MainActivity.BASE + "data/emergency.json?t=" + System.currentTimeMillis();
+        Net.get(eurl, new Net.Cb() {
+            public void done(String body, Exception error) {
+                if (a.isFinishing()) return;
+                boolean active = false;
+                boolean parsed = false;
+                if (body != null) {
+                    try {
+                        JSONObject o = new JSONObject(body);
+                        parsed = true;
+                        active = o.optBoolean("active", true);
+                        if (active) {
+                            int ec = o.optInt("versionCode", 0);
+                            int emin = o.optInt("minVersionCode", 0);
+                            int target = Math.max(ec, emin);
+                            if (target > 0 && currentVersionCode(a) < target) {
+                                String name = o.optString("versionName", String.valueOf(target));
+                                String reason = o.optString("reason", o.optString("notes", "服务器发布了紧急更新，请立即更新。"));
+                                String apk = o.optString("apk", "apk/gpbxb-math.apk");
+                                String url = o.optString("url", MainActivity.BASE + apk);
+                                pendingForced = new Forced(target, name, reason, url);
+                                if (!forceDialogShowing) showForceDialog(a, pendingForced);
+                                return;
+                            }
+                        }
+                    } catch (Exception e) {
+                        // Malformed file: ignore it, but never lift a block that is already active.
+                        parsed = false;
+                    }
+                }
+                boolean revoked = false;
+                if (parsed) {
+                    revoked = !active || currentVersionCode(a) >= (pendingForced == null ? 0 : pendingForced.code);
+                } else if (body == null && is404(error)) {
+                    // Server removed emergency.json -> emergency is over.
+                    revoked = true;
+                }
+                if (revoked) {
+                    pendingForced = null;
+                    dismissForceDialog();
+                } else if (pendingForced != null) {
+                    if (currentVersionCode(a) >= pendingForced.code) {
+                        pendingForced = null;
+                        dismissForceDialog();
+                    } else if (!forceDialogShowing) {
+                        // Network error / malformed response while an emergency is known: stay blocked.
+                        showForceDialog(a, pendingForced);
+                        return;
+                    }
+                }
+                if (pendingForced != null) return;
+                checkVersion(a, manual);
+            }
+        });
+    }
+
+    private static void dismissForceDialog() {
+        forceDialogShowing = false;
+        dialogShowing = false;
+        AlertDialog d = forceDialog;
+        forceDialog = null;
+        if (d != null) {
+            try { d.dismiss(); } catch (Exception ignored) {}
+        }
+    }
+
+    /** Normal (cancelable) release check via data/version.json. */
+    private static void checkVersion(final Activity a, final boolean manual) {
+        Net.get(MainActivity.BASE + "data/version.json?t=" + System.currentTimeMillis(), new Net.Cb() {
             public void done(String body, Exception error) {
                 if (a.isFinishing()) return;
                 if (body == null) {
                     if (manual) toast(a, "检查更新失败：" + (error == null ? "网络错误" : error.getMessage()));
-                    // Keep an already-known mandatory update blocking even if this refresh failed.
-                    if (pendingForced != null && !forceDialogShowing && currentVersionCode(a) < pendingForced.code) {
-                        showForceDialog(a, pendingForced);
-                    }
                     return;
                 }
                 try {
@@ -196,19 +270,12 @@ public final class Updater {
                     final String notes = o.optString("notes", "");
                     String apk = o.optString("apk", "apk/gpbxb-math.apk");
                     final String url = o.optString("url", MainActivity.BASE + apk);
-                    final int minCode = o.optInt("minVersionCode", 0);
-                    final boolean forced = o.optBoolean("mandatory", false) || o.optBoolean("force", false) || curBelow(a, minCode);
                     int cur = currentVersionCode(a);
                     if (code <= cur) {
-                        pendingForced = null;
                         if (manual) toast(a, "当前已是最新版本（v" + name + "）");
                         return;
                     }
-                    if (forced) {
-                        pendingForced = new Forced(code, name, notes, url);
-                        if (!forceDialogShowing) showForceDialog(a, pendingForced);
-                        return;
-                    }
+                    // Normal releases are never forced: force only comes from emergency.json.
                     if (!manual && promptedCode == code) return;
                     if (dialogShowing) return;
                     promptedCode = code;
@@ -218,10 +285,6 @@ public final class Updater {
                 }
             }
         });
-    }
-
-    private static boolean curBelow(Activity a, int minCode) {
-        return minCode > 0 && currentVersionCode(a) < minCode;
     }
 
     private static void showUpdateDialog(final Activity a, String name, String notes, final String url) {
@@ -246,7 +309,7 @@ public final class Updater {
         dlg.show();
     }
 
-    /** Non-cancelable blocking dialog: the app cannot be used until it is updated. */
+    /** Non-cancelable blocking dialog, shown only while data/emergency.json is active. */
     private static void showForceDialog(final Activity a, final Forced f) {
         if (a == null || a.isFinishing()) return;
         if (optionalDialog != null) {
@@ -256,9 +319,8 @@ public final class Updater {
         forceDialogShowing = true;
         dialogShowing = true;
         AlertDialog.Builder b = new AlertDialog.Builder(a);
-        b.setTitle("必须更新才能继续使用");
-        String msg = "当前版本已停止使用，请更新到 v" + f.name + " 后才能继续。\n\n"
-                + (f.notes.length() == 0 ? "请点击下方按钮完成更新。" : f.notes);
+        b.setTitle("紧急更新 · 必须更新才能继续使用");
+        String msg = f.reason + "\n\n请更新到 v" + f.name + " 后继续使用。";
         b.setMessage(msg);
         b.setCancelable(false);
         b.setPositiveButton("应用内更新", new DialogInterface.OnClickListener() {
@@ -276,15 +338,16 @@ public final class Updater {
             }
         });
         final AlertDialog dlg = b.create();
+        forceDialog = dlg;
         dlg.setCanceledOnTouchOutside(false);
         dlg.setOnKeyListener(new DialogInterface.OnKeyListener() {
             public boolean onKey(DialogInterface d, int keyCode, KeyEvent event) {
-                // Swallow BACK / search keys: this dialog must not be dismissed.
                 return keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_SEARCH;
             }
         });
         dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
             public void onDismiss(DialogInterface d) {
+                if (forceDialog == d) forceDialog = null;
                 forceDialogShowing = false;
                 dialogShowing = false;
             }
@@ -292,6 +355,7 @@ public final class Updater {
         try {
             dlg.show();
         } catch (Exception e) {
+            forceDialog = null;
             forceDialogShowing = false;
             dialogShowing = false;
         }
@@ -330,7 +394,7 @@ public final class Updater {
         box.addView(bar, blp);
 
         final AlertDialog dlg = new AlertDialog.Builder(a)
-                .setTitle(force ? "必须更新 · 正在下载" : "应用内更新")
+                .setTitle(force ? "紧急更新 · 正在下载" : "应用内更新")
                 .setView(box)
                 .setCancelable(false)
                 .show();
@@ -417,7 +481,7 @@ public final class Updater {
                             String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
                             if (act != null) {
                                 toast(act, "更新未完成：" + (msg == null ? "已取消" : msg));
-                                // Mandatory update: if the install was cancelled/failed, block again.
+                                // If the emergency update is still active, block again.
                                 if (pendingForced != null && !forceDialogShowing && currentVersionCode(act) < pendingForced.code) {
                                     showForceDialog(act, pendingForced);
                                 }
