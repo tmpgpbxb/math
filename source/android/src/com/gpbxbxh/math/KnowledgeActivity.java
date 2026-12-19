@@ -157,4 +157,22 @@ public class KnowledgeActivity extends Activity {
         sv.addView(tv);
         new AlertDialog.Builder(this).setTitle(title).setView(sv).setPositiveButton("关闭", null).show();
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Updater.onResume(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Updater.onPause(this);
+    }
+
+    @Override
+    protected void onDestroy() {
+        Updater.stop(this);
+        super.onDestroy();
+    }
 }
