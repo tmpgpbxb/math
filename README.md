@@ -23,8 +23,8 @@
 ## 更新机制
 
 - **普通更新**：`data/version.json` 的 `versionCode` 更高时，弹出可取消的更新提示。
-- **强制更新**：只有服务器发布 `data/emergency.json`（`active: true`、`versionCode`/`minVersionCode` 高于已装版本）时，才弹出不可取消的「紧急更新 · 必须更新才能继续使用」窗口，阻塞全部页面和返回键，只提供「应用内更新 / 浏览器更新」；删除文件或 `active: false` 即解除。详见 [source/README.md](source/README.md)。
-- `v1.6`（versionCode 7）起支持紧急更新；`v1.5` 的旧强制逻辑已废弃，`v1.4` 及更早只有普通更新。
+- **强制更新**：只有服务器发布 `data/emergency.json`（`active: true`、`versionCode`/`minVersionCode` 高于已装版本）时，才弹出不可取消的「紧急更新 · 必须更新才能继续使用」窗口，阻塞全部页面和返回键，只提供「应用内更新 / 浏览器更新」；删除文件或 `active: false` 即解除。v1.8 起会把紧急更新目标写入本地文件：断网/重启后再打开会提示「版本落后 · 请打开网络更新」，更新前无法使用。详见 [source/README.md](source/README.md)。
+- `v1.6`（versionCode 7）起支持紧急更新；`v1.8`（versionCode 9）起支持紧急更新持久化与离线拦截，并修复应用内更新速度；`v1.5` 的旧强制逻辑已废弃，`v1.4` 及更早只有普通更新。
 
 ## 目录
 
