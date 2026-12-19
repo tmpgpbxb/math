@@ -1,7 +1,9 @@
 package com.gpbxbxh.math;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -19,8 +21,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Single-activity shell with a bottom navigation bar and five screens. */
 public class MainActivity extends Activity {
@@ -43,6 +48,10 @@ public class MainActivity extends Activity {
     private TextView qProgress;
     private HorizontalScrollView qChips;
 
+    // Duolingo-style home / progress
+    private TextView streakTxt, xpTxt;
+    private int homeSeq = 0;
+
     // videos
     private final List<JSONObject> allLessons = new ArrayList<JSONObject>();
     private final List<JSONObject> shownLessons = new ArrayList<JSONObject>();
@@ -54,6 +63,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Net.appCtx = getApplicationContext();
+        updateStreak();
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Ui.SURFACE);
@@ -85,6 +95,82 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         Updater.onResume(this);
+        updateStreak();
+        refreshHome();
+    }
+
+    private SharedPreferences prefs() {
+        return getSharedPreferences("gpbxb_prefs", Context.MODE_PRIVATE);
+    }
+
+    private static String todayKey() {
+        Calendar c = Calendar.getInstance();
+        return String.format("%04d%02d%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
+    }
+
+    private static String yesterdayKey() {
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DAY_OF_MONTH, -1);
+        return String.format("%04d%02d%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
+    }
+
+    /** Streak + XP shown in the top bar (Duolingo-style). */
+    private void updateStreak() {
+        SharedPreferences sp = prefs();
+        String today = todayKey();
+        String last = sp.getString("last_day", "");
+        int streak = sp.getInt("streak", 0);
+        if (!today.equals(last)) {
+            if (last.equals(yesterdayKey())) streak = Math.max(1, streak + 1);
+            else streak = 1;
+            sp.edit().putString("last_day", today).putInt("streak", streak).apply();
+        } else if (streak <= 0) {
+            streak = 1;
+            sp.edit().putInt("streak", streak).apply();
+        }
+        if (streakTxt != null) streakTxt.setText("🔥 " + streak);
+        if (xpTxt != null) xpTxt.setText("⚡ " + sp.getInt("xp", 0));
+    }
+
+    private void refreshHome() {
+        panels[0] = buildHome();
+        if (current == 0) {
+            content.removeAllViews();
+            View p = panels[0];
+            content.addView(p, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+    }
+
+    private int unitColor(String name) {
+        if ("blue".equals(name)) return Ui.BLUE;
+        if ("yellow".equals(name)) return Ui.YELLOW;
+        if ("orange".equals(name)) return Ui.ORANGE;
+        if ("purple".equals(name)) return Ui.PURPLE;
+        return Ui.PRIMARY;
+    }
+
+    private int unitDark(String name) {
+        if ("yellow".equals(name)) return 0xFF6B4E00;
+        return 0xFFFFFFFF;
+    }
+
+    private int unitLight(String name) {
+        if ("blue".equals(name)) return Ui.SECONDARY_CONTAINER;
+        if ("yellow".equals(name)) return Ui.TERTIARY_CONTAINER;
+        if ("purple".equals(name)) return 0xFFF4E6FF;
+        if ("orange".equals(name)) return 0xFFFFEDD5;
+        return Ui.PRIMARY_CONTAINER;
+    }
+
+    private void openLesson(JSONObject l) {
+        Intent it = new Intent(MainActivity.this, VideoActivity.class);
+        it.putExtra("lesson", l.toString());
+        it.putExtra("title", l.optString("title", "课时视频"));
+        String u = l.optString("url", "");
+        it.putExtra("url", u.startsWith("http") ? u : BASE + u);
+        it.putExtra("id", l.optString("id", ""));
+        startActivity(it);
     }
 
     @Override
@@ -103,17 +189,27 @@ public class MainActivity extends Activity {
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
+        bar.setPadding(Ui.dp(this, 16), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
         android.widget.ImageView logo = new android.widget.ImageView(this);
         logo.setImageResource(R.mipmap.ic_launcher);
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(Ui.dp(this, 30), Ui.dp(this, 30));
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(Ui.dp(this, 34), Ui.dp(this, 34));
         logoLp.rightMargin = Ui.dp(this, 8);
         bar.addView(logo, logoLp);
-        bar.addView(Ui.text(this, "狗屁数学", 20, Ui.ON_SURFACE, true));
+        bar.addView(Ui.text(this, "狗屁数学", 21, Ui.ON_SURFACE, true));
         View sp = new View(this);
         bar.addView(sp, new LinearLayout.LayoutParams(0, 1, 1));
-        TextView settings = Ui.text(this, "设置", 13, Ui.PRIMARY, true);
-        settings.setPadding(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
+        streakTxt = Ui.text(this, "🔥 1", 14, 0xFFFF9600, true);
+        streakTxt.setBackgroundDrawable(Ui.round(0xFFFFF1C2, 16, this));
+        streakTxt.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+        bar.addView(streakTxt);
+        xpTxt = Ui.text(this, "⚡ 0", 14, 0xFF1CB0F6, true);
+        xpTxt.setBackgroundDrawable(Ui.round(Ui.SECONDARY_CONTAINER, 16, this));
+        xpTxt.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+        LinearLayout.LayoutParams xlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        xlp.leftMargin = Ui.dp(this, 6);
+        bar.addView(xpTxt, xlp);
+        TextView settings = Ui.text(this, "⚙", 20, Ui.ON_SURFACE_VARIANT, true);
+        settings.setPadding(Ui.dp(this, 12), Ui.dp(this, 2), Ui.dp(this, 6), Ui.dp(this, 2));
         settings.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }
         });
@@ -203,80 +299,236 @@ public class MainActivity extends Activity {
     /* ------------------------------------------------------------ home */
 
     private View buildHome() {
+        final int seq = ++homeSeq;
         ScrollView sv = new ScrollView(this);
+        sv.setFillViewport(true);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 24));
+        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 28));
 
+        // ---- Duolingo-style hero: mascot + encouragement + daily goal ----
         LinearLayout hero = new LinearLayout(this);
-        hero.setOrientation(LinearLayout.VERTICAL);
+        hero.setOrientation(LinearLayout.HORIZONTAL);
+        hero.setGravity(Gravity.CENTER_VERTICAL);
         hero.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 24, this));
-        hero.setPadding(Ui.dp(this, 22), Ui.dp(this, 22), Ui.dp(this, 22), Ui.dp(this, 22));
-        hero.addView(Ui.text(this, "把每一道题讲明白", 26, Ui.ON_PRIMARY_CONTAINER, true));
-        TextView hs = Ui.text(this, "初中数学学习工具：几何画板、10000+ 题库、考试模拟、教学视频、电子课本，还有课本习题和教师用书答案。",
-                14, Ui.ON_PRIMARY_CONTAINER, false);
-        hs.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 14));
-        hero.addView(hs);
-
-        LinearLayout btns = new LinearLayout(this);
-        btns.setOrientation(LinearLayout.HORIZONTAL);
-        TextView b1 = Ui.button(this, "开始刷题", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
-        b1.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startActivity(new Intent(MainActivity.this, BankActivity.class)); } });
-        btns.addView(b1);
-        TextView b2 = Ui.button(this, "打开画板", 0xFFFFFFFF, 0xFFE3E8F5, Ui.PRIMARY);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = Ui.dp(this, 10);
-        btns.addView(b2, lp);
-        b2.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showTab(1); } });
-        hero.addView(btns);
+        hero.setPadding(Ui.dp(this, 18), Ui.dp(this, 16), Ui.dp(this, 18), Ui.dp(this, 16));
+        android.widget.ImageView owl = new android.widget.ImageView(this);
+        owl.setImageResource(R.mipmap.ic_launcher);
+        LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(Ui.dp(this, 66), Ui.dp(this, 66));
+        olp.rightMargin = Ui.dp(this, 14);
+        hero.addView(owl, olp);
+        LinearLayout hcol = new LinearLayout(this);
+        hcol.setOrientation(LinearLayout.VERTICAL);
+        hcol.addView(Ui.text(this, "继续学习吧！", 22, Ui.ON_PRIMARY_CONTAINER, true));
+        SharedPreferences sp = prefs();
+        int done = sp.getStringSet("done_lessons", new HashSet<String>()).size();
+        TextView hs = Ui.text(this, "已学完 " + done + " 个课时 · 每个课时 = 例题 + 课后练习 + 互动题", 12.5f, Ui.ON_PRIMARY_CONTAINER, false);
+        hs.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
+        hcol.addView(hs);
+        // daily goal bar: 3 lessons a day
+        int todayDone = sp.getInt("today_done", 0);
+        if (!todayKey().equals(sp.getString("today_day", ""))) todayDone = 0;
+        android.widget.ProgressBar goal = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        goal.setMax(3);
+        goal.setProgress(Math.min(3, todayDone));
+        hcol.addView(goal, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(this, 8)));
+        TextView gl = Ui.text(this, "今日目标 " + Math.min(3, todayDone) + "/3 课时 · 完成得 ⚡ XP", 11.5f, Ui.ON_PRIMARY_CONTAINER, false);
+        gl.setPadding(0, Ui.dp(this, 4), 0, 0);
+        hcol.addView(gl);
+        hero.addView(hcol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         root.addView(hero);
 
-        root.addView(Ui.spacer(this, 18));
-        root.addView(sectionHead("主要功能"));
-        root.addView(featureCard("△", "数学画板", "像几何画板一样作图：点、线段、直线、圆，拖动顶点实时联动，自动显示长度与半径。", 1));
-        root.addView(Ui.spacer(this, 10));
-        root.addView(featureCard("✎", "同步题库 · 10000+ 题", "简单 / 中等 / 进阶三档难度，按知识点练习，支持跳题、随机跳题、选择与填空判题。", 2));
-        root.addView(Ui.spacer(this, 10));
-        root.addView(launchCard("模", "考试模拟 · 186 套卷", "31 省难度系数 × 基础 / 提高 / 压轴 × 2 套；只给题目，作答后按答案关键词给分，支持语音说出关键词。", ExamActivity.class));
-        root.addView(Ui.spacer(this, 10));
-        root.addView(featureCard("▶", "教学视频", "把知识点做成短视频，配有语音讲解，手机上一键观看。", 3));
-        root.addView(Ui.spacer(this, 10));
-        root.addView(featureCard("▤", "电子课本", "新版北师大版 7-9 年级数学课本，内置阅读器在线看。", 4));
+        root.addView(Ui.spacer(this, 16));
+        LinearLayout pathHead = Ui.row(this);
+        pathHead.addView(Ui.text(this, "学习路径", 19, Ui.ON_SURFACE, true));
+        View phsp = new View(this);
+        pathHead.addView(phsp, new LinearLayout.LayoutParams(0, 1, 1));
+        TextView refresh = Ui.text(this, "刷新", 13, Ui.PRIMARY, true);
+        refresh.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { refreshHome(); }
+        });
+        pathHead.addView(refresh);
+        root.addView(pathHead);
+        TextView phSub = Ui.text(this, "一个课时一个视频：先看例题，再做课后练习，视频里还会暂停考考你。", 12.5f, Ui.ON_SURFACE_VARIANT, false);
+        phSub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 10));
+        root.addView(phSub);
 
-        root.addView(Ui.spacer(this, 18));
-        root.addView(sectionHead("更多"));
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        TextView k = Ui.button(this, "知识清单 7-9 年级", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
-        k.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { startActivity(new Intent(MainActivity.this, KnowledgeActivity.class)); }
-        });
-        row.addView(k);
-        TextView s = Ui.button(this, "设置 · 离线下载", 0xFFFFFFFF, 0xFFEDEDED, Ui.PRIMARY);
-        s.setBackgroundDrawable(Ui.roundStroke(0xFFFFFFFF, Ui.OUTLINE_VARIANT, 24, this));
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        slp.leftMargin = Ui.dp(this, 10);
-        s.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }
-        });
-        row.addView(s, slp);
-        root.addView(row);
-        LinearLayout row2 = new LinearLayout(this);
-        row2.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams r2lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        r2lp.topMargin = Ui.dp(this, 10);
-        TextView exBtn = Ui.button(this, "课后习题（课本原文）", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
-        exBtn.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { startActivity(new Intent(MainActivity.this, ExercisesActivity.class)); }
-        });
-        row2.addView(exBtn);
-        root.addView(row2, r2lp);
+        final LinearLayout pathBox = new LinearLayout(this);
+        pathBox.setOrientation(LinearLayout.VERTICAL);
+        pathBox.addView(Ui.text(this, "正在加载课时…", 13, Ui.ON_SURFACE_VARIANT, false));
+        root.addView(pathBox);
+
+        // ---- more features: Duolingo-style quick cards ----
+        root.addView(Ui.spacer(this, 20));
+        root.addView(Ui.text(this, "更多玩法", 19, Ui.ON_SURFACE, true));
+        root.addView(Ui.spacer(this, 8));
+        LinearLayout grid1 = new LinearLayout(this);
+        grid1.setOrientation(LinearLayout.HORIZONTAL);
+        grid1.addView(quickCard("✎", "10000+ 题库", "简单 / 中等 / 进阶 · 跳题", Ui.PRIMARY, Ui.ON_PRIMARY, new Runnable() {
+            public void run() { startActivity(new Intent(MainActivity.this, BankActivity.class)); }
+        }), quickLp(0));
+        grid1.addView(quickCard("模", "考试模拟", "186 套卷 · 交卷后看答案", Ui.BLUE, Ui.ON_PRIMARY, new Runnable() {
+            public void run() { startActivity(new Intent(MainActivity.this, ExamActivity.class)); }
+        }), quickLp(10));
+        root.addView(grid1);
+        root.addView(Ui.spacer(this, 10));
+        LinearLayout grid2 = new LinearLayout(this);
+        grid2.setOrientation(LinearLayout.HORIZONTAL);
+        grid2.addView(quickCard("△", "数学画板", "点 / 线 / 圆 · 拖动联动", Ui.PURPLE, Ui.ON_PRIMARY, new Runnable() {
+            public void run() { showTab(1); }
+        }), quickLp(0));
+        grid2.addView(quickCard("▤", "电子课本", "北师大版 7-9 年级", Ui.ORANGE, Ui.ON_PRIMARY, new Runnable() {
+            public void run() { showTab(4); }
+        }), quickLp(10));
+        root.addView(grid2);
+        root.addView(Ui.spacer(this, 10));
+        LinearLayout grid3 = new LinearLayout(this);
+        grid3.setOrientation(LinearLayout.HORIZONTAL);
+        grid3.addView(quickCard("★", "知识清单", "7-9 年级公式速记", Ui.YELLOW, 0xFF6B4E00, new Runnable() {
+            public void run() { startActivity(new Intent(MainActivity.this, KnowledgeActivity.class)); }
+        }), quickLp(0));
+        grid3.addView(quickCard("✎", "课后习题", "课本原文 · 教师答案", 0xFF1CB0F6, Ui.ON_PRIMARY, new Runnable() {
+            public void run() { startActivity(new Intent(MainActivity.this, ExercisesActivity.class)); }
+        }), quickLp(10));
+        root.addView(grid3);
 
         sv.addView(root);
+
+        // load learning path
+        Net.getFresh(BASE + "data/lessons.json?t=" + System.currentTimeMillis(), new Net.Cb() {
+            public void done(String body, Exception error) {
+                if (seq != homeSeq || isFinishing()) return;
+                pathBox.removeAllViews();
+                if (body == null) {
+                    TextView e = Ui.text(MainActivity.this, "学习路径加载失败：" + (error == null ? "网络错误" : error.getMessage()), 13, Ui.ERROR, false);
+                    e.setPadding(0, Ui.dp(MainActivity.this, 8), 0, 0);
+                    pathBox.addView(e);
+                    return;
+                }
+                try {
+                    JSONObject o = new JSONObject(body);
+                    JSONArray units = o.optJSONArray("units");
+                    Set<String> doneSet = prefs().getStringSet("done_lessons", new HashSet<String>());
+                    int unitNo = 0;
+                    for (int u = 0; units != null && u < units.length(); u++) {
+                        JSONObject unit = units.optJSONObject(u);
+                        if (unit == null) continue;
+                        JSONArray ls = unit.optJSONArray("lessons");
+                        if (ls == null || ls.length() == 0) continue;
+                        unitNo++;
+                        String colorName = unit.optString("color", "green");
+                        int uc = unitColor(colorName);
+                        int ud = unitDark(colorName);
+                        int ul = unitLight(colorName);
+                        // unit header
+                        LinearLayout uh = new LinearLayout(MainActivity.this);
+                        uh.setOrientation(LinearLayout.HORIZONTAL);
+                        uh.setGravity(Gravity.CENTER_VERTICAL);
+                        uh.setPadding(0, Ui.dp(MainActivity.this, 10), 0, Ui.dp(MainActivity.this, 6));
+                        TextView badge = Ui.text(MainActivity.this, "单元 " + unitNo, 12, ud, true);
+                        badge.setBackgroundDrawable(Ui.round(uc, 14, MainActivity.this));
+                        badge.setPadding(Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 5), Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 5));
+                        uh.addView(badge);
+                        TextView ut = Ui.text(MainActivity.this, " " + unit.optString("title", ""), 17, Ui.ON_SURFACE, true);
+                        uh.addView(ut);
+                        View usp = new View(MainActivity.this);
+                        uh.addView(usp, new LinearLayout.LayoutParams(0, 1, 1));
+                        uh.addView(Ui.text(MainActivity.this, ls.length() + " 课时", 12, Ui.ON_SURFACE_VARIANT, false));
+                        LinearLayout uhWrap = new LinearLayout(MainActivity.this);
+                        uhWrap.setOrientation(LinearLayout.VERTICAL);
+                        uhWrap.setBackgroundDrawable(Ui.round(ul, 18, MainActivity.this));
+                        uhWrap.setPadding(Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 12));
+                        uhWrap.addView(uh);
+                        pathBox.addView(uhWrap, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                        // nodes
+                        for (int i = 0; i < ls.length(); i++) {
+                            final JSONObject l = ls.optJSONObject(i);
+                            if (l == null) continue;
+                            final String id = l.optString("id", "");
+                            boolean isDone = doneSet.contains(id);
+                            // connector
+                            View line = new View(MainActivity.this);
+                            line.setBackgroundColor(0xFFE5E5E5);
+                            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 18));
+                            llp.gravity = Gravity.CENTER_HORIZONTAL;
+                            pathBox.addView(line, llp);
+                            // node row (alternate left/right for a path feel)
+                            LinearLayout row = new LinearLayout(MainActivity.this);
+                            row.setOrientation(LinearLayout.HORIZONTAL);
+                            row.setGravity(Gravity.CENTER_VERTICAL);
+                            int side = (i % 2 == 0) ? 1 : 0;
+                            if (side == 1) {
+                                View spc = new View(MainActivity.this);
+                                row.addView(spc, new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 14), 1));
+                            }
+                            LinearLayout node = new LinearLayout(MainActivity.this);
+                            node.setOrientation(LinearLayout.VERTICAL);
+                            node.setGravity(Gravity.CENTER_HORIZONTAL);
+                            node.setPadding(Ui.dp(MainActivity.this, 6), 0, Ui.dp(MainActivity.this, 6), 0);
+                            TextView circle = Ui.text(MainActivity.this, isDone ? "✓" : "▶", 26, isDone ? Ui.ON_PRIMARY : Ui.ON_PRIMARY, true);
+                            circle.setGravity(Gravity.CENTER);
+                            circle.setBackgroundDrawable(isDone
+                                    ? Ui.round(Ui.PRIMARY, 40, MainActivity.this)
+                                    : (i == 0 || doneSet.contains(id) ? Ui.round(uc, 40, MainActivity.this) : Ui.round(Ui.BLUE, 40, MainActivity.this)));
+                            circle.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 68), Ui.dp(MainActivity.this, 68)));
+                            circle.setElevation(Ui.dp(MainActivity.this, 3));
+                            node.addView(circle);
+                            String ttl = l.optString("title", "课时");
+                            TextView nt = Ui.text(MainActivity.this, ttl, 15, Ui.ON_SURFACE, true);
+                            nt.setPadding(0, Ui.dp(MainActivity.this, 6), 0, 0);
+                            node.addView(nt);
+                            TextView nd = Ui.text(MainActivity.this, l.optString("desc", ""), 11.5f, Ui.ON_SURFACE_VARIANT, false);
+                            nd.setGravity(Gravity.CENTER);
+                            nd.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
+                            node.addView(nd);
+                            int secs = (int) Math.round(l.optDouble("duration", 0));
+                            TextView nm = Ui.text(MainActivity.this, (secs > 0 ? String.format("%d:%02d", secs / 60, secs % 60) + " · " : "") + "+" + l.optInt("xp", 20) + " XP" + (isDone ? " · 已完成" : ""), 11, isDone ? Ui.PRIMARY_DARK : Ui.BLUE, true);
+                            nm.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
+                            node.addView(nm);
+                            node.setOnClickListener(new View.OnClickListener() {
+                                public void onClick(View v) { openLesson(l); }
+                            });
+                            row.addView(node);
+                            if (side == 0) {
+                                View spc = new View(MainActivity.this);
+                                row.addView(spc, new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 14), 1));
+                            }
+                            pathBox.addView(row, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                        }
+                        pathBox.addView(Ui.spacer(MainActivity.this, 6));
+                    }
+                } catch (Exception e) {
+                    pathBox.addView(Ui.text(MainActivity.this, "学习路径解析失败：" + e.getMessage(), 13, Ui.ERROR, false));
+                }
+            }
+        });
         return sv;
+    }
+
+    private LinearLayout.LayoutParams quickLp(int left) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        lp.leftMargin = Ui.dp(this, left);
+        return lp;
+    }
+
+    private View quickCard(String glyph, String title, String sub, int bg, int fg, final Runnable action) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackgroundDrawable(Ui.round(bg, 20, this));
+        card.setPadding(Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
+        TextView g = Ui.text(this, glyph, 24, fg, true);
+        card.addView(g);
+        TextView t = Ui.text(this, title, 15, fg, true);
+        t.setPadding(0, Ui.dp(this, 6), 0, 0);
+        card.addView(t);
+        TextView s = Ui.text(this, sub, 11.5f, fg, false);
+        s.setAlpha(0.9f);
+        s.setPadding(0, Ui.dp(this, 2), 0, 0);
+        card.addView(s);
+        card.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { action.run(); }
+        });
+        return card;
     }
 
     private View launchCard(String glyph, String title, String desc, final Class<?> cls) {
@@ -665,8 +917,10 @@ public class MainActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 24));
-        root.addView(sectionHead("教学视频"));
+        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 24));
+        root.addView(sectionHead("课时视频"));
+        root.addView(Ui.text(this, "一个课时一个视频：知识讲解 → 例题精讲 → 互动题 → 课后练习 → 小结；可以在看视频时答题，也能下载对应 PPT。", 13, Ui.ON_SURFACE_VARIANT, false));
+        root.addView(Ui.spacer(this, 10));
         vChips = new HorizontalScrollView(this);
         vChips.setHorizontalScrollBarEnabled(false);
         root.addView(vChips);
@@ -676,23 +930,36 @@ public class MainActivity extends Activity {
         root.addView(vList);
         sv.addView(root);
 
-        vList.addView(Ui.text(this, "正在加载视频列表…", 13, Ui.ON_SURFACE_VARIANT, false));
+        vList.addView(Ui.text(this, "正在加载课时列表…", 13, Ui.ON_SURFACE_VARIANT, false));
 
-        Net.get(BASE + "data/lessons.json", new Net.Cb() {
+        Net.getFresh(BASE + "data/lessons.json?t=" + System.currentTimeMillis(), new Net.Cb() {
             public void done(String body, Exception error) {
+                if (isFinishing()) return;
                 vList.removeAllViews();
                 if (body == null) {
-                    vList.addView(Ui.text(MainActivity.this, "视频列表加载失败：" + (error == null ? "网络错误" : error.getMessage()), 13, Ui.ERROR, false));
+                    vList.addView(Ui.text(MainActivity.this, "课时列表加载失败：" + (error == null ? "网络错误" : error.getMessage()), 13, Ui.ERROR, false));
                     return;
                 }
                 try {
-                    JSONArray arr = new JSONObject(body).getJSONArray("lessons");
+                    JSONObject o = new JSONObject(body);
+                    JSONArray units = o.optJSONArray("units");
                     allLessons.clear();
-                    for (int i = 0; i < arr.length(); i++) allLessons.add(arr.getJSONObject(i));
+                    for (int u = 0; units != null && u < units.length(); u++) {
+                        JSONObject unit = units.optJSONObject(u);
+                        if (unit == null) continue;
+                        JSONArray ls = unit.optJSONArray("lessons");
+                        for (int i = 0; ls != null && i < ls.length(); i++) {
+                            JSONObject l = ls.optJSONObject(i);
+                            if (l == null) continue;
+                            if (l.optString("grade", "").length() == 0) l.put("grade", unit.optString("title", ""));
+                            l.put("unitColor", unit.optString("color", "green"));
+                            allLessons.add(l);
+                        }
+                    }
                     buildVCats();
                     applyCat(null);
                 } catch (Exception e) {
-                    vList.addView(Ui.text(MainActivity.this, "视频数据解析失败：" + e.getMessage(), 13, Ui.ERROR, false));
+                    vList.addView(Ui.text(MainActivity.this, "课时数据解析失败：" + e.getMessage(), 13, Ui.ERROR, false));
                 }
             }
         });
@@ -705,14 +972,14 @@ public class MainActivity extends Activity {
         vChips.addView(chips);
         vChips.setTag(chips);
         LinkedHashSet<String> cats = new LinkedHashSet<String>();
-        for (JSONObject l : allLessons) cats.add(l.optString("category", "其他"));
+        for (JSONObject l : allLessons) cats.add(l.optString("grade", "其他"));
         final List<String> all = new ArrayList<String>();
         all.add(null);
         all.addAll(cats);
         for (int i = 0; i < all.size(); i++) {
             final String t = all.get(i);
-            TextView chip = Ui.text(this, t == null ? "全部" : t, 12, Ui.ON_SURFACE_VARIANT, true);
-            chip.setPadding(Ui.dp(this, 12), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 6));
+            TextView chip = Ui.text(this, t == null ? "全部" : t, 13, Ui.ON_SURFACE_VARIANT, true);
+            chip.setPadding(Ui.dp(this, 13), Ui.dp(this, 7), Ui.dp(this, 13), Ui.dp(this, 7));
             chip.setBackgroundDrawable(Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 16, this));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -732,34 +999,60 @@ public class MainActivity extends Activity {
             for (int i = 0; i < chips.getChildCount(); i++) {
                 View c = chips.getChildAt(i);
                 boolean active = (cat == null && i == 0) || (cat != null && ((TextView) c).getText().toString().equals(cat));
-                c.setBackgroundDrawable(Ui.roundStroke(active ? Ui.PRIMARY_CONTAINER : Ui.WHITE,
-                        active ? Ui.PRIMARY : Ui.OUTLINE_VARIANT, 16, this));
+                c.setBackgroundDrawable(Ui.round(active ? Ui.PRIMARY_CONTAINER : Ui.WHITE, 16, this));
+                if (!active) c.setBackgroundDrawable(Ui.roundStroke(Ui.WHITE, Ui.OUTLINE_VARIANT, 16, this));
                 ((TextView) c).setTextColor(active ? Ui.ON_PRIMARY_CONTAINER : Ui.ON_SURFACE_VARIANT);
             }
         }
+        SharedPreferences sp = prefs();
+        Set<String> doneSet = sp.getStringSet("done_lessons", new HashSet<String>());
         for (final JSONObject l : allLessons) {
-            if (cat != null && !cat.equals(l.optString("category", "其他"))) continue;
-            final String title = l.optString("title", "视频");
-            final String url = l.optString("url", "");
-            final String desc = l.optString("desc", "");
-            final String category = l.optString("category", "其他");
+            if (cat != null && !cat.equals(l.optString("grade", "其他"))) continue;
+            String title = l.optString("title", "课时");
+            String desc = l.optString("desc", "");
+            boolean isDone = doneSet.contains(l.optString("id", ""));
+            int color = unitColor(l.optString("unitColor", "green"));
+            int light = unitLight(l.optString("unitColor", "green"));
+            int dark = unitDark(l.optString("unitColor", "green"));
             LinearLayout card = Ui.card(MainActivity.this);
-            card.addView(Ui.text(MainActivity.this, "▶ " + title + "  ·  " + category, 15, Ui.ON_SURFACE, true));
-            if (desc.length() > 0) {
-                TextView d = Ui.text(MainActivity.this, desc, 12.5f, Ui.ON_SURFACE_VARIANT, false);
-                d.setPadding(0, Ui.dp(MainActivity.this, 4), 0, 0);
-                card.addView(d);
-            }
+            LinearLayout row = Ui.row(MainActivity.this);
+            TextView play = Ui.text(MainActivity.this, isDone ? "✓" : "▶", 22, Ui.ON_PRIMARY, true);
+            play.setGravity(Gravity.CENTER);
+            play.setBackgroundDrawable(Ui.round(isDone ? Ui.PRIMARY : color, 30, MainActivity.this));
+            play.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 52), Ui.dp(MainActivity.this, 52)));
+            row.addView(play);
+            LinearLayout col = new LinearLayout(MainActivity.this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            clp.leftMargin = Ui.dp(MainActivity.this, 12);
+            TextView tt = Ui.text(MainActivity.this, title, 16, Ui.ON_SURFACE, true);
+            col.addView(tt);
+            TextView sub = Ui.text(MainActivity.this, l.optString("grade", "") + " · " + l.optString("subtitle", ""), 12, Ui.ON_SURFACE_VARIANT, false);
+            sub.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
+            col.addView(sub);
+            TextView meta = Ui.text(MainActivity.this, desc + " · +" + l.optInt("xp", 20) + " XP" + (isDone ? " · 已完成" : ""), 11.5f, isDone ? Ui.PRIMARY_DARK : Ui.BLUE, true);
+            meta.setPadding(0, Ui.dp(MainActivity.this, 4), 0, 0);
+            col.addView(meta);
+            row.addView(col, clp);
+            card.addView(row);
+            LinearLayout tags = Ui.row(MainActivity.this);
+            tags.setPadding(0, Ui.dp(MainActivity.this, 10), 0, 0);
+            TextView pptTag = Ui.text(MainActivity.this, "PPT 可下载", 11, dark, true);
+            pptTag.setBackgroundDrawable(Ui.round(light, 12, MainActivity.this));
+            pptTag.setPadding(Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4));
+            tags.addView(pptTag);
+            TextView quizTag = Ui.text(MainActivity.this, "视频内互动答题", 11, Ui.ON_SECONDARY_CONTAINER, true);
+            quizTag.setBackgroundDrawable(Ui.round(Ui.SECONDARY_CONTAINER, 12, MainActivity.this));
+            quizTag.setPadding(Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 9), Ui.dp(MainActivity.this, 4));
+            LinearLayout.LayoutParams qlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            qlp.leftMargin = Ui.dp(MainActivity.this, 6);
+            tags.addView(quizTag, qlp);
+            card.addView(tags);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = Ui.dp(MainActivity.this, 10);
             card.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    Intent it = new Intent(MainActivity.this, VideoActivity.class);
-                    it.putExtra("title", title);
-                    it.putExtra("url", url.startsWith("http") ? url : BASE + url);
-                    startActivity(it);
-                }
+                public void onClick(View v) { openLesson(l); }
             });
             vList.addView(card, lp);
         }
