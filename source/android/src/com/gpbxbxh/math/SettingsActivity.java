@@ -142,6 +142,7 @@ public class SettingsActivity extends Activity {
             try { unregisterReceiver(dlReceiver); } catch (Exception ignored) {}
             dlRegistered = false;
         }
+        Updater.stop(this);
         super.onDestroy();
     }
 
