@@ -1,0 +1,669 @@
+package com.gpbxbxh.math;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 考试模拟：31 省 × 3 难度 × 2 套 = 186 套卷。
+ * 只给题目；作答后按答案关键词给分（支持输入关键词或语音说出关键词）。
+ */
+public class ExamActivity extends Activity {
+    private static final int REQ_MIC = 9201;
+
+    private LinearLayout root;
+    private JSONArray examProvinces, examLevels, examPapers;
+    private final Map<Integer, JSONObject> bank = new HashMap<Integer, JSONObject>();
+    private final List<JSONObject> papersOfProvince = new ArrayList<JSONObject>();
+    private String provinceKey = "beijing";
+    private String levelKey = "easy";
+
+    // running state
+    private JSONObject paper;
+    private final List<JSONObject> qs = new ArrayList<JSONObject>();
+    private final List<Integer> pts = new ArrayList<Integer>();
+    private int[] scores;
+    private boolean[] done;
+    private int cur = 0;
+    private int totalScore = 0;
+    private int remaining = 0;
+    private boolean running = false;
+    private boolean finished = false;
+    private TextView timerTxt;
+    private final Handler timer = new Handler(Looper.getMainLooper());
+    private final Runnable tick = new Runnable() {
+        public void run() {
+            if (!running) return;
+            remaining--;
+            if (remaining <= 0) {
+                remaining = 0;
+                updateTimer();
+                finishExam(true);
+                return;
+            }
+            updateTimer();
+            timer.postDelayed(this, 1000);
+        }
+    };
+
+    // current question input / speech
+    private EditText currentEdit;
+    private SpeechRecognizer speech;
+    private boolean listening = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Ui.SURFACE);
+        setContentView(root);
+        try {
+            initSpeech();
+        } catch (Exception ignored) {}
+        loadData();
+    }
+
+    private void toast(String s) { try { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {} }
+
+    private void loadData() {
+        try {
+            String bankBody = SecureData.load(this, "problems");
+            JSONArray arr = new JSONObject(bankBody).getJSONArray("questions");
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject q = arr.getJSONObject(i);
+                bank.put(q.optInt("id", 0), q);
+            }
+            String examBody = SecureData.load(this, "exams");
+            JSONObject ex = new JSONObject(examBody);
+            examProvinces = ex.optJSONArray("provinces");
+            examLevels = ex.optJSONArray("levels");
+            examPapers = ex.optJSONArray("papers");
+            showPicker();
+        } catch (Exception e) {
+            root.removeAllViews();
+            root.addView(bar("考试模拟", null));
+            TextView t = Ui.text(this, "试卷已加密，仅官方发布版（release）可解密：" + e.getMessage(), 14, Ui.ON_SURFACE_VARIANT, false);
+            t.setPadding(Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 16));
+            root.addView(t);
+        }
+    }
+
+    private LinearLayout bar(String title, final Runnable backAction) {
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.HORIZONTAL);
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        b.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
+        TextView back = Ui.text(this, "←", 22, Ui.ON_SURFACE, true);
+        back.setPadding(0, 0, Ui.dp(this, 14), 0);
+        back.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (backAction != null) backAction.run(); else finish();
+            }
+        });
+        b.addView(back);
+        b.addView(Ui.text(this, title, 18, Ui.ON_SURFACE, true));
+        return b;
+    }
+
+    private TextView chip(String s, boolean selected) {
+        TextView t = Ui.text(this, s, 13, selected ? Ui.ON_PRIMARY : Ui.ON_SURFACE_VARIANT, selected);
+        t.setPadding(Ui.dp(this, 14), Ui.dp(this, 7), Ui.dp(this, 14), Ui.dp(this, 7));
+        t.setBackgroundDrawable(Ui.round(selected ? Ui.PRIMARY : Ui.SURFACE_CONTAINER, 18, this));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.rightMargin = Ui.dp(this, 8);
+        t.setLayoutParams(lp);
+        return t;
+    }
+
+    /* ------------------------------------------------------------ picker */
+    private void showPicker() {
+        running = false;
+        finished = false;
+        stopTimer();
+        root.removeAllViews();
+        root.addView(bar("考试模拟", new Runnable() { public void run() { finish(); } }));
+
+        ScrollView sv = new ScrollView(this);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 28));
+
+        TextView intro = Ui.text(this, "31 省 × 3 难度 × 2 套 = 186 套模拟卷。难度按各省备考难度系数与「基础 / 提高 / 压轴」分层组卷（系数为备考参考，非官方数据）。\n只给题目，不显示答案；作答后按答案关键词给分，也支持语音说出关键词。", 13, Ui.ON_SURFACE_VARIANT, false);
+        intro.setLineSpacing(Ui.dp(this, 2), 1.05f);
+        c.addView(intro);
+
+        c.addView(Ui.spacer(this, 12));
+        c.addView(Ui.text(this, "选择省份", 13, Ui.ON_SURFACE_VARIANT, true));
+        HorizontalScrollView psc = new HorizontalScrollView(this);
+        psc.setHorizontalScrollBarEnabled(false);
+        final LinearLayout pchips = new LinearLayout(this);
+        pchips.setOrientation(LinearLayout.HORIZONTAL);
+        pchips.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 10));
+        psc.addView(pchips);
+        c.addView(psc);
+
+        c.addView(Ui.text(this, "选择难度", 13, Ui.ON_SURFACE_VARIANT, true));
+        HorizontalScrollView lsc = new HorizontalScrollView(this);
+        lsc.setHorizontalScrollBarEnabled(false);
+        final LinearLayout lchips = new LinearLayout(this);
+        lchips.setOrientation(LinearLayout.HORIZONTAL);
+        lchips.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 10));
+        lsc.addView(lchips);
+        c.addView(lsc);
+
+        final LinearLayout paperList = new LinearLayout(this);
+        paperList.setOrientation(LinearLayout.VERTICAL);
+        c.addView(paperList);
+
+        final Runnable[] rebuild = new Runnable[1];
+        rebuild[0] = new Runnable() {
+            public void run() {
+                pchips.removeAllViews();
+                for (int i = 0; examProvinces != null && i < examProvinces.length(); i++) {
+                    final JSONObject p = examProvinces.optJSONObject(i);
+                    if (p == null) continue;
+                    final String k = p.optString("key");
+                    TextView t = chip(p.optString("name") + "  " + p.optDouble("factor", 1.0), k.equals(provinceKey));
+                    t.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { provinceKey = k; rebuild[0].run(); }
+                    });
+                    pchips.addView(t);
+                }
+                lchips.removeAllViews();
+                for (int i = 0; examLevels != null && i < examLevels.length(); i++) {
+                    final JSONObject l = examLevels.optJSONObject(i);
+                    if (l == null) continue;
+                    final String k = l.optString("key");
+                    TextView t = chip(l.optString("name"), k.equals(levelKey));
+                    t.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { levelKey = k; rebuild[0].run(); }
+                    });
+                    lchips.addView(t);
+                }
+                paperList.removeAllViews();
+                String pname = provinceKey, factor = "";
+                for (int i = 0; examProvinces != null && i < examProvinces.length(); i++) {
+                    JSONObject p = examProvinces.optJSONObject(i);
+                    if (p != null && provinceKey.equals(p.optString("key"))) {
+                        pname = p.optString("name");
+                        factor = "难度系数 " + p.optDouble("factor", 1.0);
+                    }
+                }
+                for (int i = 0; examPapers != null && i < examPapers.length(); i++) {
+                    final JSONObject p = examPapers.optJSONObject(i);
+                    if (p == null || !provinceKey.equals(p.optString("province")) || !levelKey.equals(p.optString("level"))) continue;
+                    LinearLayout card = Ui.card(ExamActivity.this);
+                    LinearLayout row = Ui.row(ExamActivity.this);
+                    LinearLayout col = new LinearLayout(ExamActivity.this);
+                    col.setOrientation(LinearLayout.VERTICAL);
+                    col.addView(Ui.text(ExamActivity.this, p.optString("title", "模拟卷"), 16, Ui.ON_SURFACE, true));
+                    col.addView(Ui.text(ExamActivity.this, "20 题 · 满分 " + p.optInt("total", 100) + " 分 · 建议 " + p.optInt("minutes", 90) + " 分钟 · " + factor, 12, Ui.ON_SURFACE_VARIANT, false));
+                    row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                    TextView go = Ui.button(ExamActivity.this, "开始", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
+                    row.addView(go);
+                    card.addView(row);
+                    go.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { startPaper(p); }
+                    });
+                    card.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { startPaper(p); }
+                    });
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                    lp.topMargin = Ui.dp(ExamActivity.this, 10);
+                    paperList.addView(card, lp);
+                }
+            }
+        };
+        rebuild[0].run();
+        sv.addView(c);
+        root.addView(sv, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+    }
+
+    /* ------------------------------------------------------------ exam */
+    private void startPaper(JSONObject p) {
+        paper = p;
+        qs.clear();
+        pts.clear();
+        totalScore = 0;
+        cur = 0;
+        JSONArray arr = p.optJSONArray("questions");
+        for (int i = 0; arr != null && i < arr.length(); i++) {
+            JSONObject it = arr.optJSONObject(i);
+            if (it == null) continue;
+            JSONObject q = bank.get(it.optInt("qid", 0));
+            if (q == null) continue;
+            qs.add(q);
+            pts.add(it.optInt("points", 5));
+        }
+        scores = new int[qs.size()];
+        done = new boolean[qs.size()];
+        remaining = p.optInt("minutes", 90) * 60;
+        running = true;
+        finished = false;
+        renderExam();
+        startTimer();
+    }
+
+    private void startTimer() {
+        stopTimer();
+        if (running) timer.postDelayed(tick, 1000);
+        updateTimer();
+    }
+
+    private void stopTimer() {
+        timer.removeCallbacks(tick);
+    }
+
+    private void updateTimer() {
+        if (timerTxt == null) return;
+        int m = remaining / 60, s = remaining % 60;
+        timerTxt.setText(String.format("%02d:%02d", m, s));
+        timerTxt.setTextColor(remaining <= 300 ? Ui.ERROR : Ui.PRIMARY);
+    }
+
+    private void renderExam() {
+        root.removeAllViews();
+        root.addView(bar(paper.optString("title", "考试模拟"), new Runnable() {
+            public void run() { confirmQuit(); }
+        }));
+        LinearLayout info = new LinearLayout(this);
+        info.setOrientation(LinearLayout.HORIZONTAL);
+        info.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 8));
+        info.setGravity(Gravity.CENTER_VERTICAL);
+        TextView prog = Ui.text(this, "第 " + (cur + 1) + " / " + qs.size() + " 题 · 满分 " + paper.optInt("total", 100), 13, Ui.ON_SURFACE_VARIANT, false);
+        info.addView(prog, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        timerTxt = Ui.text(this, "00:00", 16, Ui.PRIMARY, true);
+        info.addView(timerTxt);
+        root.addView(info);
+        updateTimer();
+
+        ScrollView sv = new ScrollView(this);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(Ui.dp(this, 16), Ui.dp(this, 2), Ui.dp(this, 16), Ui.dp(this, 28));
+        c.addView(renderQuestion());
+        sv.addView(c);
+        root.addView(sv, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+    }
+
+    private View renderQuestion() {
+        JSONObject q = qs.get(cur);
+        int points = pts.get(cur);
+        boolean isChoice = "choice".equals(q.optString("type", "choice"));
+        String diff = q.optInt("difficulty", 2) == 1 ? "简单" : (q.optInt("difficulty", 2) == 2 ? "中等" : "进阶");
+        LinearLayout card = Ui.card(this);
+        LinearLayout tagRow = Ui.row(this);
+        TextView tag = Ui.text(this, (cur < 10 ? "选择题" : "填空/简答") + " · " + q.optString("topic", "综合") + " · " + diff + " · " + points + " 分", 12, Ui.PRIMARY, true);
+        tag.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 12, this));
+        tag.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+        tagRow.addView(tag);
+        card.addView(tagRow);
+
+        TextView stem = Ui.text(this, (cur + 1) + ". " + q.optString("q", ""), 17, Ui.ON_SURFACE, true);
+        stem.setLineSpacing(Ui.dp(this, 3), 1.05f);
+        stem.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 10));
+        card.addView(stem);
+
+        final TextView feedback = Ui.text(this, "", 13, Ui.ON_SURFACE_VARIANT, false);
+        feedback.setLineSpacing(Ui.dp(this, 2), 1.05f);
+        feedback.setPadding(0, Ui.dp(this, 12), 0, 0);
+        final LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setPadding(0, Ui.dp(this, 12), 0, 0);
+        currentFeedback = feedback;
+        currentActions = actions;
+
+        final JSONObject fq = q;
+        final int fpoints = points;
+        currentEdit = null;
+        if (isChoice) {
+            final JSONArray opts = q.optJSONArray("options");
+            final int ans = q.optInt("answer", -1);
+            final List<TextView> views = new ArrayList<TextView>();
+            for (int i = 0; i < (opts == null ? 0 : opts.length()); i++) {
+                final int oi = i;
+                final String letter = String.valueOf("ABCD".charAt(i));
+                TextView o = Ui.text(this, letter + ". " + opts.optString(i), 15, Ui.ON_SURFACE, false);
+                o.setPadding(Ui.dp(this, 14), Ui.dp(this, 11), Ui.dp(this, 14), Ui.dp(this, 11));
+                o.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, this));
+                LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                olp.topMargin = Ui.dp(this, 8);
+                o.setLayoutParams(olp);
+                views.add(o);
+                o.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        if (done[cur]) return;
+                        for (int k = 0; k < views.size(); k++) {
+                            TextView tv = views.get(k);
+                            if (k == ans) {
+                                tv.setBackgroundDrawable(Ui.roundStroke(Ui.SUCCESS_CONTAINER, Ui.SUCCESS, 14, ExamActivity.this));
+                            } else if (k == oi) {
+                                tv.setBackgroundDrawable(Ui.roundStroke(Ui.ERROR_CONTAINER, Ui.ERROR, 14, ExamActivity.this));
+                            } else {
+                                tv.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, ExamActivity.this));
+                            }
+                        }
+                        int sc = (oi == ans) ? fpoints : 0;
+                        commitAnswer(fq, fpoints, sc, "选择 " + letter + "（正确答案：" + "ABCD".charAt(ans) + "）", feedback, actions);
+                    }
+                });
+                card.addView(o);
+            }
+        } else {
+            EditText input = new EditText(this);
+            input.setHint("输入答案关键词；也可点「语音作答」说出关键词");
+            input.setTextSize(15);
+            input.setTextColor(Ui.ON_SURFACE);
+            input.setHintTextColor(0xFF8A8F98);
+            input.setInputType(InputType.TYPE_CLASS_TEXT);
+            input.setBackgroundDrawable(Ui.roundStroke(Ui.SURFACE, Ui.OUTLINE_VARIANT, 14, this));
+            input.setPadding(Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 14), Ui.dp(this, 12));
+            card.addView(input);
+            currentEdit = input;
+            LinearLayout btns = new LinearLayout(this);
+            btns.setOrientation(LinearLayout.HORIZONTAL);
+            btns.setPadding(0, Ui.dp(this, 10), 0, 0);
+            TextView submit = Ui.button(this, "提交答案", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
+            btns.addView(submit);
+            TextView voice = Ui.button(this, "语音作答", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
+            LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            vlp.leftMargin = Ui.dp(this, 8);
+            btns.addView(voice, vlp);
+            card.addView(btns);
+            submit.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { submitFill(fq, fpoints, feedback, actions); }
+            });
+            voice.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { askVoice(); }
+            });
+            TextView skip = Ui.text(this, "不会，看答案（得 0 分）", 13, Ui.PRIMARY, true);
+            skip.setPadding(0, Ui.dp(this, 12), 0, 0);
+            skip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (done[cur]) return;
+                    commitAnswer(fq, fpoints, 0, "未作答", feedback, actions);
+                }
+            });
+            card.addView(skip);
+        }
+        card.addView(feedback);
+        card.addView(actions);
+        return card;
+    }
+
+    private void submitFill(JSONObject q, int points, TextView feedback, LinearLayout actions) {
+        if (done[cur] || currentEdit == null) return;
+        String in = currentEdit.getText().toString();
+        if (Score.norm(in).isEmpty()) { toast("请先输入或说出答案关键词"); return; }
+        int[] r = Score.fillScore(q, in, points);
+        String extra = r[2] > 1 ? "（关键词命中 " + r[1] + "/" + r[2] + "）" : (r[0] >= points ? "（关键词命中）" : "");
+        commitAnswer(q, points, r[0], extra, feedback, actions);
+    }
+
+    private void commitAnswer(JSONObject q, int points, int sc, String how, TextView feedback, LinearLayout actions) {
+        if (done[cur]) return;
+        done[cur] = true;
+        scores[cur] = sc;
+        totalScore += sc;
+        stopSpeech();
+        if (currentEdit != null) currentEdit.setEnabled(false);
+        String kw = "";
+        JSONArray kws = q.optJSONArray("keywords");
+        if (kws != null) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < kws.length(); i++) {
+                if (i > 0) sb.append(" / ");
+                sb.append(kws.optString(i, ""));
+            }
+            kw = sb.toString();
+        }
+        String line = (sc >= points ? "✓ " : (sc > 0 ? "◐ " : "✗ ")) + "得分 " + sc + "/" + points + " 分　" + how
+                + "\n参考答案：" + q.optString("answerText", "")
+                + (kw.length() > 0 ? "\n答案关键词：" + kw : "")
+                + "\n" + q.optString("explain", "");
+        feedback.setText(line);
+        feedback.setTextColor(sc >= points ? Ui.SUCCESS : (sc > 0 ? 0xFF9A6700 : Ui.ERROR));
+        actions.removeAllViews();
+        TextView next = Ui.button(this, cur + 1 >= qs.size() ? "交卷 · 查看成绩" : "下一题", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
+        next.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (cur + 1 >= qs.size()) {
+                    finishExam(false);
+                } else {
+                    cur++;
+                    renderExam();
+                }
+            }
+        });
+        actions.addView(next);
+        if (cur + 1 < qs.size()) {
+            TextView listBtn = Ui.button(this, "题号", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.leftMargin = Ui.dp(this, 8);
+            actions.addView(listBtn, lp);
+            listBtn.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { showJump(); }
+            });
+        }
+    }
+
+    private void finishExam(boolean timeUp) {
+        running = false;
+        finished = true;
+        stopTimer();
+        stopSpeech();
+        if (qs.isEmpty()) { showPicker(); return; }
+        int total = 0;
+        for (int p : pts) total += p;
+        int pct = total > 0 ? (int) Math.round(totalScore * 100.0 / total) : 0;
+        String comment = pct >= 90 ? "优秀！这套卷被你拿捏了。" : pct >= 75 ? "不错，基础比较扎实，再抠一抠错题。" : pct >= 60 ? "刚过及格线，薄弱知识点要回去补一补。" : "别灰心，先回到题库按知识点练一练再来。";
+        root.removeAllViews();
+        root.addView(bar("考试成绩", new Runnable() { public void run() { showPicker(); } }));
+        ScrollView sv = new ScrollView(this);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 28));
+        LinearLayout hero = new LinearLayout(this);
+        hero.setOrientation(LinearLayout.VERTICAL);
+        hero.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 24, this));
+        hero.setPadding(Ui.dp(this, 22), Ui.dp(this, 20), Ui.dp(this, 22), Ui.dp(this, 20));
+        hero.addView(Ui.text(this, paper.optString("title", ""), 15, Ui.ON_PRIMARY_CONTAINER, true));
+        TextView sc = Ui.text(this, totalScore + " / " + total + " 分", 34, Ui.ON_PRIMARY_CONTAINER, true);
+        sc.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 2));
+        hero.addView(sc);
+        hero.addView(Ui.text(this, "得分率 " + pct + "%" + (timeUp ? " · 时间到，已自动交卷" : "") + "\n" + comment, 14, Ui.ON_PRIMARY_CONTAINER, false));
+        c.addView(hero);
+        c.addView(Ui.spacer(this, 14));
+        c.addView(Ui.text(this, "逐题回顾", 15, Ui.ON_SURFACE, true));
+        for (int i = 0; i < qs.size(); i++) {
+            JSONObject q = qs.get(i);
+            int p = pts.get(i);
+            int s = scores[i];
+            LinearLayout card = Ui.card(this);
+            TextView head = Ui.text(this, (i + 1) + ". " + (s >= p ? "✓" : (s > 0 ? "◐" : "✗")) + " " + s + "/" + p + " 分 · " + q.optString("topic", ""), 13, s >= p ? Ui.SUCCESS : (s > 0 ? 0xFF9A6700 : Ui.ERROR), true);
+            card.addView(head);
+            TextView body = Ui.text(this, q.optString("q", "") + "\n参考答案：" + q.optString("answerText", "") + "\n" + q.optString("explain", ""), 13, Ui.ON_SURFACE_VARIANT, false);
+            body.setLineSpacing(Ui.dp(this, 2), 1.05f);
+            body.setPadding(0, Ui.dp(this, 6), 0, 0);
+            card.addView(body);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = Ui.dp(this, 8);
+            c.addView(card, lp);
+        }
+        LinearLayout btns = new LinearLayout(this);
+        btns.setOrientation(LinearLayout.HORIZONTAL);
+        btns.setPadding(0, Ui.dp(this, 14), 0, 0);
+        TextView again = Ui.button(this, "重做本卷", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
+        again.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startPaper(paper); } });
+        btns.addView(again);
+        TextView back = Ui.button(this, "返回选卷", Ui.SECONDARY_CONTAINER, 0xFFBFCBEA, Ui.ON_SECONDARY_CONTAINER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = Ui.dp(this, 8);
+        btns.addView(back, lp);
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showPicker(); } });
+        c.addView(btns);
+        sv.addView(c);
+        root.addView(sv, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+    }
+
+    private void showJump() {
+        final String[] items = new String[qs.size()];
+        for (int i = 0; i < qs.size(); i++) {
+            JSONObject q = qs.get(i);
+            items[i] = "第 " + (i + 1) + " 题 · " + q.optString("topic", "") + (done[i] ? "  ✓" : "");
+        }
+        new AlertDialog.Builder(this).setTitle("跳到题目")
+                .setItems(items, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int which) {
+                        cur = which;
+                        renderExam();
+                    }
+                }).show();
+    }
+
+    private void confirmQuit() {
+        new AlertDialog.Builder(this).setTitle("退出考试？")
+                .setMessage("当前已答 " + answeredCount() + " 题，退出后本次作答不会保存。")
+                .setPositiveButton("退出考试", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { running = false; stopTimer(); stopSpeech(); showPicker(); }
+                })
+                .setNegativeButton("继续答题", null).show();
+    }
+
+    private int answeredCount() {
+        int n = 0;
+        if (done != null) for (boolean b : done) if (b) n++;
+        return n;
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (running) { confirmQuit(); return; }
+        if (finished) { showPicker(); return; }
+        super.onBackPressed();
+    }
+
+    /* ------------------------------------------------------------ speech */
+    private void initSpeech() {
+        speech = SpeechRecognizer.createSpeechRecognizer(this);
+        speech.setRecognitionListener(new RecognitionListener() {
+            public void onReadyForSpeech(Bundle p) { toast("请说出答案关键词…"); }
+            public void onBeginningOfSpeech() {}
+            public void onRmsChanged(float r) {}
+            public void onBufferReceived(byte[] b) {}
+            public void onEndOfSpeech() {}
+            public void onError(int e) {
+                listening = false;
+                toast("语音识别不可用（" + e + "），请直接输入关键词");
+            }
+            public void onResults(Bundle b) {
+                listening = false;
+                ArrayList<String> rs = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                if (rs != null && rs.size() > 0 && currentEdit != null && !done[cur]) {
+                    currentEdit.setText(rs.get(0));
+                    toast("识别结果：" + rs.get(0));
+                    submitFill(qs.get(cur), pts.get(cur), currentFeedback, currentActions);
+                }
+            }
+            public void onPartialResults(Bundle b) {}
+            public void onEvent(int e, Bundle b) {}
+        });
+    }
+
+    private TextView currentFeedback;
+    private LinearLayout currentActions;
+
+    private void askVoice() {
+        if (done[cur] || currentEdit == null) return;
+        if (listening) { stopSpeech(); return; }
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+            return;
+        }
+        startVoice();
+    }
+
+    private void startVoice() {
+        try {
+            if (speech == null) initSpeech();
+            if (speech == null) { toast("此设备不支持语音识别，请直接输入关键词"); return; }
+            Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN");
+            i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+            i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+            listening = true;
+            speech.startListening(i);
+        } catch (Exception e) {
+            listening = false;
+            toast("语音识别不可用，请直接输入关键词");
+        }
+    }
+
+    private void stopSpeech() {
+        listening = false;
+        try { if (speech != null) speech.stopListening(); } catch (Exception ignored) {}
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_MIC) {
+            if (grantResults != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) startVoice();
+            else toast("未授予麦克风权限，可直接输入答案关键词");
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Updater.onResume(this);
+        if (running) startTimer();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Updater.onPause(this);
+        stopTimer();
+        stopSpeech();
+    }
+
+    @Override
+    protected void onDestroy() {
+        stopTimer();
+        stopSpeech();
+        try { if (speech != null) speech.destroy(); } catch (Exception ignored) {}
+        Updater.stop(this);
+        super.onDestroy();
+    }
+}
