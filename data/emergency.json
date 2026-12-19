@@ -1,11 +1,11 @@
 {
   "active": true,
-  "versionCode": 17,
-  "versionName": "3.1",
-  "minVersionCode": 17,
-  "reason": "紧急更新：v3.1 全新 Material 3 界面 + 透明 G 图标 + 7 上 19 个课时视频上线，请立即更新到 v3.1 后继续使用。",
+  "versionCode": 18,
+  "versionName": "3.2",
+  "minVersionCode": 18,
+  "reason": "紧急更新：v3.2 新增 Root 强制禁止与做题禁止截图，Material 3 界面 + 透明 G 图标 + 7 上 19 个课时视频上线，请立即更新到 v3.2 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "cff8f70ba17082182989c7f88a6d56418e5e0045d7ce50a1dae84976bcc3724a",
-  "size": 1494545
+  "sha256": "59c592155942722c37c33dbc988204ac97ed2b36ba4668085c874234e92ab51e",
+  "size": 1498641
 }
