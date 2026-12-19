@@ -392,8 +392,15 @@ public class PdfActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Updater.onResume(this);
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        Updater.onPause(this);
         saveNotes();
     }
 
@@ -408,6 +415,7 @@ public class PdfActivity extends Activity {
             if (renderer != null) renderer.close();
             if (pfd != null) pfd.close();
         } catch (Exception ignored) {}
+        Updater.stop(this);
         super.onDestroy();
     }
 
