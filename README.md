@@ -19,9 +19,11 @@
 - 客户端解密与证书校验：`source/android/src/com/gpbxbxh/math/SecureData.java`
 - 官方发布证书指纹（SHA-256）：`32c31a2467c85d3ff48ca0f38e3d492089e6640b98d5ea8eef15e3d9fb66b852`
 
-## 强制更新
+## 更新机制
 
-客户端启动时检查 `data/version.json`；当 `versionCode` 更高且 `mandatory: true`（或 `minVersionCode` 高于已装版本）时，弹出不可取消的「必须更新才能继续使用」窗口，只提供「应用内更新 / 浏览器更新」，不更新无法使用。v1.5（versionCode 6）起支持；v1.4 及更早仅支持可取消的普通更新。详见 [source/README.md](source/README.md)。
+- **普通更新**：`data/version.json` 的 `versionCode` 更高时，弹出可取消的更新提示。
+- **强制更新**：只有服务器发布 `data/emergency.json`（`active: true`、`versionCode`/`minVersionCode` 高于已装版本）时，才弹出不可取消的「紧急更新 · 必须更新才能继续使用」窗口，阻塞全部页面和返回键，只提供「应用内更新 / 浏览器更新」；删除文件或 `active: false` 即解除。详见 [source/README.md](source/README.md)。
+- `v1.6`（versionCode 7）起支持紧急更新；`v1.5` 的旧强制逻辑已废弃，`v1.4` 及更早只有普通更新。
 
 ## 目录
 
