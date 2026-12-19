@@ -38,6 +38,9 @@ LIGHT = {"green": GREEN_L, "blue": BLUE_L, "yellow": YELLOW_L, "orange": (255, 2
 DARK = {"green": GREEN_T, "blue": BLUE_T, "yellow": YELLOW_T, "orange": (120, 60, 0), "purple": (74, 32, 110)}
 
 _fc = {}
+G_PATH = os.path.join(HERE, "g_icon.png")
+G_ICON = Image.open(G_PATH).convert("RGBA") if os.path.exists(G_PATH) else None
+CURRENT = [None]
 def font(sz, bold=False):
     k = (sz, bold)
     if k not in _fc:
@@ -80,21 +83,13 @@ def round_rect(d, box, r, fill=None, outline=None, width=2):
 
 
 def draw_owl(d, cx, cy, r, bg=GREEN):
-    """Simple Duolingo-ish owl mascot."""
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=bg)
-    # ears
-    d.polygon([(cx - r * 0.75, cy - r * 0.55), (cx - r * 0.45, cy - r * 0.95), (cx - r * 0.15, cy - r * 0.62)], fill=bg)
-    d.polygon([(cx + r * 0.75, cy - r * 0.55), (cx + r * 0.45, cy - r * 0.95), (cx + r * 0.15, cy - r * 0.62)], fill=bg)
-    # eyes
-    for sx in (-1, 1):
-        ex = cx + sx * r * 0.34
-        d.ellipse((ex - r * 0.27, cy - r * 0.30, ex + r * 0.27, cy + r * 0.20), fill=WHITE)
-        d.ellipse((ex - r * 0.13, cy - r * 0.14, ex + r * 0.13, cy + r * 0.10), fill=(45, 45, 45))
-        d.ellipse((ex - r * 0.07, cy - r * 0.09, ex + r * 0.01, cy - r * 0.01), fill=WHITE)
-    # beak
-    d.polygon([(cx - r * 0.14, cy + r * 0.16), (cx + r * 0.14, cy + r * 0.16), (cx, cy + r * 0.42)], fill=(255, 150, 0))
-    # belly
-    d.ellipse((cx - r * 0.34, cy + r * 0.42, cx + r * 0.34, cy + r * 0.86), fill=(255, 255, 255))
+    """Our G logo (transparent PNG) as the mascot — no owl."""
+    img = CURRENT[0]
+    if img is None or G_ICON is None:
+        return
+    size = int(r * 2)
+    g = G_ICON.resize((size, size), Image.LANCZOS)
+    img.paste(g, (int(cx - r), int(cy - r)), g)
 
 
 def draw_base(d, lesson, page, total, sec, accent, light, dark, title=None):
@@ -272,8 +267,22 @@ def draw_circle(d, box, params, p):
         d.text((x0 + 4, y0 + 62), "同弧所对：圆周角 = 圆心角 ÷ 2", font=font(18, True), fill=GREEN_T)
 
 
+def draw_keypoints(d, box, params, p):
+    x0, y0, w, h = box
+    draw_owl(d, x0 + w * 0.5, y0 + h * 0.40, 76)
+    t = "本节要点"
+    d.text((x0 + w / 2 - font(24, True).getlength(t) / 2, y0 + h * 0.70), t, font=font(24, True), fill=GREEN_T)
+    for i in range(3):
+        cx = x0 + w / 2 + (i - 1) * 54
+        cy = y0 + h * 0.90
+        a = ease(clamp((p - 0.1 - i * 0.15) / 0.25))
+        col = (int(GREEN[0] * a + 240 * (1 - a)), int(GREEN[1] * a + 240 * (1 - a)), int(GREEN[2] * a + 240 * (1 - a)))
+        d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), fill=col)
+        d.text((cx - 6, cy - 11), "√", font=font(16, True), fill=WHITE)
+
+
 DIAGRAMS = {"number_line": draw_number_line, "triangle_angles": draw_triangle, "pythagoras": draw_pythagoras,
-            "factor": draw_factor, "parabola": draw_parabola, "circle": draw_circle}
+            "factor": draw_factor, "parabola": draw_parabola, "circle": draw_circle, "keypoints": draw_keypoints}
 
 
 def render_slide(lesson, page, p, total):
@@ -281,6 +290,7 @@ def render_slide(lesson, page, p, total):
     light = LIGHT.get(lesson.get("color", "green"), GREEN_L)
     dark = DARK.get(lesson.get("color", "green"), GREEN_T)
     img = Image.new("RGB", (W, H), BG)
+    CURRENT[0] = img
     d = ImageDraw.Draw(img)
     sl = lesson["slides"][page]
     kind = sl["kind"]
@@ -296,7 +306,7 @@ def render_slide(lesson, page, p, total):
             a = ease(clamp((p - 0.10 - i * 0.12) / 0.25))
             if a <= 0: continue
             d.ellipse((74, y + 6, 98, y + 30), fill=accent)
-            d.text((82, y + 4), "✓", font=font(18, True), fill=WHITE)
+            d.text((82, y + 4), "√", font=font(18, True), fill=WHITE)
             d.text((114, y), ln, font=font(23), fill=INK)
             y += 46
         round_rect(d, (70, 420, 330, 470), 20, fill=accent)
@@ -363,7 +373,8 @@ def render_slide(lesson, page, p, total):
             round_rect(d, (x, y, x + 420, y + 62), 16, fill=WHITE, outline=LINE)
             d.ellipse((x + 14, y + 14, x + 48, y + 48), fill=BLUE_L)
             d.text((x + 24, y + 16), "ABCD"[i], font=font(19, True), fill=BLUE_T)
-            d.text((x + 62, y + 14), op, font=font(24, True), fill=INK)
+            of = font(24, True) if font(24, True).getlength(op) <= 350 else (font(20, True) if font(20, True).getlength(op) <= 350 else font(17, True))
+            d.text((x + 62, y + 14 + (24 - of.size) // 2), op, font=of, fill=INK)
         d.text((48, 486), "选好后，播放器会立即告诉你对不对，并自动继续播放", font=font(16), fill=MUTED)
     elif kind == "practice":
         draw_base(d, lesson, page + 1, total, sec, YELLOW, YELLOW_L, YELLOW_T, None)
@@ -389,7 +400,7 @@ def render_slide(lesson, page, p, total):
             a = clamp((p - 0.08 - i * 0.10) / 0.18)
             if a <= 0: continue
             d.ellipse((74, y + 5, 98, y + 29), fill=accent)
-            d.text((82, y + 3), "✓", font=font(18, True), fill=WHITE)
+            d.text((82, y + 3), "√", font=font(18, True), fill=WHITE)
             draw_wrapped(d, ln, 114, y, 610, font(22), INK, lh=32, maxlines=2)
             y += 52
         round_rect(d, (70, H - 130, 360, H - 82), 20, fill=accent)
@@ -461,7 +472,7 @@ def build_video(lesson, durs, timeline):
     build_audio(lesson, durs, wav)
     out = os.path.join(VID, "lesson-%s.mp4" % lesson["id"])
     cmd = [FFMPEG, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
-           "-i", wav, "-c:v", "h264_mf", "-b:v", "720k", "-pix_fmt", "yuv420p",
+           "-i", wav, "-c:v", "h264_mf", "-b:v", "520k", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", out]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     n = len(lesson["slides"])
@@ -583,12 +594,17 @@ def build_pptx(lesson, timeline, sections, quizzes):
         if kind == "title":
             base(slide, i + 1, "", None)
             rr(slide, 0.45, 1.25, 12.43, 5.45, lightc, radius=0.12)
+            if os.path.exists(G_PATH):
+                try:
+                    slide.shapes.add_picture(G_PATH, Inches(9.5), Inches(2.2), width=Inches(2.6))
+                except Exception:
+                    pass
             tb(slide, 0.9, 1.65, 8.0, 0.4, sl.get("tag", ""), 15, True, darkc)
             tb(slide, 0.9, 2.1, 8.2, 1.0, sl.get("title", lesson["title"]), 40, True, ink)
             y = 3.35
             for ln in sl.get("lines", []):
                 rr(slide, 0.95, y + 0.06, 0.3, 0.3, accent, radius=0.5)
-                tb(slide, 0.95, y + 0.08, 0.3, 0.28, "✓", 12, True, white, PP_ALIGN.CENTER)
+                tb(slide, 0.95, y + 0.08, 0.3, 0.28, "√", 12, True, white, PP_ALIGN.CENTER)
                 tb(slide, 1.4, y, 7.4, 0.5, ln, 18, False, ink)
                 y += 0.62
             rr(slide, 0.95, 5.55, 2.4, 0.55, accent, radius=0.5)
@@ -652,11 +668,16 @@ def build_pptx(lesson, timeline, sections, quizzes):
         elif kind == "summary":
             base(slide, i + 1, "小结", None)
             rr(slide, 0.45, 1.25, 12.43, 5.5, lightc, radius=0.12)
+            if os.path.exists(G_PATH):
+                try:
+                    slide.shapes.add_picture(G_PATH, Inches(9.7), Inches(3.2), width=Inches(2.2))
+                except Exception:
+                    pass
             tb(slide, 0.9, 1.6, 9.0, 0.7, sl.get("title", "本节小结"), 30, True, darkc)
             y = 2.55
             for ln in sl.get("lines", []):
                 rr(slide, 0.95, y + 0.06, 0.3, 0.3, accent, radius=0.5)
-                tb(slide, 0.95, y + 0.08, 0.3, 0.28, "✓", 12, True, white, PP_ALIGN.CENTER)
+                tb(slide, 0.95, y + 0.08, 0.3, 0.28, "√", 12, True, white, PP_ALIGN.CENTER)
                 tb(slide, 1.4, y, 8.2, 0.5, ln, 18, False, ink)
                 y += 0.66
             rr(slide, 0.95, 5.55, 3.6, 0.6, accent, radius=0.5)
