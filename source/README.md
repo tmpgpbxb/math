@@ -66,6 +66,31 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## v3.0：多邻国风格 · 考试进度 · 课时视频与 PPT
+
+### 多邻国风格
+- `Ui.java`：品牌绿 `#58CC02`、天蓝/暖黄/橙/紫点缀，圆角字体（sans-serif-rounded）、3D 厚底按钮（`Ui.button` 用 LayerDrawable 做底部暗色“厚度”）、白底描边卡片。
+- 首页（`MainActivity.buildHome`）：吉祥物 + “继续学习吧！” + 今日目标 3 课时进度条 + **学习路径**（单元 → 交替左右节点：已完成 ✓ 绿色 / 可学 ▶ 蓝/单元色；节点显示时长、+XP、完成状态）；顶部 🔥 连续天数、⚡ XP；下方 6 个 Duolingo 风格快捷卡片（题库 / 考试 / 画板 / 课本 / 知识 / 课后习题）。
+- 进度保存在 `gpbxb_prefs`：`done_lessons`（Set）、`xp`、`streak`/`last_day`、`today_done`/`today_day`；看完视频 +XP，答对互动题 +5 XP。
+- 视频页（`MainActivity.buildVideo`）按单元/年级筛选，显示“例题 N · 练习 M · 互动 K”、时长、PPT 可下载、完成标记。
+
+### 考试（`ExamActivity`）
+- 开考弹窗选择「保存进度 / 不保存 / 取消」；选保存则每次作答、跳题、切后台自动写入 `filesDir/exam_progress.json`，选卷页出现「继续上次考试」卡片（继续作答 / 放弃进度）；选不保存退出即作废。
+- **交卷前不显示答案/对错/解析**：选择只记录选项、填空只记录文本（“已记录，交卷后统一判分”），可改选/改答、可跳过、可随时点右上角「交卷」；交卷后统一给分并在「逐题回顾」显示你的答案、参考答案、关键词与解析。
+- 退出时：开启保存 → 保存并退出 / 不保存退出 / 继续答题；未开启保存 → 退出即作废。
+
+### 课时视频 + PPT（`tools/lessons/`）
+- 分镜数据 `lessons_data.py`：6 个课时（7上 有理数加法、7下 三角形内角和、8上 勾股定理、8下 因式分解、9上 一元二次方程、9下 圆周角与圆心角），每课 9 个镜头：标题 → 知识讲解（演示动画）→ 例题（步骤逐条出现）→ 互动题 → 例题 → 课后练习（答案逐条出现）→ 互动题 → 小结。
+- `make_lessons.py`：Windows SAPI（Huihui）逐镜头配音 → 按配音时长生成时间轴；PIL 逐帧渲染 960×540@24fps（元素入场动画 + 推入/淡入切换 + 动画图示：数轴、三角形拼角、勾股正方形、因式分解往复、抛物线交点、圆中角）→ ffmpeg（`h264_mf` + AAC）编码；同时用 python-pptx 生成对应 PPTX（原生文本/色块 + 图示 + **幻灯片切换动画** + 讲解备注），并输出海报图。
+- 产物：`site/videos/lesson-*.mp4`、`site/pptx/lesson-*.pptx`、`site/videos/lesson-*.jpg`、`site/data/lessons.json`（units + lessons；含 sections 章节、quizzes 互动题时间点/答案/解析、ppt、poster、duration、xp）。
+- 运行：`python tools\lessons\make_lessons.py`（全部）或 `... 9b-circle`（指定课时）。需要 `ffmpeg`（当前为剪映自带，使用 `h264_mf` 编码）、`python-pptx`、`Pillow`、Windows 中文 TTS 语音 `Microsoft Huihui Desktop`。
+
+### 播放器（`VideoActivity`）
+- 默认**边下边播**（已缓存则本地播放），无需等整段下载；首帧后隐藏加载层；可选「缓存」后台下载离线版。
+- 控制：播放/暂停、进度条、-10s/+10s、倍速（1.0/1.25/1.5/2.0）、全屏横屏、章节 chips（跳转并高亮当前章节）、互动题 chips、PPT 下载（系统 DownloadManager 保存到「下载」）、缓存按钮。
+- **互动答题**：视频播到互动题时间点自动暂停并弹出全屏互动题（选项 → 立即判定 → 解析 → 答对 +5 XP → 继续观看；可跳过）；答对/跳过记录在 `quiz_<lessonId>`；已答对的题不会重复暂停；可点互动题 chip 重做。
+- 进度记忆：每 3 秒与 `onPause` 保存 `vpos_<lessonId>`，再次进入自动从上次位置续播；看完标记完成（+XP、今日目标 +1）并显示完成页（重播 / 返回学习路径）。
+
 ## 更新通知 · 进度缓存 · 假更新调试（v2.3）
 
 - **通知**（`Notify.java`）：发现新版本/紧急更新（id 7001）、下载进度（id 7002，带百分比与 MB）、下载完成（id 7003，点击回到应用安装）；Android 13+ 首次启动/开始更新时请求 `POST_NOTIFICATIONS`（拒绝也不会影响更新，只少了通知）。通道 `update`（IMPORTANCE_DEFAULT）。
