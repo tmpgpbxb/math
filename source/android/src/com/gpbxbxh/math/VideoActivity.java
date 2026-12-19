@@ -300,8 +300,15 @@ public class VideoActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Updater.onResume(this);
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        Updater.onPause(this);
         if (videoView != null && videoView.isPlaying()) videoView.pause();
     }
 
@@ -313,6 +320,7 @@ public class VideoActivity extends Activity {
             try { unregisterReceiver(dlReceiver); } catch (Exception ignored) {}
             dlRegistered = false;
         }
+        Updater.stop(this);
         super.onDestroy();
     }
 }
