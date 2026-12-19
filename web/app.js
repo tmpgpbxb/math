@@ -633,8 +633,8 @@
       const chips = $('#practiceChips');
       if (chips) chips.innerHTML = '';
       $('#practiceBody').innerHTML = '<div class="note" style="padding:18px 20px;border-radius:18px;background:var(--md-sys-color-surface-container);line-height:1.9">' +
-        '本题库共 277 题，已使用 AES-256-GCM 加密，并通过官方发布签名校验；<b>只有官方发布版 APK（release）才能解密</b>。<br>' +
-        '网页版不再提供题库明文。请下载 <a href="apk/gpbxb-math.apk"><b>官方 APK</b></a> 在应用内练习，或在 App 内使用“题库”功能。</div>';
+        '题库共 10000+ 题（简单 / 中等 / 进阶三档，支持跳题与随机跳题）、另有 31 省 × 3 难度 × 2 套 = 186 套考试模拟卷（只给题目，作答后按答案关键词给分，支持语音说出关键词）。<br>' +
+        '试题资源已使用 AES-256-GCM 加密，并通过官方发布签名校验；<b>只有官方发布版 APK（release）才能解密</b>。网页版不再提供题库/试卷明文，请下载 <a href="apk/gpbxb-math.apk"><b>官方 APK</b></a> 在应用内使用。</div>';
     },
     buildChips() {
       const topics = [...new Set(this.all.map(q => q.topic || '其他'))];
