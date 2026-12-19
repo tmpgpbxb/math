@@ -66,6 +66,16 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## v3.2：Root 强制禁止 · 做题禁止截图 · 安全设置
+
+- **Root 检测与强制禁止**（`RootGuard.java`）：
+  - 检测：常见 su 路径（/system/bin/su、/system/xbin/su、/sbin/su、/data/adb/magisk、/data/adb/modules、/sbin/.magisk、SuperSU/Kinguser 等）、Root 管理包（Magisk、SuperSU、KingRoot、RootCloak 等）、`Build.TAGS` 含 `test-keys`、`which su`；结果缓存 4 秒，`onResume` 会复查。
+  - 一旦判定 Root：所有 Activity 在 `onCreate/onResume` 调 `RootGuard.enforce()`，直接换成**不可取消的拦截页**（「检测到已 Root 设备」+ 仅「退出应用」按钮；返回键无效）；`SecureData.load()` 也会在 Root 设备抛异常拒绝解密；拦截页另加 FLAG_SECURE。
+  - 说明：这是客户端检测，Magisk Hide/DenyList、改包等高级手段可能绕过；要与「服务端判分」配合才彻底。
+- **做题禁止截图**：`BankActivity`、`ExamActivity` 全页面启用 `FLAG_SECURE`（禁止截图/录屏/最近任务预览）；`VideoActivity` 在互动题弹层显示期间启用、关闭后清除。
+- **其他安全**：`android:allowBackup="false"`（关闭 adb backup/云备份）、`android:usesCleartextTraffic="false"`（仅 HTTPS；全部 URL 均为 https）。
+- 说明：当前仍是「R8 混淆 + 密钥 native 化」的轻量方案；R8 keep 仍保留 Activity 成员、native 密钥可被逆向，不等于商业加壳；彻底防扒需服务端判分（答案不下发）或商业加固（见加固评估）。
+
 ## v3.1：Material 3 界面 · 透明 G 图标 · 7 上课时批量上线
 
 ### Material 3
