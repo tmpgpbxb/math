@@ -11,7 +11,8 @@ final class NativeKey {
         System.loadLibrary("gpbxbnative");
     }
 
-    static native byte[] getKey();
+    /** Returns the 32-byte key only when the caller's cert hash is official and no hook/debugger is detected. */
+    static native byte[] getKey(String certSha256);
 
     private NativeKey() {}
 }
