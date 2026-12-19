@@ -37,10 +37,13 @@ final class SecureData {
     static String load(Context ctx, String name) throws Exception {
         verifyOfficial(ctx);
         byte[] enc = readAsset(ctx, "secure/" + name + ".enc");
-        String hex = SecureKey.HEX;
-        if (hex == null || hex.length() != 64) throw new SecurityException("缺少发布密钥，无法解密资源");
-        byte[] key = new byte[32];
-        for (int i = 0; i < 32; i++) key[i] = (byte) Integer.parseInt(hex.substring(i * 2, i * 2 + 2), 16);
+        byte[] key;
+        try {
+            key = NativeKey.getKey();
+        } catch (Throwable t) {
+            throw new SecurityException("缺少发布密钥（native），无法解密资源");
+        }
+        if (key == null || key.length != 32) throw new SecurityException("缺少发布密钥，无法解密资源");
         if (enc.length < MAGIC.length + NONCE + 16) throw new SecurityException("资源文件损坏");
         for (int i = 0; i < MAGIC.length; i++) {
             if (enc[i] != MAGIC[i]) throw new SecurityException("资源文件格式错误");
