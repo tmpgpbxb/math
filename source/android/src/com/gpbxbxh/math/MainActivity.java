@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
         setContentView(root);
         showTab(0);
         Updater.schedule(this);
+        Notify.maybeRequest(this);
         if (android.os.Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) {
