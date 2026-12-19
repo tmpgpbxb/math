@@ -138,10 +138,10 @@ public final class Net {
                 Exception error = null;
                 boolean ok = false;
                 final File part = new File(target.getParentFile(), target.getName() + ".part");
+                // Keep gpbxb-math.apk.part between attempts/mirrors so Store can resume with Range.
+                try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
                 for (String u : candidates(url)) {
                     try {
-                        try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
-                        try { if (part.exists()) part.delete(); } catch (Exception ignored) {}
                         Store.downloadSync(u, target, pct == null ? null : new Store.Progress() {
                             public void onProgress(final int percent, final long done, final long total) {
                                 MAIN.post(new Runnable() {
@@ -152,7 +152,9 @@ public final class Net {
                         if (expectedSha != null && expectedSha.length() == 64) {
                             String got = sha256(target);
                             if (!got.equalsIgnoreCase(expectedSha)) {
-                                throw new Exception("镜像文件校验失败（可能为旧缓存）");
+                                try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
+                                try { if (part.exists()) part.delete(); } catch (Exception ignored) {}
+                                throw new Exception("sha256 mismatch (stale mirror)");
                             }
                         }
                         ok = true;
@@ -161,7 +163,7 @@ public final class Net {
                     } catch (Exception e) {
                         error = e;
                         try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
-                        try { if (part.exists()) part.delete(); } catch (Exception ignored) {}
+                        // keep the .part file for resume on the next mirror / next attempt
                     }
                 }
                 final File f = ok ? target : null;
