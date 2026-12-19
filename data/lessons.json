@@ -1,64 +1,908 @@
 {
- "lessons": [
-  {
-   "title": "有理数的加法",
-   "desc": "同号相加、异号相加与相反数，8 分钟看懂符号规则。",
-   "url": "videos/rational-addition.mp4",
-   "category": "数与代数"
-  },
-  {
-   "title": "勾股定理",
-   "desc": "直角三角形三边关系：a² + b² = c²。",
-   "url": "videos/pythagorean.mp4",
-   "category": "图形与几何"
-  },
-  {
-   "title": "一元二次方程",
-   "desc": "一般形式、判别式与求根公式。",
-   "url": "videos/quadratic.mp4",
-   "category": "方程与不等式"
-  },
-  {
-   "title": "三角形内角和",
-   "desc": "为什么三角形内角和是 180°，以及外角性质。",
-   "url": "videos/triangle-sum.mp4",
-   "category": "图形与几何"
-  },
-  {
-   "title": "七年级上册 · 全书复习课",
-   "desc": "6 章串讲：丰富的图形世界、有理数、整式、基本平面图形、一元一次方程、数据的收集与整理。 约 6 分钟。",
-   "url": "videos/review-7a.mp4",
-   "category": "全书复习"
-  },
-  {
-   "title": "七年级下册 · 全书复习课",
-   "desc": "6 章串讲：整式的乘除、相交线与平行线、概率初步、三角形、轴对称、变量之间的关系。 约 6 分钟。",
-   "url": "videos/review-7b.mp4",
-   "category": "全书复习"
-  },
-  {
-   "title": "八年级上册 · 全书复习课",
-   "desc": "7 章串讲：勾股定理、实数、位置与坐标、一次函数、二元一次方程组、数据的分析、证明。 约 6 分钟。",
-   "url": "videos/review-8a.mp4",
-   "category": "全书复习"
-  },
-  {
-   "title": "八年级下册 · 全书复习课",
-   "desc": "6 章串讲：三角形的证明及其应用、不等式与不等式组、图形的平移与旋转、因式分解、分式与分式方程、平行四边形。 约 6 分钟。",
-   "url": "videos/review-8b.mp4",
-   "category": "全书复习"
-  },
-  {
-   "title": "九年级上册 · 全书复习课",
-   "desc": "6 章串讲：特殊平行四边形、一元二次方程、图形的相似、投影与视图、二次函数、概率的进一步认识。 约 6 分钟。",
-   "url": "videos/review-9a.mp4",
-   "category": "全书复习"
-  },
-  {
-   "title": "九年级下册 · 全书复习课",
-   "desc": "3 章串讲：直角三角形的边角关系、二次函数、圆。 约 5 分钟。",
-   "url": "videos/review-9b.mp4",
-   "category": "全书复习"
-  }
- ]
+  "version": 2,
+  "title": "狗屁数学 · 课时视频",
+  "units": [
+    {
+      "id": "7a",
+      "title": "七年级上册",
+      "color": "green",
+      "lessons": [
+        {
+          "id": "7a-rational-add",
+          "title": "有理数的加法",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "同号相加 · 异号相加 · 相反数",
+          "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+          "url": "videos/lesson-7a-rational-add.mp4",
+          "ppt": "pptx/lesson-7a-rational-add.pptx",
+          "poster": "videos/lesson-7a-rational-add.jpg",
+          "duration": 92.1,
+          "xp": 20,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 21.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 40.9,
+              "title": "互动"
+            },
+            {
+              "t": 47.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 55.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 71.6,
+              "title": "互动"
+            },
+            {
+              "t": 77.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 41.9,
+              "q": "(-2) + 6 = ?",
+              "options": [
+                "4",
+                "-4",
+                "8",
+                "-8"
+              ],
+              "answer": 0,
+              "explain": "异号相加，取绝对值较大的符号：6 - 2 = 4。",
+              "xp": 5
+            },
+            {
+              "t": 72.6,
+              "q": "(-5) + (-3) = ?",
+              "options": [
+                "-8",
+                "8",
+                "-2",
+                "2"
+              ],
+              "answer": 0,
+              "explain": "同号相加取负号，5 + 3 = 8，结果是 -8。",
+              "xp": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7b",
+      "title": "七年级下册",
+      "color": "blue",
+      "lessons": [
+        {
+          "id": "7b-triangle",
+          "title": "三角形内角和",
+          "grade": "七年级下册",
+          "chapter": "第四章 三角形",
+          "subtitle": "内角和 180° · 外角 · 直角三角形",
+          "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+          "url": "videos/lesson-7b-triangle.mp4",
+          "ppt": "pptx/lesson-7b-triangle.pptx",
+          "poster": "videos/lesson-7b-triangle.jpg",
+          "duration": 94.8,
+          "xp": 20,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 18.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.6,
+              "title": "互动"
+            },
+            {
+              "t": 43.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 54.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 76.3,
+              "title": "互动"
+            },
+            {
+              "t": 82.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.6,
+              "q": "在 △ABC 中，∠A = 40°，∠B = 75°，∠C = ?",
+              "options": [
+                "65°",
+                "55°",
+                "75°",
+                "85°"
+              ],
+              "answer": 0,
+              "explain": "∠C = 180° - 40° - 75° = 65°。",
+              "xp": 5
+            },
+            {
+              "t": 77.3,
+              "q": "直角三角形的一个锐角是 28°，另一个锐角是？",
+              "options": [
+                "62°",
+                "72°",
+                "52°",
+                "28°"
+              ],
+              "answer": 0,
+              "explain": "两锐角互余：90° - 28° = 62°。",
+              "xp": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8a",
+      "title": "八年级上册",
+      "color": "green",
+      "lessons": [
+        {
+          "id": "8a-pythagorean",
+          "title": "勾股定理",
+          "grade": "八年级上册",
+          "chapter": "第一章 勾股定理",
+          "subtitle": "a² + b² = c² · 面积法 · 勾股数",
+          "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+          "url": "videos/lesson-8a-pythagorean.mp4",
+          "ppt": "pptx/lesson-8a-pythagorean.pptx",
+          "poster": "videos/lesson-8a-pythagorean.jpg",
+          "duration": 101.3,
+          "xp": 20,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 48.4,
+              "title": "互动"
+            },
+            {
+              "t": 54.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 64.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 82.2,
+              "title": "互动"
+            },
+            {
+              "t": 88.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 49.4,
+              "q": "直角边为 6 和 8，斜边是？",
+              "options": [
+                "10",
+                "12",
+                "14",
+                "100"
+              ],
+              "answer": 0,
+              "explain": "6² + 8² = 36 + 64 = 100，√100 = 10。",
+              "xp": 5
+            },
+            {
+              "t": 83.2,
+              "q": "斜边为 17，一条直角边为 8，另一直角边是？",
+              "options": [
+                "15",
+                "9",
+                "12",
+                "25"
+              ],
+              "answer": 0,
+              "explain": "17² - 8² = 289 - 64 = 225，√225 = 15。",
+              "xp": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8b",
+      "title": "八年级下册",
+      "color": "yellow",
+      "lessons": [
+        {
+          "id": "8b-factor",
+          "title": "因式分解",
+          "grade": "八年级下册",
+          "chapter": "第四章 因式分解",
+          "subtitle": "提公因式 · 平方差 · 完全平方",
+          "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+          "url": "videos/lesson-8b-factor.mp4",
+          "ppt": "pptx/lesson-8b-factor.pptx",
+          "poster": "videos/lesson-8b-factor.jpg",
+          "duration": 100.1,
+          "xp": 20,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 22.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 47.2,
+              "title": "互动"
+            },
+            {
+              "t": 53.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 63.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 80.2,
+              "title": "互动"
+            },
+            {
+              "t": 86.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 48.2,
+              "q": "分解因式：x² - 9 = ?",
+              "options": [
+                "(x+3)(x-3)",
+                "(x+9)(x-1)",
+                "(x-3)²",
+                "x(x-9)"
+              ],
+              "answer": 0,
+              "explain": "平方差公式：x² - 3² = (x+3)(x-3)。",
+              "xp": 5
+            },
+            {
+              "t": 81.2,
+              "q": "分解因式：4x² - 25 = ?",
+              "options": [
+                "(2x+5)(2x-5)",
+                "(2x-5)²",
+                "(4x+5)(x-5)",
+                "(2x+5)²"
+              ],
+              "answer": 0,
+              "explain": "平方差：4x² - 25 = (2x)² - 5² = (2x+5)(2x-5)。",
+              "xp": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9a",
+      "title": "九年级上册",
+      "color": "orange",
+      "lessons": [
+        {
+          "id": "9a-quadratic",
+          "title": "一元二次方程",
+          "grade": "九年级上册",
+          "chapter": "第二章 一元二次方程",
+          "subtitle": "公式法 · 判别式 · 多解",
+          "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+          "url": "videos/lesson-9a-quadratic.mp4",
+          "ppt": "pptx/lesson-9a-quadratic.pptx",
+          "poster": "videos/lesson-9a-quadratic.jpg",
+          "duration": 113.8,
+          "xp": 20,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 24.5,
+              "title": "例题精讲"
+            },
+            {
+              "t": 55.2,
+              "title": "互动"
+            },
+            {
+              "t": 61.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 93.2,
+              "title": "互动"
+            },
+            {
+              "t": 99.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 56.2,
+              "q": "方程 x² - 4 = 0 的解是？",
+              "options": [
+                "x=2 或 x=-2",
+                "x=2",
+                "x=-2",
+                "x=4 或 x=-4"
+              ],
+              "answer": 0,
+              "explain": "x² = 4，开方得 x = ±2，两个解都要写。",
+              "xp": 5
+            },
+            {
+              "t": 94.2,
+              "q": "方程 x² - 7x + 10 = 0 的两根是？",
+              "options": [
+                "2 和 5",
+                "-2 和 -5",
+                "1 和 10",
+                "-1 和 -10"
+              ],
+              "answer": 0,
+              "explain": "因式分解：(x-2)(x-5)=0，所以 x=2 或 x=5。",
+              "xp": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9b",
+      "title": "九年级下册",
+      "color": "purple",
+      "lessons": [
+        {
+          "id": "9b-circle",
+          "title": "圆周角与圆心角",
+          "grade": "九年级下册",
+          "chapter": "第三章 圆",
+          "subtitle": "同弧所对 · 直径所对 · 圆内接四边形",
+          "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+          "url": "videos/lesson-9b-circle.mp4",
+          "ppt": "pptx/lesson-9b-circle.pptx",
+          "poster": "videos/lesson-9b-circle.jpg",
+          "duration": 100.0,
+          "xp": 20,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 22.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 46.4,
+              "title": "互动"
+            },
+            {
+              "t": 52.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 64.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 82.2,
+              "title": "互动"
+            },
+            {
+              "t": 88.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 47.4,
+              "q": "同弧所对的圆心角是 70°，圆周角是？",
+              "options": [
+                "35°",
+                "70°",
+                "140°",
+                "55°"
+              ],
+              "answer": 0,
+              "explain": "圆周角 = 圆心角的一半：70° ÷ 2 = 35°。",
+              "xp": 5
+            },
+            {
+              "t": 83.2,
+              "q": "AB 是直径，点 C 在圆上，∠A = 42°，∠B = ?",
+              "options": [
+                "48°",
+                "42°",
+                "58°",
+                "90°"
+              ],
+              "answer": 0,
+              "explain": "直径所对圆周角 ∠C=90°，∠B = 90° - 42° = 48°。",
+              "xp": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "7a-rational-add",
+      "title": "有理数的加法",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "同号相加 · 异号相加 · 相反数",
+      "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+      "url": "videos/lesson-7a-rational-add.mp4",
+      "ppt": "pptx/lesson-7a-rational-add.pptx",
+      "poster": "videos/lesson-7a-rational-add.jpg",
+      "duration": 92.1,
+      "xp": 20,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 21.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 40.9,
+          "title": "互动"
+        },
+        {
+          "t": 47.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 55.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 71.6,
+          "title": "互动"
+        },
+        {
+          "t": 77.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 41.9,
+          "q": "(-2) + 6 = ?",
+          "options": [
+            "4",
+            "-4",
+            "8",
+            "-8"
+          ],
+          "answer": 0,
+          "explain": "异号相加，取绝对值较大的符号：6 - 2 = 4。",
+          "xp": 5
+        },
+        {
+          "t": 72.6,
+          "q": "(-5) + (-3) = ?",
+          "options": [
+            "-8",
+            "8",
+            "-2",
+            "2"
+          ],
+          "answer": 0,
+          "explain": "同号相加取负号，5 + 3 = 8，结果是 -8。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7b-triangle",
+      "title": "三角形内角和",
+      "grade": "七年级下册",
+      "chapter": "第四章 三角形",
+      "subtitle": "内角和 180° · 外角 · 直角三角形",
+      "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+      "url": "videos/lesson-7b-triangle.mp4",
+      "ppt": "pptx/lesson-7b-triangle.pptx",
+      "poster": "videos/lesson-7b-triangle.jpg",
+      "duration": 94.8,
+      "xp": 20,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 18.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.6,
+          "title": "互动"
+        },
+        {
+          "t": 43.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 54.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 76.3,
+          "title": "互动"
+        },
+        {
+          "t": 82.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.6,
+          "q": "在 △ABC 中，∠A = 40°，∠B = 75°，∠C = ?",
+          "options": [
+            "65°",
+            "55°",
+            "75°",
+            "85°"
+          ],
+          "answer": 0,
+          "explain": "∠C = 180° - 40° - 75° = 65°。",
+          "xp": 5
+        },
+        {
+          "t": 77.3,
+          "q": "直角三角形的一个锐角是 28°，另一个锐角是？",
+          "options": [
+            "62°",
+            "72°",
+            "52°",
+            "28°"
+          ],
+          "answer": 0,
+          "explain": "两锐角互余：90° - 28° = 62°。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "8a-pythagorean",
+      "title": "勾股定理",
+      "grade": "八年级上册",
+      "chapter": "第一章 勾股定理",
+      "subtitle": "a² + b² = c² · 面积法 · 勾股数",
+      "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+      "url": "videos/lesson-8a-pythagorean.mp4",
+      "ppt": "pptx/lesson-8a-pythagorean.pptx",
+      "poster": "videos/lesson-8a-pythagorean.jpg",
+      "duration": 101.3,
+      "xp": 20,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 48.4,
+          "title": "互动"
+        },
+        {
+          "t": 54.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 64.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 82.2,
+          "title": "互动"
+        },
+        {
+          "t": 88.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 49.4,
+          "q": "直角边为 6 和 8，斜边是？",
+          "options": [
+            "10",
+            "12",
+            "14",
+            "100"
+          ],
+          "answer": 0,
+          "explain": "6² + 8² = 36 + 64 = 100，√100 = 10。",
+          "xp": 5
+        },
+        {
+          "t": 83.2,
+          "q": "斜边为 17，一条直角边为 8，另一直角边是？",
+          "options": [
+            "15",
+            "9",
+            "12",
+            "25"
+          ],
+          "answer": 0,
+          "explain": "17² - 8² = 289 - 64 = 225，√225 = 15。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8b-factor",
+      "title": "因式分解",
+      "grade": "八年级下册",
+      "chapter": "第四章 因式分解",
+      "subtitle": "提公因式 · 平方差 · 完全平方",
+      "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+      "url": "videos/lesson-8b-factor.mp4",
+      "ppt": "pptx/lesson-8b-factor.pptx",
+      "poster": "videos/lesson-8b-factor.jpg",
+      "duration": 100.1,
+      "xp": 20,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 22.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 47.2,
+          "title": "互动"
+        },
+        {
+          "t": 53.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 63.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 80.2,
+          "title": "互动"
+        },
+        {
+          "t": 86.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 48.2,
+          "q": "分解因式：x² - 9 = ?",
+          "options": [
+            "(x+3)(x-3)",
+            "(x+9)(x-1)",
+            "(x-3)²",
+            "x(x-9)"
+          ],
+          "answer": 0,
+          "explain": "平方差公式：x² - 3² = (x+3)(x-3)。",
+          "xp": 5
+        },
+        {
+          "t": 81.2,
+          "q": "分解因式：4x² - 25 = ?",
+          "options": [
+            "(2x+5)(2x-5)",
+            "(2x-5)²",
+            "(4x+5)(x-5)",
+            "(2x+5)²"
+          ],
+          "answer": 0,
+          "explain": "平方差：4x² - 25 = (2x)² - 5² = (2x+5)(2x-5)。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级下册"
+    },
+    {
+      "id": "9a-quadratic",
+      "title": "一元二次方程",
+      "grade": "九年级上册",
+      "chapter": "第二章 一元二次方程",
+      "subtitle": "公式法 · 判别式 · 多解",
+      "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+      "url": "videos/lesson-9a-quadratic.mp4",
+      "ppt": "pptx/lesson-9a-quadratic.pptx",
+      "poster": "videos/lesson-9a-quadratic.jpg",
+      "duration": 113.8,
+      "xp": 20,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 24.5,
+          "title": "例题精讲"
+        },
+        {
+          "t": 55.2,
+          "title": "互动"
+        },
+        {
+          "t": 61.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 93.2,
+          "title": "互动"
+        },
+        {
+          "t": 99.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 56.2,
+          "q": "方程 x² - 4 = 0 的解是？",
+          "options": [
+            "x=2 或 x=-2",
+            "x=2",
+            "x=-2",
+            "x=4 或 x=-4"
+          ],
+          "answer": 0,
+          "explain": "x² = 4，开方得 x = ±2，两个解都要写。",
+          "xp": 5
+        },
+        {
+          "t": 94.2,
+          "q": "方程 x² - 7x + 10 = 0 的两根是？",
+          "options": [
+            "2 和 5",
+            "-2 和 -5",
+            "1 和 10",
+            "-1 和 -10"
+          ],
+          "answer": 0,
+          "explain": "因式分解：(x-2)(x-5)=0，所以 x=2 或 x=5。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9b-circle",
+      "title": "圆周角与圆心角",
+      "grade": "九年级下册",
+      "chapter": "第三章 圆",
+      "subtitle": "同弧所对 · 直径所对 · 圆内接四边形",
+      "desc": "例题 3 道 · 课后练习 3 道 · 互动题 2 道",
+      "url": "videos/lesson-9b-circle.mp4",
+      "ppt": "pptx/lesson-9b-circle.pptx",
+      "poster": "videos/lesson-9b-circle.jpg",
+      "duration": 100.0,
+      "xp": 20,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 22.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 46.4,
+          "title": "互动"
+        },
+        {
+          "t": 52.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 64.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 82.2,
+          "title": "互动"
+        },
+        {
+          "t": 88.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 47.4,
+          "q": "同弧所对的圆心角是 70°，圆周角是？",
+          "options": [
+            "35°",
+            "70°",
+            "140°",
+            "55°"
+          ],
+          "answer": 0,
+          "explain": "圆周角 = 圆心角的一半：70° ÷ 2 = 35°。",
+          "xp": 5
+        },
+        {
+          "t": 83.2,
+          "q": "AB 是直径，点 C 在圆上，∠A = 42°，∠B = ?",
+          "options": [
+            "48°",
+            "42°",
+            "58°",
+            "90°"
+          ],
+          "answer": 0,
+          "explain": "直径所对圆周角 ∠C=90°，∠B = 90° - 42° = 48°。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级下册"
+    }
+  ]
 }
