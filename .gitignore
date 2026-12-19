@@ -1,0 +1,11 @@
+# 禁止提交签名与密钥材料 / 明文试题
+signing/
+*.keystore
+*.jks
+secure.key
+signing.env
+content/secure_plain/
+content/orig/
+content/pre_vision/
+mathapp/
+*.part

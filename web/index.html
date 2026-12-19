@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>狗屁数学 · 网页版</title>
+<meta name="description" content="狗屁数学网页版：几何画板、同步题库、教学视频、新版北师大版电子课本、知识清单、课本习题与教师用书参考答案。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafbff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header class="top-app-bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#home" aria-label="狗屁数学">
+      <span class="brand-logo" aria-hidden="true"></span>
+      <span class="brand-name">狗屁数学</span>
+      <span class="brand-tag">网页版</span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="主要功能">
+      <button class="tab" data-view="home"><span class="material-symbols-rounded">home</span><span>首页</span></button>
+      <button class="tab" data-view="board"><span class="material-symbols-rounded">draw</span><span>画板</span></button>
+      <button class="tab" data-view="practice"><span class="material-symbols-rounded">quiz</span><span>题库</span></button>
+      <button class="tab" data-view="video"><span class="material-symbols-rounded">play_circle</span><span>视频</span></button>
+      <button class="tab" data-view="books"><span class="material-symbols-rounded">menu_book</span><span>课本</span></button>
+      <button class="tab" data-view="knowledge"><span class="material-symbols-rounded">lightbulb</span><span>知识</span></button>
+      <button class="tab" data-view="exercises"><span class="material-symbols-rounded">fact_check</span><span>习题答案</span></button>
+    </nav>
+    <a class="apk-link" href="../apk/gpbxb-math.apk" title="下载 Android APK"><span class="material-symbols-rounded">android</span><span>下载 APK</span></a>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ================= 首页 ================= -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>把每一道题讲明白</h1>
+        <p>初中数学学习工具：几何画板、同步题库、教学视频、新版北师大版电子课本，以及课本习题原文和教师用书参考答案。无需安装，打开网页就能用。</p>
+        <div class="hero-actions">
+          <button class="btn filled" data-view="practice"><span class="material-symbols-rounded">quiz</span>开始刷题</button>
+          <button class="btn tonal" data-view="board"><span class="material-symbols-rounded">draw</span>打开画板</button>
+          <a class="btn outlined" href="../apk/gpbxb-math.apk"><span class="material-symbols-rounded">android</span>下载 APK</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="material-symbols-rounded">functions</span>
+      </div>
+    </div>
+
+    <div class="stat-grid" id="homeStats">
+      <div class="stat-card"><b>277</b><span>同步题库（加密 · 官方 App 可解密）</span></div>
+      <div class="stat-card"><b>6</b><span>新版北师大版电子课本</span></div>
+      <div class="stat-card"><b>34</b><span>章节知识清单（含 68 道课后练习）</span></div>
+      <div class="stat-card"><b>551</b><span>课本习题原文页（加密 · 官方 App 可解密）</span></div>
+      <div class="stat-card"><b>143</b><span>教师用书参考答案条目（加密）</span></div>
+      <div class="stat-card"><b>10</b><span>语音讲解教学视频（含 6 节全书复习课）</span></div>
+    </div>
+
+    <h2 class="section-title">功能</h2>
+    <div class="feature-grid">
+      <button class="feature-card" data-view="board">
+        <span class="feature-icon"><span class="material-symbols-rounded">draw</span></span>
+        <span class="feature-body">
+          <b>数学画板</b>
+          <span>点、线段、直线、射线、圆、三角形、角、中点、平行、垂直、删除、移动；点按或拖拽作图，自动显示长度/半径/面积/角度，可撤销、重做、缩放、网格吸附。</span>
+        </span>
+      </button>
+      <button class="feature-card" data-view="practice">
+        <span class="feature-icon"><span class="material-symbols-rounded">quiz</span></span>
+        <span class="feature-body">
+          <b>同步题库</b>
+          <span>按知识点分类，选择作答，立即判题并给出解析；答完自动统计正确率。</span>
+        </span>
+      </button>
+      <button class="feature-card" data-view="video">
+        <span class="feature-icon"><span class="material-symbols-rounded">play_circle</span></span>
+        <span class="feature-body">
+          <b>教学视频</b>
+          <span>知识点短视频 + 6 节全书复习课（每节 6–15 分钟，分章串讲、TTS 语音讲解）；支持倍速、拖动进度、全屏与缓冲提示。</span>
+        </span>
+      </button>
+      <button class="feature-card" data-view="books">
+        <span class="feature-icon"><span class="material-symbols-rounded">menu_book</span></span>
+        <span class="feature-body">
+          <b>电子课本</b>
+          <span>新版北师大版 7–9 年级 6 册，可在线看 PDF、看分章原文和逐页识别文字。</span>
+        </span>
+      </button>
+      <button class="feature-card" data-view="knowledge">
+        <span class="feature-icon"><span class="material-symbols-rounded">lightbulb</span></span>
+        <span class="feature-body">
+          <b>知识清单</b>
+          <span>34 个章节的知识点讲解 + 每章课后练习（附答案、解析）+ 对应课本原文。</span>
+        </span>
+      </button>
+      <button class="feature-card" data-view="exercises">
+        <span class="feature-icon"><span class="material-symbols-rounded">fact_check</span></span>
+        <span class="feature-body">
+          <b>课后习题与参考答案</b>
+          <span>课本随堂练习/习题/复习题原文 + 教师用书参考答案（AI 视觉逐页重录；已加密，仅官方 App 可解密）。</span>
+        </span>
+      </button>
+    </div>
+
+    <h2 class="section-title">相关站点</h2>
+    <div class="link-cards">
+      <a class="link-card" href="https://tmpgpbxb.github.io/gpbxb/">
+        <span class="material-symbols-rounded">school</span>
+        <span><b>狗屁补习班官网</b><small>恶搞性质的补习班官网</small></span>
+      </a>
+      <a class="link-card" href="https://tmpgpbxb.github.io/zhaosheng/">
+        <span class="material-symbols-rounded">campaign</span>
+        <span><b>招生网站</b><small>2027 秋季“渡劫”招生简章</small></span>
+      </a>
+      <a class="link-card" href="../">
+        <span class="material-symbols-rounded">apps</span>
+        <span><b>资源下载页</b><small>APK、数据文件入口</small></span>
+      </a>
+    </div>
+    <p class="note">说明：本项目为学习与编程练习用途；课本/教师用书内容来自公开教材资源，课本/习题/答案文字已由 AI 视觉逐页重新识别并校对；题库/习题/答案已加密，仅官方发布版 App（release）可解密；数学公式与图形仍建议对照 PDF 原文。</p>
+  </section>
+
+  <!-- ================= 画板 ================= -->
+  <section class="view" id="view-board">
+    <div class="view-head">
+      <h2>数学画板</h2>
+      <p>点一下或按住拖动即可作图；选「移动」拖动顶点或平移画布；选「删除」点选对象。</p>
+    </div>
+    <div class="board-toolbar" id="boardTools"></div>
+    <div class="board-stage">
+      <canvas id="boardCanvas" aria-label="数学画板"></canvas>
+    </div>
+    <div class="board-actions" id="boardActions"></div>
+    <div class="partner-credit">
+      <img src="assets/logo-greenbelt.svg" alt="绿化带食品供应无限公司" loading="lazy">
+      <span>画板合作伙伴：<a href="https://tmpgpbxb.github.io/lvhuadai/" target="_blank" rel="noopener">绿化带食品供应无限公司</a>（虚构）· 学生餐 / 大马饲料 / 课间加餐盒</span>
+    </div>
+  </section>
+
+  <!-- ================= 题库 ================= -->
+  <section class="view" id="view-practice">
+    <div class="view-head">
+      <h2>同步题库</h2>
+      <p id="practiceProgress">正在加载题库…</p>
+    </div>
+    <div class="chips" id="practiceChips"></div>
+    <div id="practiceBody"></div>
+  </section>
+
+  <!-- ================= 视频 ================= -->
+  <section class="view" id="view-video">
+    <div class="view-head">
+      <h2>教学视频</h2>
+      <p>语音讲解，支持倍速与全屏；视频托管在 GitHub Pages。</p>
+    </div>
+    <div class="chips" id="videoChips"></div>
+    <div id="videoPlayer" class="video-player hidden"></div>
+    <div id="videoList" class="card-list"><p class="note">正在加载视频列表…</p></div>
+  </section>
+
+  <!-- ================= 课本 ================= -->
+  <section class="view" id="view-books">
+    <div class="view-head">
+      <h2>电子课本</h2>
+      <p>新版北师大版 7–9 年级 6 册：可看 PDF、分章原文、逐页文字。</p>
+    </div>
+    <div id="bookList" class="card-list"><p class="note">正在加载课本列表…</p></div>
+  </section>
+
+  <!-- ================= 知识清单 ================= -->
+  <section class="view" id="view-knowledge">
+    <div class="view-head">
+      <h2>知识清单</h2>
+      <p>7–9 年级 34 个章节的知识点 + 每章课后练习；点开章节还能看对应课本原文。</p>
+    </div>
+    <div id="knowledgeList"><p class="note">正在加载知识清单…</p></div>
+  </section>
+
+  <!-- ================= 习题答案 ================= -->
+  <section class="view" id="view-exercises">
+    <div class="view-head">
+      <h2>课后习题 · 参考答案</h2>
+      <p>课本随堂练习/习题/复习题原文 + 教师用书参考答案。文字由 AI 视觉逐页重新识别；资源已加密，网页版不提供明文，请在官方 App 中查看。</p>
+    </div>
+    <div class="chips" id="exerciseBookChips"></div>
+    <div id="exerciseList"><p class="note">正在加载课本习题与参考答案…</p></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>狗屁数学 · 网页版 · <a href="../">资源与 APK 下载</a> · <a href="https://tmpgpbxb.github.io/gpbxb/">补习班官网</a> · <a href="https://tmpgpbxb.github.io/zhaosheng/">招生网站</a></p>
+    <p class="note">内容来自公开教材与课程资料，仅用于学习交流；书本原文由 AI 视觉逐页识别，公式与图形请以 PDF 原文为准。</p>
+  </div>
+</footer>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="icon-btn" data-close="1" aria-label="关闭"><span class="material-symbols-rounded">close</span></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

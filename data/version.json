@@ -1,0 +1,8 @@
+{
+    "apk":  "apk/gpbxb-math.apk",
+    "versionName":  "1.4",
+    "notes":  "v1.4 更新：\n• 题库、课本习题原文、教师用书答案改为 AES-256-GCM 加密内置，仅官方发布版（release）可解密；\n• 网页版不再提供题库/习题答案明文，请使用官方 App；\n• 新增狗屁数学宣传片；\n• 源码开源（签名与解密密钥除外）。",
+    "versionCode":  5,
+    "url":  "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
+    "size":  1246187
+}

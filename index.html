@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>狗屁数学 · 初中数学学习</title>
+<style>
+  :root { --primary:#005FB8; --container:#D8E2FF; --ink:#1A1C20; --muted:#43474E; --bg:#FAFBFF; --card:#FFFFFF; --line:#C3C7CF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Roboto","Noto Sans SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 18px 48px; }
+  .hero { background:var(--container); border-radius:24px; padding:26px 22px; }
+  h1 { font-size:1.9rem; line-height:1.2; margin-bottom:8px; }
+  .hero p { color:#001B3B; }
+  .btn { display:inline-block; margin-top:16px; background:var(--primary); color:#fff; text-decoration:none; padding:12px 22px; border-radius:24px; font-weight:600; }
+  h2 { font-size:1.15rem; margin:28px 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:10px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  .card b { font-size:.95rem; }
+  .card span { color:var(--muted); font-size:.8rem; }
+  .card a { color:var(--primary); font-weight:600; text-decoration:none; font-size:.85rem; white-space:nowrap; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+  .stat { flex:1 1 150px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+  .stat b { display:block; font-size:1.6rem; color:var(--primary); }
+  .stat span { color:var(--muted); font-size:.78rem; }
+  footer { margin-top:36px; color:var(--muted); font-size:.78rem; }
+  .promo-video { display:block; width:100%; aspect-ratio:16/9; border-radius:18px; background:#0b1c33; box-shadow:0 10px 26px -14px rgba(0,40,90,.45); }
+  .promo-note { color:var(--muted); font-size:.8rem; margin-top:8px; }
+</style>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>狗屁数学</h1>
+    <p>初中数学学习 Android 应用：几何画板、同步题库、教学视频、新版北师大版电子课本，以及课本习题原文和教师用书参考答案。另有<strong>网页版</strong>，无需安装。</p>
+    <a class="btn" href="https://cdn.jsdelivr.net/gh/tmpgpbxb/math@main/apk/gpbxb-math.apk" data-mirror="apk/gpbxb-math.apk">下载 APK（镜像 · Android）</a>
+    <a class="btn" href="apk/gpbxb-math.apk" style="background:#fff;color:var(--primary);border:1px solid var(--line);margin-left:8px" data-mirror-fallback="1">GitHub 备用下载</a>
+    <a class="btn" href="web/" style="background:#fff;color:var(--primary);border:1px solid var(--line);margin-left:8px">打开网页版</a>
+    <p style="margin:10px 0 0;font-size:.8rem;color:var(--muted)">下载优先走镜像（jsDelivr CDN），镜像不可用时自动/手动改用 GitHub Pages 备用源；网页版与 App 也会在镜像和 GitHub 之间自动切换。<br>题库 / 习题 / 答案已加密，仅官方发布版（release）App 可解密；源码已开源（签名与解密密钥除外）。</p>
+    <script>
+      (function () {
+        var GH = 'https://tmpgpbxb.github.io/math/';
+        var MIRRORS = [
+          'https://cdn.jsdelivr.net/gh/tmpgpbxb/math@main/',
+          'https://fastly.jsdelivr.net/gh/tmpgpbxb/math@main/',
+          'https://gcore.jsdelivr.net/gh/tmpgpbxb/math@main/',
+          'https://raw.githubusercontent.com/tmpgpbxb/math/main/'
+        ];
+        function ok(url, ms) {
+          return new Promise(function (res) {
+            var done = false, ctrl = new AbortController();
+            var t = setTimeout(function () { if (!done) { done = true; try { ctrl.abort(); } catch (e) {} res(false); } }, ms);
+            fetch(url, { method: 'HEAD', cache: 'no-store', signal: ctrl.signal }).then(function (r) {
+              if (!done) { done = true; clearTimeout(t); res(r.ok); }
+            }).catch(function () { if (!done) { done = true; clearTimeout(t); res(false); } });
+          });
+        }
+        function pick(rel) {
+          var urls = MIRRORS.concat([GH]).map(function (b) { return b + rel; });
+          return Promise.all(urls.map(function (u) { return ok(u, 4000); })).then(function (rs) {
+            for (var i = 0; i < urls.length; i++) { if (rs[i]) return urls[i]; }
+            return urls[urls.length - 1];
+          });
+        }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[data-mirror]');
+          if (!a) return;
+          e.preventDefault();
+          var rel = a.getAttribute('data-mirror');
+          pick(rel).then(function (url) { window.location.href = url; });
+        });
+      })();
+    </script>
+  </section>
+
+  <h2>狗屁数学宣传片</h2>
+  <video class="promo-video" controls playsinline preload="metadata" poster="promo/promo-poster.jpg">
+    <source src="promo/math-promo-2026.mp4" type="video/mp4">
+    你的浏览器不支持视频播放，请<a href="promo/math-promo-2026.mp4">直接下载宣传片</a>。
+  </video>
+  <p class="promo-note">2026 新版 · 约 85 秒 · 代码逐帧渲染（没有 PPT）· 原创 BGM 与配音</p>
+
+  <div class="stats">
+    <div class="stat"><b id="busuanzi_value_site_pv">—</b><span>本站访问量</span></div>
+    <div class="stat"><b id="busuanzi_value_site_uv">—</b><span>访客数</span></div>
+  </div>
+
+  <h2>题库（加密）</h2>
+  <div class="card"><b>data/secure/problems.enc</b><span>277 题，AES-256-GCM 加密；仅官方发布版 App（release）可解密</span><a href="apk/gpbxb-math.apk">下载官方 APK</a></div>
+  <div class="card"><b>加密说明</b><span>开源仓库不含明文题库；密钥与签名材料不公开，自编译版本无法解密</span><a href="https://github.com/tmpgpbxb/math">查看源码</a></div>
+
+  <h2>教学视频</h2>
+  <div class="card"><b>data/lessons.json</b><span>TTS 讲解视频列表</span><a href="data/lessons.json">查看</a></div>
+
+  <h2>电子课本（新版北师大版）</h2>
+  <div class="card"><b>data/books.json</b><span>7-9 年级 6 册</span><a href="data/books.json">查看</a></div>
+
+  <h2>知识清单</h2>
+  <div class="card"><b>data/knowledge.json</b><span>7-9 年级章节知识点</span><a href="data/knowledge.json">查看</a></div>
+
+  <h2>课后习题与参考答案（加密）</h2>
+  <div class="card"><b>data/secure/exercises.enc</b><span>551 页课本随堂练习 / 习题 / 复习题原文，已加密</span><a href="apk/gpbxb-math.apk">下载官方 APK</a></div>
+  <div class="card"><b>data/secure/answers.enc</b><span>143 节教师用书参考答案，已加密</span><a href="apk/gpbxb-math.apk">下载官方 APK</a></div>
+
+  <h2>课本逐页文字（AI 视觉识别）</h2>
+  <div class="card"><b>data/booktext/7a.json … 9b.json</b><span>七上、七下、八上、八下、九上、九下逐页文字</span><a href="data/booktext/7a.json">查看</a></div>
+  <div class="card"><b>data/bookchapters/7a.json … 9b.json</b><span>按章切分的课本原文</span><a href="data/bookchapters/7a.json">查看</a></div>
+
+  <h2>相关站点</h2>
+  <div class="card"><b>网页版</b><span>无需安装（画板 / 视频 / 课本 / 知识）；题库与习题答案已加密，仅官方 App 可解密</span><a href="web/">打开</a></div>
+  <div class="card"><b>狗屁补习班官网</b><span>tmpgpbxb.github.io/gpbxb</span><a href="https://tmpgpbxb.github.io/gpbxb/">访问</a></div>
+  <div class="card"><b>招生网站</b><span>tmpgpbxb.github.io/zhaosheng</span><a href="https://tmpgpbxb.github.io/zhaosheng/">访问</a></div>
+<div class="card"><b>绿化带食品供应无限公司（合作伙伴）</b><span>学生餐 / 大马饲料 / 课间加餐盒 · 虚构恶搞</span><a href="https://tmpgpbxb.github.io/lvhuadai/">访问</a></div>
+
+  <footer>
+    <p>内容来自公开教材与课程资料，仅用于学习交流。源码已开源（签名与解密密钥除外）；题库 / 习题 / 答案已加密，仅官方发布版 App 可解密。</p>
+  </footer>
+</div>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</body>
+</html>

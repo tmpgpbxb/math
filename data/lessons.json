@@ -1,0 +1,64 @@
+{
+ "lessons": [
+  {
+   "title": "有理数的加法",
+   "desc": "同号相加、异号相加与相反数，8 分钟看懂符号规则。",
+   "url": "videos/rational-addition.mp4",
+   "category": "数与代数"
+  },
+  {
+   "title": "勾股定理",
+   "desc": "直角三角形三边关系：a² + b² = c²。",
+   "url": "videos/pythagorean.mp4",
+   "category": "图形与几何"
+  },
+  {
+   "title": "一元二次方程",
+   "desc": "一般形式、判别式与求根公式。",
+   "url": "videos/quadratic.mp4",
+   "category": "方程与不等式"
+  },
+  {
+   "title": "三角形内角和",
+   "desc": "为什么三角形内角和是 180°，以及外角性质。",
+   "url": "videos/triangle-sum.mp4",
+   "category": "图形与几何"
+  },
+  {
+   "title": "七年级上册 · 全书复习课",
+   "desc": "6 章串讲：丰富的图形世界、有理数、整式、基本平面图形、一元一次方程、数据的收集与整理。 约 6 分钟。",
+   "url": "videos/review-7a.mp4",
+   "category": "全书复习"
+  },
+  {
+   "title": "七年级下册 · 全书复习课",
+   "desc": "6 章串讲：整式的乘除、相交线与平行线、概率初步、三角形、轴对称、变量之间的关系。 约 6 分钟。",
+   "url": "videos/review-7b.mp4",
+   "category": "全书复习"
+  },
+  {
+   "title": "八年级上册 · 全书复习课",
+   "desc": "7 章串讲：勾股定理、实数、位置与坐标、一次函数、二元一次方程组、数据的分析、证明。 约 6 分钟。",
+   "url": "videos/review-8a.mp4",
+   "category": "全书复习"
+  },
+  {
+   "title": "八年级下册 · 全书复习课",
+   "desc": "6 章串讲：三角形的证明及其应用、不等式与不等式组、图形的平移与旋转、因式分解、分式与分式方程、平行四边形。 约 6 分钟。",
+   "url": "videos/review-8b.mp4",
+   "category": "全书复习"
+  },
+  {
+   "title": "九年级上册 · 全书复习课",
+   "desc": "6 章串讲：特殊平行四边形、一元二次方程、图形的相似、投影与视图、二次函数、概率的进一步认识。 约 6 分钟。",
+   "url": "videos/review-9a.mp4",
+   "category": "全书复习"
+  },
+  {
+   "title": "九年级下册 · 全书复习课",
+   "desc": "3 章串讲：直角三角形的边角关系、二次函数、圆。 约 5 分钟。",
+   "url": "videos/review-9b.mp4",
+   "category": "全书复习"
+  }
+ ]
+}

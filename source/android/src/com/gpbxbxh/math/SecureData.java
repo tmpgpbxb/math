@@ -1,0 +1,105 @@
+package com.gpbxbxh.math;
+
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.security.MessageDigest;
+
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+
+/**
+ * Loads the encrypted question resources bundled in assets/secure/*.enc.
+ *
+ * Protection model:
+ *  - AES-256-GCM with a random key that is NOT part of the open-source repository
+ *    (it lives with the release signing material and is injected at release build time).
+ *  - Additionally the running APK's signing certificate must match the official release
+ *    certificate fingerprint; debug / self-signed / forked builds are rejected even if
+ *    they somehow obtained a key.
+ * Only the official signed release can decrypt the question bank, exercises and answers.
+ */
+final class SecureData {
+    private static final String CERT_SHA256 = "32c31a2467c85d3ff48ca0f38e3d492089e6640b98d5ea8eef15e3d9fb66b852";
+    private static final byte[] MAGIC = "GPBXSEC1".getBytes();
+    private static final int NONCE = 12;
+
+    private SecureData() {}
+
+    static String load(Context ctx, String name) throws Exception {
+        verifyOfficial(ctx);
+        byte[] enc = readAsset(ctx, "secure/" + name + ".enc");
+        String hex = SecureKey.HEX;
+        if (hex == null || hex.length() != 64) throw new SecurityException("缺少发布密钥，无法解密资源");
+        byte[] key = new byte[32];
+        for (int i = 0; i < 32; i++) key[i] = (byte) Integer.parseInt(hex.substring(i * 2, i * 2 + 2), 16);
+        if (enc.length < MAGIC.length + NONCE + 16) throw new SecurityException("资源文件损坏");
+        for (int i = 0; i < MAGIC.length; i++) {
+            if (enc[i] != MAGIC[i]) throw new SecurityException("资源文件格式错误");
+        }
+        byte[] nonce = new byte[NONCE];
+        System.arraycopy(enc, MAGIC.length, nonce, 0, NONCE);
+        byte[] ct = new byte[enc.length - MAGIC.length - NONCE];
+        System.arraycopy(enc, MAGIC.length + NONCE, ct, 0, ct.length);
+        Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, nonce));
+        return new String(c.doFinal(ct), "UTF-8");
+    }
+
+    private static void verifyOfficial(Context ctx) throws Exception {
+        byte[] cert = signerCert(ctx);
+        if (cert == null) throw new SecurityException("无法读取签名证书");
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] h = md.digest(cert);
+        StringBuilder sb = new StringBuilder();
+        for (byte b : h) sb.append(String.format("%02x", b));
+        if (!CERT_SHA256.equals(sb.toString())) {
+            throw new SecurityException("非官方发布版：无法解密试题资源");
+        }
+    }
+
+    private static byte[] signerCert(Context ctx) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            String pkg = ctx.getPackageName();
+            if (Build.VERSION.SDK_INT >= 28) {
+                // Use reflection so older ART devices never resolve API-28-only classes.
+                PackageInfo pi = pm.getPackageInfo(pkg, 0x08000000 /* GET_SIGNING_CERTIFICATES */);
+                Object si = PackageInfo.class.getField("signingInfo").get(pi);
+                if (si != null) {
+                    Object multi = si.getClass().getMethod("hasMultipleSigners").invoke(si);
+                    Signature[] sigs;
+                    if (Boolean.TRUE.equals(multi)) {
+                        sigs = (Signature[]) si.getClass().getMethod("getApkContentsSigners").invoke(si);
+                    } else {
+                        sigs = (Signature[]) si.getClass().getMethod("getSigningCertificateHistory").invoke(si);
+                    }
+                    if (sigs != null && sigs.length > 0) return sigs[0].toByteArray();
+                }
+            }
+            PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES);
+            if (pi.signatures != null && pi.signatures.length > 0) return pi.signatures[0].toByteArray();
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private static byte[] readAsset(Context ctx, String path) throws Exception {
+        InputStream in = ctx.getAssets().open(path);
+        try {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return out.toByteArray();
+        } finally {
+            try { in.close(); } catch (Exception ignored) {}
+        }
+    }
+}
