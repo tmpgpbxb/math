@@ -141,23 +141,41 @@ public class BankActivity extends Activity {
     private void toast(String s) { try { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {} }
 
     private void load() {
-        try {
-            String body = SecureData.load(this, "problems");
-            JSONArray arr = new JSONObject(body).getJSONArray("questions");
-            all.clear();
-            for (int i = 0; i < arr.length(); i++) all.add(arr.getJSONObject(i));
-            LinkedHashSet<String> ts = new LinkedHashSet<String>();
-            for (JSONObject q : all) {
-                String t = q.optString("topic", "");
-                if (t.length() > 0 && !t.equals("综合")) ts.add(t);
+        statusTxt.setText("正在加载 10000+ 题库…");
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    final String body = SecureData.load(BankActivity.this, "problems");
+                    final ArrayList<JSONObject> qs = new ArrayList<JSONObject>();
+                    final LinkedHashSet<String> ts = new LinkedHashSet<String>();
+                    JSONArray arr = new JSONObject(body).getJSONArray("questions");
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject q = arr.getJSONObject(i);
+                        qs.add(q);
+                        String t = q.optString("topic", "");
+                        if (t.length() > 0 && !t.equals("综合")) ts.add(t);
+                    }
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (isFinishing()) return;
+                            all.clear();
+                            all.addAll(qs);
+                            topics.clear();
+                            topics.addAll(ts);
+                            buildChips();
+                            applyFilter();
+                        }
+                    });
+                } catch (final Exception e) {
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (isFinishing()) return;
+                            statusTxt.setText("题库加载失败（仅官方发布版可解密）：" + e.getMessage());
+                        }
+                    });
+                }
             }
-            topics.clear();
-            topics.addAll(ts);
-            buildChips();
-            applyFilter();
-        } catch (Exception e) {
-            statusTxt.setText("题库已加密，仅官方发布版（release）可解密：" + e.getMessage());
-        }
+        }).start();
     }
 
     private void buildChips() {
