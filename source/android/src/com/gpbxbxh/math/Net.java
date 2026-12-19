@@ -40,10 +40,11 @@ public final class Net {
     public static final String PROXY_ROOT = "https://gh-proxy.com/https://raw.githubusercontent.com/tmpgpbxb/math/main/";
     public static final String[] MIRROR_BASES = {
             PROXY_ROOT,
-            "https://gcore.jsdelivr.net/gh/tmpgpbxb/math@main/",
-            "https://fastly.jsdelivr.net/gh/tmpgpbxb/math@main/",
             "https://cdn.jsdelivr.net/gh/tmpgpbxb/math@main/",
-            "https://raw.githubusercontent.com/tmpgpbxb/math/main/"
+            "https://fastly.jsdelivr.net/gh/tmpgpbxb/math@main/",
+            "https://raw.githubusercontent.com/tmpgpbxb/math/main/",
+            // gcore is kept last: it has been observed serving a stale (old) APK; sha256 rejects it.
+            "https://gcore.jsdelivr.net/gh/tmpgpbxb/math@main/"
     };
 
     private Net() {}
