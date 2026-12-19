@@ -1,10 +1,10 @@
 {
   "active": true,
-  "versionCode": 10,
-  "versionName": "1.9",
-  "minVersionCode": 10,
-  "reason": "紧急更新：检测到严重问题，请立即更新到 v1.9 后继续使用。",
+  "versionCode": 11,
+  "versionName": "1.10",
+  "minVersionCode": 11,
+  "reason": "紧急更新：检测到严重问题，请立即更新到 v1.10 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "把新 APK 的 SHA-256 填在这里（可选；填了会校验，旧缓存包会被拒绝）"
+  "sha256": "把新 APK 的 SHA-256 填在这里（可选）"
 }
