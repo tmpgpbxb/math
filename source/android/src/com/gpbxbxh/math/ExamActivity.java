@@ -187,6 +187,12 @@ public class ExamActivity extends Activity {
         TextView intro = Ui.text(this, "31 省 × 3 难度 × 2 套 = 186 套模拟卷。难度按各省备考难度系数与「基础 / 提高 / 压轴」分层组卷（系数为备考参考，非官方数据）。\n只给题目，不显示答案；作答后按答案关键词给分，也支持语音说出关键词。", 13, Ui.ON_SURFACE_VARIANT, false);
         intro.setLineSpacing(Ui.dp(this, 2), 1.05f);
         c.addView(intro);
+        TextView helpLink = Ui.text(this, "📖 查看做题格式 & 给分说明（分数 / 多解 / 分类讨论 / 语音）→", 13, Ui.PRIMARY, true);
+        helpLink.setPadding(0, Ui.dp(this, 8), 0, 0);
+        helpLink.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { FormatHelp.show(ExamActivity.this); }
+        });
+        c.addView(helpLink);
 
         c.addView(Ui.spacer(this, 12));
         c.addView(Ui.text(this, "选择省份", 13, Ui.ON_SURFACE_VARIANT, true));
