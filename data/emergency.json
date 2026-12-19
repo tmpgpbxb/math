@@ -1,11 +1,11 @@
 {
   "active": true,
-  "versionCode": 14,
-  "versionName": "2.3",
-  "minVersionCode": 14,
-  "reason": "紧急更新：新增更新通知与下载进度缓存/断点续传，完善更新与安装流程，请立即更新到 v2.3 后继续使用。",
+  "versionCode": 16,
+  "versionName": "3.0",
+  "minVersionCode": 16,
+  "reason": "紧急更新：v3.0 多邻国风格 + 课时视频/PPT/互动答题 + 考试进度保存 + 交卷后看答案，请立即更新到 v3.0 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "f20ec0356703e904d0b2e2d90020083a7975cb036811f47c7fe857d5bce9125b",
-  "size": 1427085
+  "sha256": "f70f816591b7030edca9d747af9c8cf0b2828d5d873f4f67a95e09cb20d8eea4",
+  "size": 1439373
 }
