@@ -1,9 +1,9 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
+  "versionCode": 10,
+  "versionName": "1.9",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
   "size": 955440,
-  "sha256": "0d55df6d7837172e309ead292f3d6424b6109c8e5977b56ff7e2e3432719a108",
-  "notes": "v1.8 更新：\n• 修复应用内更新慢：更新包优先走 gh-proxy / jsDelivr 等快速镜像，超时缩短，并校验 SHA-256 与 APK versionCode，旧缓存包会被自动跳过；\n• 紧急更新更严格：联网发现紧急更新后立即写入本地文件；之后即使不联网打开，也会弹出「版本落后 · 请打开网络更新」，更新前无法继续使用；\n• 本版本已设为紧急更新目标：v1.7 及更早的可识别版本会被强制更新到 v1.8；\n• 题库 10000+、考试模拟 186 套、加密与开源保持不变。"
+  "sha256": "638b38f6070375741ed44df8b91d42b127fd185df8788cb38b212283b239f619",
+  "notes": "v1.9 更新：\n• 修复点击「题库」/「考试模拟」闪退：在 AndroidManifest 中注册 BankActivity 与 ExamActivity；并把 10000+ 题库 / 186 套试卷的加载移到后台线程，避免首帧卡顿；\n• 本版本为紧急更新目标：v1.8 及更早版本打开会被强制更新到 v1.9；\n• 应用内更新加速、紧急更新落盘与断网拦截、10000+ 题库、186 套考试模拟、加密与开源保持不变。"
 }
