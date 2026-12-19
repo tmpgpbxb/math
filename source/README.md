@@ -66,6 +66,26 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## v3.3：自建加强（收紧 R8 反反编译 + native 门禁）
+
+### R8 收紧（反反编译）
+- 之前 `-keep class X { *; }` 保留了 Activity 全部成员；现在只保留 Manifest 组件**类名 + `<init>()`**（生命周期/回调 override 由 R8 自动保留），其余方法/字段全部混淆、裁剪。
+  - 实测 `MainActivity`：同名方法从 621 个降到 75 个（仅生命周期/回调与少量入口），395 个被改名；`RootGuard→l`、`SecureData→a`、`Updater→i1` 等。
+- 启用 `-repackageclasses 'x'`（未保留类全部压进单包 `x`）、`-allowaccessmodification`、`-optimizationpasses 5`、自定义混淆字典 `proguard-dict.txt`（`-obfuscationdictionary` / `-classobfuscationdictionary`，使用 l/I/O/Il/l1 等易混淆名）。
+- 去掉 `InnerClasses/EnclosingMethod/Signature` 属性（反编译看不到内部类/泛型信息与行号）；`DownloadService`、`NativeKey`、`NativeGuard`、`R` 保留（JNI/Manifest/资源需要）。
+- classes.dex 从 180KB 降到约 161KB（裁剪更狠）。
+
+### Native 门禁（`libgpbxbnative.so`，约 5.5KB）
+- `NativeKey.getKey(String certSha256)`：只有传入的签名证书 SHA-256 与 native 内期望值（构建时由 `signing.env` 的 `CERT_SHA256` 注入 `__CERT_SHA256__`）一致、且未检测到调试/注入时才返回 32 字节密钥；否则返回 NULL → 解密失败。
+  - 即：只 patch Java 的证书校验不够，还要同时 patch `.so`；重打包/非官方签名直接拿不到密钥。
+- `NativeGuard.isHooked()`：读取 `/proc/self/status` 的 `TracerPid`，并扫描 `/proc/self/maps` 中的 `frida/gadget/gdb/lldb/xposed/substrate/magisk/sandhook/...`；命中即判为调试/注入环境。
+- `RootGuard` 同时检查 Root 与 native `isHooked()`：Root → 「检测到已 Root 设备」，调试/注入 → 「检测到调试/注入环境」；都替换为不可取消拦截页（仅「退出应用」），`SecureData.load` 也会拒绝解密。
+- `SecureData` 把真实证书哈希传给 native 门禁；`NativeKey`/`NativeGuard` 保留类名（JNI 符号需匹配）。
+
+### 仍然存在的边界（诚实说明）
+- 这仍是「自建加强」，不是商业加壳：字符串/文件名/URL 仍可能在 dex 中可见（`emergency_pending.json`、`fake-update.json`、`NativeKey` 等），native 只有 5.5KB、可被逆向/替换，Root/调试检测可被 Magisk DenyList、Frida 隐藏、改包等绕过；真正的答案保护仍需「服务端判分（答案不下发）」或商业加固（360/乐固/梆梆等）。
+- 未在真机验证 tightened R8 的运行时行为；已检查 mapping：Activity 类名保留、生命周期/回调同名保留、`NativeKey/NativeGuard/DownloadService/R` 保留、JNI 符号导出。
+
 ## v3.2：Root 强制禁止 · 做题禁止截图 · 安全设置
 
 - **Root 检测与强制禁止**（`RootGuard.java`）：
