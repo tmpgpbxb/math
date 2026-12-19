@@ -65,6 +65,18 @@ public class BankActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 28));
 
+        TextView helpBanner = Ui.text(this, "📖 做题格式 & 给分说明：分数写 3/4，多解写 2,-3 或 2或-3，根号写 √3…（点此查看细化分类与示例图）", 13, Ui.ON_SURFACE, false);
+        helpBanner.setLineSpacing(Ui.dp(this, 2), 1.05f);
+        helpBanner.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 16, this));
+        helpBanner.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 10));
+        helpBanner.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { FormatHelp.show(BankActivity.this); }
+        });
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        hlp.topMargin = Ui.dp(this, 8);
+        hlp.bottomMargin = Ui.dp(this, 10);
+        content.addView(helpBanner, hlp);
+
         content.addView(Ui.text(this, "难度", 13, Ui.ON_SURFACE_VARIANT, true));
         HorizontalScrollView dsc = new HorizontalScrollView(this);
         dsc.setHorizontalScrollBarEnabled(false);
@@ -136,6 +148,13 @@ public class BankActivity extends Activity {
         setContentView(root);
 
         load();
+        if (FormatHelp.autoShow(this)) {
+            qBox.postDelayed(new Runnable() {
+                public void run() {
+                    if (!isFinishing()) FormatHelp.show(BankActivity.this);
+                }
+            }, 500L);
+        }
     }
 
     private void toast(String s) { try { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {} }
