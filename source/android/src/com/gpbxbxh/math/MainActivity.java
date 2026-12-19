@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (RootGuard.enforce(this)) return;
         Net.appCtx = getApplicationContext();
         updateStreak();
         LinearLayout root = new LinearLayout(this);
@@ -98,6 +99,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (RootGuard.enforce(this)) return;
         Updater.onResume(this);
         updateStreak();
         refreshHome();
@@ -311,6 +313,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (RootGuard.isBlocked()) { finishAffinity(); return; }
         // Mandatory update: the blocking dialog must not be bypassed with BACK.
         if (Updater.isForceBlocking()) return;
         if (current != 0) { showTab(0); } else { super.onBackPressed(); }
