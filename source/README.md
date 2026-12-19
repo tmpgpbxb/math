@@ -66,6 +66,25 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## v3.1：Material 3 界面 · 透明 G 图标 · 7 上课时批量上线
+
+### Material 3
+- `Ui.java` 改为绿色种子 M3 色调：`primary #386A20`、`primaryContainer #B8F397`、`secondaryContainer #D9E7CB`、`tertiaryContainer #BBEBEC`、`surface #F9FAF5`、`surfaceContainer #EDEEE9`、`outlineVariant #C3C8BB`、`onSurface #1A1C18` 等；卡片 16dp 圆角 + 1dp outlineVariant，按钮为 M3 药丸（20dp 圆角、ripple），移除 3D 厚底与圆角字体。
+- 图标全部换成 Material 矢量图标（`res/drawable/ic_*.xml`：home/board/quiz/video/book/settings/fire/bolt/school/trophy/grid/back/download/fullscreen/play/pause/check/star/help/slideshow/refresh/…），`Ui.icon/iconButton` 提供 24dp 图标 + 48dp 触控区，替代 emoji，统一对齐；底部导航为 M3 NavigationBar（选中项胶囊指示器 + 图标着色）。
+- 首页重做：tonal hero（G 图标 + 今日目标 LinearProgressIndicator）、学习路径（单元 tonal 卡片 + 交替节点；已完成=primary+check，未完成=surfaceContainerHigh+play）、2×3 功能卡片（tonal 圆底图标）。
+- 视频页/播放器/考试/题库/设置等随 `Ui` 令牌统一更新；播放器控制改为矢量图标（播放/暂停/返回/全屏），完成页用 G 图标。
+
+### 透明 G 图标（视频/PPT/UI）
+- `tools/lessons/make_g_icon.py`：从 `res/drawable/logo.png` 抠出透明通道（color-to-alpha，边缘去底色），输出 `tools/lessons/g_icon.png`（512px RGBA）与 `res/drawable/g_logo.png`（256px RGBA）。
+- 视频渲染器 `draw_owl` 改为贴 G 图标（透明 PNG），片头/知识要点/小结/PPT 封面/完成页统一使用；PDF 中不再有猫头鹰。
+- 可复现：`python tools\lessons\make_g_icon.py`。
+
+### 7 上 19 个课时批量上线
+- `tools/lessons/curriculum.py`：解析 6 册教材目录（125 个“节”= 课时）并按页码切出每节 OCR 文本；`tools/lessons/auto_lessons.py`：自动生成每节课的分镜（知识要点 ← 教材正文 + knowledge.json；例题 ← 教材例/解 或题库；互动题/课后练习 ← 题库按章节与关键词匹配；小结），再调用同一套 TTS + PIL + ffmpeg + python-pptx 管线。
+- 本批上线 **7 上 19 个课时**（`7a-s01..s19`）；连同 6 个精选课时、6 节全书复习课、4 个旧版短视频，共 35 个视频。其余册按 7下→9下 分批生成。
+- 自动课时结构：标题 → 知识要点 → 例题 1 → 互动题 → 例题 2（可选）→ 课后练习 → 小结；每课含 PPT、海报、互动题时间点、章节；APP 内交互与精选课时一致。
+- 已知：自动课时的例题/练习来自教材与题库自动匹配，质量不如手写的 6 个精选课时；后续可逐节人工润色。
+
 ## v3.0：多邻国风格 · 考试进度 · 课时视频与 PPT
 
 ### 多邻国风格
