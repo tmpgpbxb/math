@@ -62,6 +62,14 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## 题库与考试模拟
+
+- **题库**：`data/secure/problems.enc`，10500 题（旧版 277 道精选 + 新生成 10223 题），字段：`id/grade/book/chapter/topic/difficulty(1简单 2中等 3进阶)/type(choice/fill)/q/options/answer/answerText/keywords/explain`。App 端 `BankActivity`：难度筛选、知识点筛选、上一题/下一题、输入题号跳转、随机跳题；选择题点选判题，填空/简答按关键词判题。
+- **考试模拟**：`data/secure/exams.enc`，31 省 × 3 难度（基础/提高/压轴）× 2 套 = 186 套卷；每套 10 道选择（3 分）+ 10 道填空/简答（7 分），满分 100，建议 90/100 分钟。省份难度系数为备考参考（非官方数据）。试卷只保存 `qid + points`，题目来自题库。
+- **作答与给分**：考试只给题目；选择题点选；填空/简答输入关键词或用语音（Android `SpeechRecognizer`，需 `RECORD_AUDIO`）说出关键词；按 `keywords` 命中比例给分（全中满分，部分命中按比例，参考答案/关键词/解析在提交后显示）。
+- **生成器**：`source/content/make_bank.py`（题库 + 试卷；26 个题型族参数化生成，答案由程序计算）；`source/content/secure_pack.py`（gzip + AES 加密打包）。
+- **资源压缩**：`problems/exercises/answers/exams` 均先 gzip 再 AES-256-GCM 加密；客户端 `SecureData` 解密后按 gzip 魔数自动解压，因此 10000+ 题库 + 186 套卷的 APK 反而从约 1.2MB 降到约 0.93MB。
+
 ## 更新机制（普通更新 + 服务器紧急更新）
 
 两个独立文件：
