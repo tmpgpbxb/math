@@ -16,8 +16,8 @@ SPEC = {
     "scenes": [
         dict(key="s1", kind="hero", brand="狗屁补习班", voice="狗屁补习班，一间从侏罗纪开到现在的初中数学补习班，就在君兰中学正对面。",
              title="狗屁补习班", subs=["一间从侏罗纪开到现在的", "初中数学补习班"],
-             chips=["君兰中学正对面", "小班教学", "随到随学"], icon=ICON, image=os.path.join(A, "park.jpg"),
-             img_box=(1230, 250, 560, 600), chips_y=790, min_dur=5.0),
+             chips=["君兰中学正对面", "小班教学", "随到随学"], icon=ICON, image=os.path.join(A, "storefront.jpg"),
+             img_box=(1150, 300, 670, 430), chips_y=790, min_dur=5.0),
         dict(key="s2", kind="bullets", brand="狗屁补习班", voice="数学学得像狗屁？先把狗屁放一边，把数学讲明白。同步课本，跟紧北师大版进度；专题突破，哪块不行补哪块；错题复盘，下次课先过一遍。",
              title="数学学得像狗屁？", sub="先把狗屁放一边，把数学讲明白。",
              items=[dict(num="课", t="同步课本", d="跟紧北师大版进度，课本例题逐题讲", bg=L.P_CONTAINER, color=L.PRIMARY),
