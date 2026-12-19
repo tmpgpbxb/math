@@ -79,8 +79,11 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 | `data/version.json` | 普通发布 | `versionCode` 大于已装版本时，弹出**可取消**的更新提示（应用内更新 / 浏览器更新）；不强制 |
 | `data/emergency.json` | 紧急更新（默认不存在） | 仅当该文件存在且 `active` 为 true、且已装版本 `< max(versionCode, minVersionCode)` 时，弹出**不可取消**的「紧急更新 · 必须更新才能继续使用」窗口，阻塞全部页面；删除该文件或设 `active: false` 即解除 |
 
-- 客户端启动、每 60 秒、每次回到前台、取消安装/从浏览器返回时都会重新拉取（带时间戳防缓存）`data/emergency.json`；服务器撤销紧急文件后，已弹出的强制窗口会自动消失。
-- 紧急更新窗口只提供「应用内更新」和「浏览器更新」；返回键、点外部均无效；主界面被阻塞；取消安装、浏览器返回、重启应用都会再次弹出。
+- 客户端每次启动、每 60 秒、每次回到前台、取消安装/从浏览器返回时，都会**直连 GitHub Pages 拉取**（带时间戳，不走镜像、不用本地缓存）`data/emergency.json`，以便区分 404（已撤销）与网络错误。
+- **持久化**：一旦联网确认「紧急更新且当前版本落后」，客户端立刻把目标版本写入 `filesDir/emergency_pending.json`。之后即使杀进程、断网再打开，也会先弹出不可取消的「版本落后 · 请打开网络更新」窗口（按钮：打开网络设置 / 重试更新）；联网后自动切换为「紧急更新」窗口（应用内更新 / 浏览器更新）。只有真正更新到目标版本、或服务器撤销 emergency（404 / active:false）才会清除并恢复使用。
+- 紧急更新窗口只提供「应用内更新」和「浏览器更新」；返回键、点外部均无效；主界面被阻塞；v1.8 起取消安装、浏览器返回、重启、断网都会再次拦截。
+- 更新窗口只提供「应用内更新」和「浏览器更新」；返回键、点外部均无效；主界面被阻塞；取消安装、浏览器返回、重启应用都会再次弹出。
+- **应用内更新加速**：`Net.downloadFast` 按 `gh-proxy → gcore → fastly → jsdelivr → GitHub Pages` 顺序尝试，连接 5s / 读取 12s 超时，每个镜像使用全新 `.part`；下载后用 `version.json` / `emergency.json` 中的 `sha256` 校验文件、再用 `PackageManager` 校验 APK 的 versionCode，过期 CDN 缓存（旧 APK）会被丢弃并自动换下一个源。
 - 紧急更新目标以 `emergency.json` 的 `versionCode` / `minVersionCode` 为准；`data/version.json` 仍应同步为同一新版本，正常更新 APK 的地址由 `url` 或 `apk` 指定。
 
 发布紧急更新：
