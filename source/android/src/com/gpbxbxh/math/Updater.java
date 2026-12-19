@@ -32,19 +32,20 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.security.MessageDigest;
 
 /**
- * Update checker (v2.1).
+ * Update checker (v2.2).
  *
- * Fixes over v2.0:
- *  - ONE dialog at a time (single dialog manager + tokens + check sequence): no duplicate
- *    "紧急更新" dialogs.
- *  - ONE download at a time: downloading guard, and an already-downloaded APK (pendingFile /
- *    filesDir/update/gpbxb-math.apk) is reused instead of downloading again.
- *  - Do not show the offline page while downloading / installing / granting install permission;
- *    after returning from "允许安装未知应用" the pending APK is installed immediately.
- *  - Offline blocking only when the emergency check really fails (or on cold start from the
- *    persisted flag), never just because the screen resumed.
+ * Design goals after the v2.0/v2.1 bug reports:
+ *  - Exactly ONE emergency window: it is built once as a custom dialog and UPDATED IN PLACE
+ *    when the state switches between "online" and "offline" (never dismissed+recreated).
+ *  - ONE download at a time; an already-downloaded APK is reused when its SHA-256 matches the
+ *    server's sha256 (no repeated downloads, no dependence on PackageManager archive parsing).
+ *  - Install flow: after granting "install unknown apps" the pending APK is installed right
+ *    away (plus a delayed retry); the offline page is only shown when the emergency request
+ *    really fails, never while installing / downloading / granting permission.
+ *  - Emergency target is persisted; offline launch still blocks via "版本落后 · 请打开网络更新".
  */
 public final class Updater {
     private static final long INTERVAL = 5_000L;
@@ -56,12 +57,13 @@ public final class Updater {
     private static boolean scheduled = false;
     private static int promptedCode = -1;
 
-    // single dialog manager
-    private static AlertDialog currentDialog;
-    private static int currentMode = 0; // 0 none, 1 optional, 2 force-online, 3 force-offline
-    private static int dialogSeq = 0;
-    private static int currentToken = 0;
-    private static AlertDialog progressDialog;
+    // dialogs: optional (normal release) and force (emergency) — never more than one each
+    private static AlertDialog optionalDialog;
+    private static AlertDialog forceDialog;
+    private static LinearLayout forceBox;
+    private static TextView forceTitle, forceMsg, forcePos, forceNeg;
+    private static boolean forceDialogOffline = false;
+    private static boolean forceDialogShowing = false;
 
     // download / install state
     private static boolean downloading = false;
@@ -70,7 +72,7 @@ public final class Updater {
     private static File pendingFile;
     private static BroadcastReceiver receiver;
 
-    // check ordering
+    // check ordering: only the latest started check may apply its result
     private static int checkSeq = 0;
 
     private static final class Forced {
@@ -105,7 +107,7 @@ public final class Updater {
 
     private Updater() {}
 
-    /* ------------------------------------------------------------ store */
+    /* ------------------------------------------------------------ persisted emergency */
 
     private static File storeFile(Activity a) {
         return new File(a.getFilesDir(), "emergency_pending.json");
@@ -172,29 +174,53 @@ public final class Updater {
         }
     }
 
-    /* ------------------------------------------------------------ dialog manager */
-
-    private static boolean isForceDialog() {
-        return currentMode == 2 || currentMode == 3;
+    private static String sha256(File f) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            FileInputStream in = new FileInputStream(f);
+            byte[] buf = new byte[65536];
+            int n;
+            try {
+                while ((n = in.read(buf)) > 0) md.update(buf, 0, n);
+            } finally {
+                try { in.close(); } catch (Exception ignored) {}
+            }
+            byte[] h = md.digest();
+            StringBuilder sb = new StringBuilder();
+            for (byte b : h) sb.append(String.format("%02x", b));
+            return sb.toString();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
-    private static boolean dialogShowingMode(int mode) {
-        return currentDialog != null && currentDialog.isShowing() && currentMode == mode;
+    /* ------------------------------------------------------------ dialog helpers */
+
+    private static boolean forceShowing() {
+        return forceDialog != null && forceDialog.isShowing();
     }
 
-    private static void dismissCurrentDialog() {
-        dialogSeq++;
-        currentToken = dialogSeq;
-        currentMode = 0;
-        AlertDialog d = currentDialog;
-        currentDialog = null;
+    private static void dismissOptionalDialog() {
+        AlertDialog d = optionalDialog;
+        optionalDialog = null;
         if (d != null) {
             try { d.dismiss(); } catch (Exception ignored) {}
         }
     }
 
     private static void dismissForceDialog() {
-        if (isForceDialog()) dismissCurrentDialog();
+        AlertDialog d = forceDialog;
+        forceDialog = null;
+        forceBox = null;
+        forceTitle = null;
+        forceMsg = null;
+        forcePos = null;
+        forceNeg = null;
+        forceDialogShowing = false;
+        forceDialogOffline = false;
+        if (d != null) {
+            try { d.dismiss(); } catch (Exception ignored) {}
+        }
     }
 
     /* ------------------------------------------------------------ lifecycle */
@@ -210,9 +236,6 @@ public final class Updater {
             H.removeCallbacks(TICK);
             H.postDelayed(TICK, INTERVAL);
         }
-        // Cold start: if a previous emergency was persisted, block immediately (even offline).
-        // If an APK was already downloaded and is waiting to be installed, let onResume install
-        // it instead of showing the offline page.
         boolean hasPendingApk = pendingFile != null && pendingFile.exists();
         if (!hasPendingApk && stored != null) {
             if (currentVersionCode(a) >= stored.code) {
@@ -234,11 +257,15 @@ public final class Updater {
         if (activity == a) {
             activity = null;
             foreground = false;
-            currentDialog = null;
-            currentMode = 0;
-            dialogSeq++;
-            currentToken = dialogSeq;
-            progressDialog = null;
+            optionalDialog = null;
+            forceDialog = null;
+            forceBox = null;
+            forceTitle = null;
+            forceMsg = null;
+            forcePos = null;
+            forceNeg = null;
+            forceDialogShowing = false;
+            forceDialogOffline = false;
         }
     }
 
@@ -247,9 +274,9 @@ public final class Updater {
         foreground = true;
         loadStore(a);
 
-        // 1) Returning from "allow unknown apps" / an interrupted install: finish installing
-        //    the already-downloaded APK. Never show the offline page in this state.
+        // Returning from "allow unknown apps" / installer: finish the pending install first.
         if (pendingFile != null && pendingFile.exists()) {
+            installing = false;
             if (canInstall(a)) {
                 File f = pendingFile;
                 pendingFile = null;
@@ -257,15 +284,32 @@ public final class Updater {
                 installing = true;
                 installApk(a, f);
                 return;
-            } else {
-                waitingPermission = true;
-                if (stored != null && currentVersionCode(a) < stored.code) pendingForced = stored;
-                if (pendingForced != null && currentVersionCode(a) < pendingForced.code) {
-                    presentForce(a, pendingForced, false);
-                }
-                return;
             }
+            waitingPermission = true;
+            if (stored != null && currentVersionCode(a) < stored.code) pendingForced = stored;
+            if (pendingForced != null && currentVersionCode(a) < pendingForced.code) {
+                presentForce(a, pendingForced, false);
+            }
+            // Permission may take a moment to propagate: retry shortly.
+            H.postDelayed(new Runnable() {
+                public void run() {
+                    Activity act = activity;
+                    if (act != null && !act.isFinishing() && pendingFile != null && pendingFile.exists()
+                            && !installing && canInstall(act)) {
+                        File f = pendingFile;
+                        pendingFile = null;
+                        waitingPermission = false;
+                        installing = true;
+                        installApk(act, f);
+                    }
+                }
+            }, 450L);
+            return;
         }
+
+        // Back in the app: if the system installer / confirm screen is gone, clear the flag so
+        // the update flow can never get stuck without a dialog.
+        if (installing) installing = false;
 
         if (stored != null && currentVersionCode(a) >= stored.code) {
             clearStore(a);
@@ -276,7 +320,7 @@ public final class Updater {
             pendingForced = stored;
         }
         if (downloading || installing) return;
-        if (pendingForced != null || stored != null || currentDialog != null) {
+        if (pendingForced != null || stored != null || forceShowing() || optionalDialog != null) {
             check(a, false);
         }
     }
@@ -292,7 +336,7 @@ public final class Updater {
     }
 
     public static boolean isForceBlocking() {
-        return isForceDialog() || pendingForced != null;
+        return forceShowing() || pendingForced != null;
     }
 
     private static boolean canInstall(Activity a) {
@@ -309,17 +353,6 @@ public final class Updater {
             return pi.versionCode;
         } catch (Exception e) {
             return 0;
-        }
-    }
-
-    private static int apkVersionCode(Activity a, File apk) {
-        try {
-            PackageInfo pi = a.getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
-            if (pi == null) return -1;
-            if (Build.VERSION.SDK_INT >= 28) return (int) pi.getLongVersionCode();
-            return pi.versionCode;
-        } catch (Exception e) {
-            return -1;
         }
     }
 
@@ -414,20 +447,102 @@ public final class Updater {
         }
         pendingForced = f;
         if (downloading || installing) return;
-        if (waitingPermission) {
+        if (waitingPermission || (pendingFile != null && pendingFile.exists())) {
             presentForce(a, f, false);
         } else {
             presentForce(a, f, true);
         }
     }
 
-    /** Show the current blocking dialog; never stacks a second one. */
+    /** Update the single force dialog in place (or create it once). Never stacks dialogs. */
     private static void presentForce(Activity a, Forced f, boolean offline) {
         if (a == null || a.isFinishing()) return;
-        int mode = offline ? 3 : 2;
-        if (dialogShowingMode(mode)) return;
-        if (currentDialog != null) dismissCurrentDialog();
+        if (forceShowing()) {
+            updateForceDialog(f, offline);
+            return;
+        }
+        dismissOptionalDialog();
         showForceDialog(a, f, offline);
+    }
+
+    private static void updateForceDialog(Forced f, boolean offline) {
+        if (forceDialog == null || forceTitle == null || forceMsg == null || forcePos == null || forceNeg == null) return;
+        forceDialogOffline = offline;
+        forceTitle.setText(offline ? "版本落后 · 请打开网络更新" : "紧急更新 · 必须更新才能继续使用");
+        forceMsg.setText(offline
+                ? "检测到紧急更新，需要更新到 v" + f.name + "，但当前无法联网。\n请打开网络后完成更新，更新前无法继续使用。\n\n" + f.reason
+                : f.reason + "\n\n请更新到 v" + f.name + " 后继续使用。");
+        forcePos.setText(offline ? "打开网络设置" : "应用内更新");
+        forceNeg.setText(offline ? "重试更新" : "浏览器更新");
+    }
+
+    private static void showForceDialog(final Activity a, final Forced f, final boolean offline) {
+        if (a == null || a.isFinishing()) return;
+        forceDialogOffline = offline;
+        forceBox = new LinearLayout(a);
+        forceBox.setOrientation(LinearLayout.VERTICAL);
+        forceBox.setPadding(Ui.dp(a, 24), Ui.dp(a, 22), Ui.dp(a, 24), Ui.dp(a, 8));
+        forceTitle = Ui.text(a, "", 19, Ui.ON_SURFACE, true);
+        forceBox.addView(forceTitle);
+        forceMsg = Ui.text(a, "", 14, Ui.ON_SURFACE_VARIANT, false);
+        forceMsg.setLineSpacing(Ui.dp(a, 2), 1.06f);
+        forceMsg.setPadding(0, Ui.dp(a, 12), 0, Ui.dp(a, 10));
+        forceBox.addView(forceMsg);
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(0, Ui.dp(a, 8), 0, 0);
+        forceNeg = Ui.button(a, "浏览器更新", 0xFFFFFFFF, 0xFFEDEDED, Ui.PRIMARY);
+        forceNeg.setBackgroundDrawable(Ui.roundStroke(0xFFFFFFFF, Ui.OUTLINE_VARIANT, 24, a));
+        row.addView(forceNeg);
+        forcePos = Ui.button(a, "应用内更新", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        plp.leftMargin = Ui.dp(a, 10);
+        row.addView(forcePos, plp);
+        forceBox.addView(row);
+
+        forcePos.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Forced cur = pendingForced;
+                if (cur == null) return;
+                if (forceDialogOffline) {
+                    // Keep the single window; open network settings; on return the check updates it.
+                    openNetworkSettings(a);
+                } else {
+                    dismissForceDialog();
+                    startInApp(a, cur, true);
+                }
+            }
+        });
+        forceNeg.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Forced cur = pendingForced;
+                if (cur == null) return;
+                if (forceDialogOffline) {
+                    // Keep the single window; re-check and update it in place.
+                    check(a, false);
+                } else {
+                    dismissForceDialog();
+                    openBrowser(a, cur.url, cur.code);
+                }
+            }
+        });
+
+        AlertDialog dlg = new AlertDialog.Builder(a).setView(forceBox).setCancelable(false).create();
+        dlg.setCanceledOnTouchOutside(false);
+        dlg.setOnKeyListener(new DialogInterface.OnKeyListener() {
+            public boolean onKey(DialogInterface d, int keyCode, KeyEvent event) {
+                return keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_SEARCH;
+            }
+        });
+        forceDialog = dlg;
+        forceDialogShowing = true;
+        try {
+            dlg.show();
+        } catch (Exception e) {
+            forceDialog = null;
+            forceDialogShowing = false;
+        }
+        updateForceDialog(f, offline);
     }
 
     /** Normal (cancelable) release check via data/version.json. */
@@ -454,9 +569,9 @@ public final class Updater {
                         if (manual) toast(a, "当前已是最新版本（v" + name + "）");
                         return;
                     }
-                    if (pendingForced != null || isForceDialog()) return;
+                    if (pendingForced != null || forceShowing()) return;
                     if (!manual && promptedCode == code) return;
-                    if (currentDialog != null) return;
+                    if (optionalDialog != null && optionalDialog.isShowing()) return;
                     promptedCode = code;
                     showUpdateDialog(a, name, notes, url, sha, code);
                 } catch (Exception e) {
@@ -468,8 +583,7 @@ public final class Updater {
 
     private static void showUpdateDialog(final Activity a, final String name, final String notes,
                                          final String url, final String sha, final int code) {
-        if (currentDialog != null && currentMode == 1) return;
-        if (currentDialog != null) dismissCurrentDialog();
+        if (forceShowing() || (optionalDialog != null && optionalDialog.isShowing())) return;
         AlertDialog.Builder b = new AlertDialog.Builder(a);
         b.setTitle("发现新版本 v" + name);
         b.setMessage(notes.length() == 0 ? "有新的版本可用，是否更新？" : notes);
@@ -483,100 +597,11 @@ public final class Updater {
             public void onClick(DialogInterface d, int w) { openBrowser(a, url, code); }
         });
         final AlertDialog dlg = b.create();
-        final int token = ++dialogSeq;
-        currentToken = token;
-        currentMode = 1;
         dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
-            public void onDismiss(DialogInterface d) {
-                if (token == currentToken) {
-                    currentDialog = null;
-                    currentMode = 0;
-                }
-            }
+            public void onDismiss(DialogInterface d) { if (optionalDialog == d) optionalDialog = null; }
         });
-        currentDialog = dlg;
-        dlg.show();
-    }
-
-    /** Non-cancelable blocking dialog. offline=true -> "版本落后 · 请打开网络更新". */
-    private static void showForceDialog(final Activity a, final Forced f, final boolean offline) {
-        if (a == null || a.isFinishing()) return;
-        AlertDialog.Builder b = new AlertDialog.Builder(a);
-        if (offline) {
-            b.setTitle("版本落后 · 请打开网络更新");
-            b.setMessage("检测到紧急更新，需要更新到 v" + f.name + "，但当前无法联网。\n请打开网络后完成更新，更新前无法继续使用。\n\n" + f.reason);
-        } else {
-            b.setTitle("紧急更新 · 必须更新才能继续使用");
-            b.setMessage(f.reason + "\n\n请更新到 v" + f.name + " 后继续使用。");
-        }
-        b.setCancelable(false);
-        if (offline) {
-            b.setPositiveButton("打开网络设置", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) {
-                    openNetworkSettings(a);
-                    // if user comes back without network, re-show offline prompt
-                    H.postDelayed(new Runnable() {
-                        public void run() {
-                            Activity act = activity;
-                            if (act != null && !act.isFinishing() && foreground && pendingForced != null
-                                    && currentVersionCode(act) < pendingForced.code && !downloading && !installing
-                                    && currentDialog == null) {
-                                presentForce(act, pendingForced, true);
-                            }
-                        }
-                    }, 400L);
-                }
-            });
-            b.setNegativeButton("重试更新", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) {
-                    check(a, false);
-                    H.postDelayed(new Runnable() {
-                        public void run() {
-                            Activity act = activity;
-                            if (act != null && !act.isFinishing() && foreground && pendingForced != null
-                                    && currentVersionCode(act) < pendingForced.code && !downloading && !installing
-                                    && currentDialog == null) {
-                                presentForce(act, pendingForced, true);
-                            }
-                        }
-                    }, 300L);
-                }
-            });
-        } else {
-            b.setPositiveButton("应用内更新", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { startInApp(a, f, true); }
-            });
-            b.setNegativeButton("浏览器更新", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { openBrowser(a, f.url, f.code); }
-            });
-        }
-        final AlertDialog dlg = b.create();
-        final int token = ++dialogSeq;
-        currentToken = token;
-        currentMode = offline ? 3 : 2;
-        dlg.setCanceledOnTouchOutside(false);
-        dlg.setOnKeyListener(new DialogInterface.OnKeyListener() {
-            public boolean onKey(DialogInterface d, int keyCode, KeyEvent event) {
-                return keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_SEARCH;
-            }
-        });
-        dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
-            public void onDismiss(DialogInterface d) {
-                if (token == currentToken) {
-                    currentDialog = null;
-                    currentMode = 0;
-                }
-            }
-        });
-        currentDialog = dlg;
-        try {
-            dlg.show();
-        } catch (Exception e) {
-            if (token == currentToken) {
-                currentDialog = null;
-                currentMode = 0;
-            }
-        }
+        optionalDialog = dlg;
+        try { dlg.show(); } catch (Exception e) { optionalDialog = null; }
     }
 
     private static void openNetworkSettings(Activity a) {
@@ -609,28 +634,49 @@ public final class Updater {
 
     /* ------------------------------------------------------------ download + install */
 
+    private static File apkTarget(Activity a) {
+        File dir = new File(a.getFilesDir(), "update");
+        if (!dir.exists()) dir.mkdirs();
+        return new File(dir, "gpbxb-math.apk");
+    }
+
+    /** True when the file is the exact APK the server wants (sha256 match), or version matches. */
+    private static boolean reusable(Activity a, File file, Forced f) {
+        if (file == null || !file.exists() || file.length() == 0) return false;
+        if (f.sha != null && f.sha.length() == 64) {
+            return f.sha.equalsIgnoreCase(sha256(file));
+        }
+        try {
+            PackageInfo pi = a.getPackageManager().getPackageArchiveInfo(file.getAbsolutePath(), 0);
+            if (pi != null) {
+                int vc = Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : pi.versionCode;
+                return vc == f.code;
+            }
+        } catch (Exception ignored) {}
+        return false;
+    }
+
     private static void startInApp(final Activity a, final Forced f, final boolean force) {
         if (a == null || a.isFinishing() || downloading || installing) return;
-        final File dir = new File(a.getFilesDir(), "update");
-        if (!dir.exists()) dir.mkdirs();
-        final File target = new File(dir, "gpbxb-math.apk");
+        final File target = apkTarget(a);
 
-        // Reuse an already-downloaded valid APK: never download it again.
-        if (pendingFile != null && pendingFile.exists() && apkVersionCode(a, pendingFile) == f.code) {
+        // Reuse an already downloaded valid APK — never download it again.
+        if (reusable(a, pendingFile, f)) {
             beginInstall(a, pendingFile);
             return;
         }
-        if (target.exists() && apkVersionCode(a, target) == f.code) {
+        if (reusable(a, target, f)) {
             beginInstall(a, target);
             return;
         }
-        try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
-        try { File p = new File(dir, target.getName() + ".part"); if (p.exists()) p.delete(); } catch (Exception ignored) {}
 
-        if (progressDialog != null) {
-            try { progressDialog.dismiss(); } catch (Exception ignored) {}
-            progressDialog = null;
+        if (optionalDialog != null && optionalDialog.isShowing()) {
+            try { optionalDialog.dismiss(); } catch (Exception ignored) {}
+            optionalDialog = null;
         }
+        try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
+        try { File p = new File(target.getParentFile(), target.getName() + ".part"); if (p.exists()) p.delete(); } catch (Exception ignored) {}
+
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(Ui.dp(a, 22), Ui.dp(a, 8), Ui.dp(a, 22), Ui.dp(a, 4));
@@ -645,7 +691,7 @@ public final class Updater {
         box.addView(label);
         box.addView(bar, blp);
 
-        progressDialog = new AlertDialog.Builder(a)
+        final AlertDialog progress = new AlertDialog.Builder(a)
                 .setTitle(force ? "紧急更新 · 正在下载" : "应用内更新")
                 .setView(box)
                 .setCancelable(false)
@@ -655,17 +701,16 @@ public final class Updater {
         Net.downloadFast(url, target, f.sha, new Net.FileCb() {
             public void done(File file, Exception error) {
                 downloading = false;
-                try { if (progressDialog != null) progressDialog.dismiss(); } catch (Exception ignored) {}
-                progressDialog = null;
+                try { progress.dismiss(); } catch (Exception ignored) {}
                 if (a.isFinishing()) return;
                 if (file == null) {
                     toast(a, "更新下载失败：" + (error == null ? "网络错误" : error.getMessage()));
                     if (force && pendingForced != null) checkLater(a, 200);
                     return;
                 }
-                int vc = apkVersionCode(a, file);
-                if (vc > 0 && vc != f.code) {
-                    toast(a, "下载到的安装包版本不符（v" + vc + "），请重试");
+                // sha was already checked by downloadFast; do a final confirmation.
+                if (f.sha != null && f.sha.length() == 64 && !f.sha.equalsIgnoreCase(sha256(file))) {
+                    toast(a, "安装包校验失败，请重试");
                     try { file.delete(); } catch (Exception ignored) {}
                     if (force && pendingForced != null) checkLater(a, 200);
                     return;
@@ -683,6 +728,10 @@ public final class Updater {
     }
 
     private static void beginInstall(Activity a, File apk) {
+        if (apk == null || !apk.exists()) {
+            toast(a, "安装包不存在，请重试");
+            return;
+        }
         if (!canInstall(a)) {
             pendingFile = apk;
             waitingPermission = true;
@@ -736,9 +785,32 @@ public final class Updater {
                         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
                         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
                             Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
-                            if (confirm != null && act != null) {
+                            boolean started = false;
+                            if (confirm != null) {
                                 confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                try { act.startActivity(confirm); } catch (Exception ignored) {}
+                                try { context.startActivity(confirm); started = true; } catch (Exception ignored) {}
+                                if (!started && act != null) {
+                                    try { act.startActivity(confirm); started = true; } catch (Exception ignored) {}
+                                }
+                            }
+                            if (!started) {
+                                installing = false;
+                                if (act != null) {
+                                    toast(act, "无法打开安装确认，请重试");
+                                    if (pendingForced != null && !forceShowing()) presentForce(act, pendingForced, false);
+                                }
+                            } else {
+                                // Watchdog: if the confirm screen never shows and we stay in the app,
+                                // release the "installing" flag and show the update window again.
+                                H.postDelayed(new Runnable() {
+                                    public void run() {
+                                        Activity cur = activity;
+                                        if (installing && cur != null && foreground && !cur.isFinishing() && !forceShowing()) {
+                                            installing = false;
+                                            if (pendingForced != null) presentForce(cur, pendingForced, false);
+                                        }
+                                    }
+                                }, 4000L);
                             }
                         } else if (status == PackageInstaller.STATUS_SUCCESS) {
                             installing = false;
@@ -748,10 +820,11 @@ public final class Updater {
                         } else {
                             installing = false;
                             waitingPermission = false;
+                            pendingFile = null;
                             String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
                             if (act != null) {
                                 toast(act, "更新未完成：" + (msg == null ? "已取消" : msg));
-                                if (pendingForced != null && (currentDialog == null || !currentDialog.isShowing())) {
+                                if (pendingForced != null && !forceShowing()) {
                                     presentForce(act, pendingForced, false);
                                 }
                             }
@@ -769,6 +842,7 @@ public final class Updater {
             try { session.close(); } catch (Exception ignored) {}
         } catch (Exception e) {
             installing = false;
+            waitingPermission = false;
             toast(a, "启动安装失败：" + e.getMessage());
             if (pendingForced != null) presentForce(a, pendingForced, false);
         }
