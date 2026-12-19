@@ -1,11 +1,11 @@
 {
   "active": true,
-  "versionCode": 18,
-  "versionName": "3.2",
-  "minVersionCode": 18,
-  "reason": "紧急更新：v3.2 新增 Root 强制禁止与做题禁止截图，Material 3 界面 + 透明 G 图标 + 7 上 19 个课时视频上线，请立即更新到 v3.2 后继续使用。",
+  "versionCode": 19,
+  "versionName": "3.3",
+  "minVersionCode": 19,
+  "reason": "紧急更新：v3.3 自建加强（R8 深度混淆反反编译 + native 门禁 + Root/调试强制禁止 + 做题禁止截图），并包含 Material 3 界面与 7 上 19 个课时视频，请立即更新到 v3.3 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "59c592155942722c37c33dbc988204ac97ed2b36ba4668085c874234e92ab51e",
-  "size": 1498641
+  "sha256": "fe1e2e5b4531d587c57fe4ff81a6ee1be303c9c67287b0258af7a425ec51d048",
+  "size": 1494545
 }
