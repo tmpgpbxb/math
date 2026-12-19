@@ -48,7 +48,7 @@ import java.io.OutputStream;
  * and the update does not hang on a slow mirror.
  */
 public final class Updater {
-    private static final long INTERVAL = 60_000L;
+    private static final long INTERVAL = 5_000L;
     private static final String ACTION_INSTALL_RESULT = "com.gpbxbxh.math.INSTALL_RESULT";
     private static final Handler H = new Handler(Looper.getMainLooper());
 
@@ -175,10 +175,10 @@ public final class Updater {
         loadStore(a);
         if (!scheduled) {
             scheduled = true;
-            H.postDelayed(TICK, 1500L);
+            H.postDelayed(TICK, 5000L);
         } else {
             H.removeCallbacks(TICK);
-            H.postDelayed(TICK, 1500L);
+            H.postDelayed(TICK, 5000L);
         }
         // Offline-first: if an emergency was persisted earlier, block immediately (even with no
         // network) before the fresh online check comes back.
