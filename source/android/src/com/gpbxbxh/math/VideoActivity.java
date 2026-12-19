@@ -147,6 +147,7 @@ public class VideoActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (RootGuard.enforce(this)) return;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         title = getIntent().getStringExtra("title") == null ? "课时视频" : getIntent().getStringExtra("title");
         url = getIntent().getStringExtra("url") == null ? "" : getIntent().getStringExtra("url");
@@ -598,6 +599,7 @@ public class VideoActivity extends Activity {
         if (q == null) return;
         quizIndex = idx;
         quizActive = true;
+        try { getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE); } catch (Exception ignored) {}
         try { if (videoView.isPlaying()) videoView.pause(); } catch (Exception ignored) {}
         bigPlay.setVisibility(View.GONE);
         quizOptions.removeAllViews();
@@ -650,6 +652,7 @@ public class VideoActivity extends Activity {
         quizOverlay.setVisibility(View.GONE);
         quizActive = false;
         quizIndex = -1;
+        try { getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE); } catch (Exception ignored) {}
         if (resume && prepared && !videoView.isPlaying()) {
             videoView.start();
             applySpeed();
@@ -809,6 +812,7 @@ public class VideoActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (RootGuard.enforce(this)) return;
         Updater.onResume(this);
         if (prepared && !quizActive && !doneShown && videoView != null && !videoView.isPlaying()) {
             bigPlay.setVisibility(View.VISIBLE);
