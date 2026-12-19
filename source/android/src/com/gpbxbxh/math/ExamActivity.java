@@ -91,6 +91,8 @@ public class ExamActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        if (RootGuard.enforce(this)) return;
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Ui.SURFACE);
@@ -887,6 +889,7 @@ public class ExamActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (RootGuard.enforce(this)) return;
         Updater.onResume(this);
         if (running) startTimer();
     }
