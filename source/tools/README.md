@@ -5,7 +5,7 @@
 ## 宣传片（不用 PPT，纯代码逐帧渲染）
 
 - 生成器：`promo/promo_lib.py`（PIL 逐帧绘制 → ffmpeg rawvideo 管道；M3 场景：hero / bullets / cards / cta；原创 BGM 合成 + TTS 混音 + 硬字幕）
-- 脚本：`promo/build_gpbxb.py`（狗屁补习班，8 个场景，约 85 秒）、`promo/build_math.py`（狗屁数学 App，8 个场景，约 85 秒）
+- 脚本：`promo/build_gpbxb.py`（狗屁补习班，8 个场景，约 74 秒）、`promo/build_math.py`（狗屁数学 App，8 个场景，约 74 秒）
 - 配音：Windows SAPI 中文语音 `Microsoft Huihui Desktop`；脚本 `promo/tts_promo.ps1`（Rate=3）
 - 产物：
   - `E:\goupibxb\gpbxb\assets\promo-2026.mp4`（1080p，H.264 + AAC，29.3 MB；poster：`promo-poster.jpg`）
@@ -43,6 +43,7 @@
 - `E:\gpbxb-private\rongge\`：`rongge*.jpg/png`（荣哥相关图片，8 张中的 5 张 + 截图）
 - `E:\gpbxb-private\ppt\ppt\deck.pptx`：旧宣传片 PPT
 - `E:\gpbxb-private\old-promo\`：旧版宣传片（含荣哥画面/PPT 素材）、旧生成脚本、旧截图
+- `E:\gpbxb-private\screenshots\old-gpbxb\`：旧官网/截图（含荣哥画面）
 - `E:\gpbxb-private\screenshots\`：旧截图（含荣哥相关）、`park.jpg`（地理园人物照）与 `store.jpg`（重复门店照）
 - `E:\gpbxb-private\plain-data\`：题库/习题/答案明文备份
 
