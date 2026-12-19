@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
 
         root.addView(buildBottomNav());
 
-        panels = new View[]{ buildHome(), buildBoard(), buildPractice(), buildVideo(), buildBooks() };
+        panels = new View[]{ buildHome(), buildBoard(), new View(this), buildVideo(), buildBooks() };
         setContentView(root);
         showTab(0);
         Updater.schedule(this);
@@ -157,6 +157,11 @@ public class MainActivity extends Activity {
 
     private void showTab(int idx) {
         if (idx < 0 || idx >= panels.length) return;
+        // 题库改为独立页面：10,000+ 题、难度筛选、跳题、填空/选择判题
+        if (idx == 2) {
+            startActivity(new Intent(MainActivity.this, BankActivity.class));
+            return;
+        }
         boolean changed = idx != current;
         current = idx;
         if (content != null) {
@@ -207,7 +212,7 @@ public class MainActivity extends Activity {
         hero.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 24, this));
         hero.setPadding(Ui.dp(this, 22), Ui.dp(this, 22), Ui.dp(this, 22), Ui.dp(this, 22));
         hero.addView(Ui.text(this, "把每一道题讲明白", 26, Ui.ON_PRIMARY_CONTAINER, true));
-        TextView hs = Ui.text(this, "初中数学学习工具：几何画板、同步题库、教学视频、电子课本，还有课本习题和教师用书答案。",
+        TextView hs = Ui.text(this, "初中数学学习工具：几何画板、10000+ 题库、考试模拟、教学视频、电子课本，还有课本习题和教师用书答案。",
                 14, Ui.ON_PRIMARY_CONTAINER, false);
         hs.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 14));
         hero.addView(hs);
@@ -215,7 +220,7 @@ public class MainActivity extends Activity {
         LinearLayout btns = new LinearLayout(this);
         btns.setOrientation(LinearLayout.HORIZONTAL);
         TextView b1 = Ui.button(this, "开始刷题", Ui.PRIMARY, 0xFF004494, Ui.ON_PRIMARY);
-        b1.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showTab(2); } });
+        b1.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { startActivity(new Intent(MainActivity.this, BankActivity.class)); } });
         btns.addView(b1);
         TextView b2 = Ui.button(this, "打开画板", 0xFFFFFFFF, 0xFFE3E8F5, Ui.PRIMARY);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -227,10 +232,12 @@ public class MainActivity extends Activity {
         root.addView(hero);
 
         root.addView(Ui.spacer(this, 18));
-        root.addView(sectionHead("四大功能"));
+        root.addView(sectionHead("主要功能"));
         root.addView(featureCard("△", "数学画板", "像几何画板一样作图：点、线段、直线、圆，拖动顶点实时联动，自动显示长度与半径。", 1));
         root.addView(Ui.spacer(this, 10));
-        root.addView(featureCard("✎", "同步题库", "分章节练习，选择作答，立即判题并给出解析。", 2));
+        root.addView(featureCard("✎", "同步题库 · 10000+ 题", "简单 / 中等 / 进阶三档难度，按知识点练习，支持跳题、随机跳题、选择与填空判题。", 2));
+        root.addView(Ui.spacer(this, 10));
+        root.addView(launchCard("模", "考试模拟 · 186 套卷", "31 省难度系数 × 基础 / 提高 / 压轴 × 2 套；只给题目，作答后按答案关键词给分，支持语音说出关键词。", ExamActivity.class));
         root.addView(Ui.spacer(this, 10));
         root.addView(featureCard("▶", "教学视频", "把知识点做成短视频，配有语音讲解，手机上一键观看。", 3));
         root.addView(Ui.spacer(this, 10));
@@ -269,6 +276,31 @@ public class MainActivity extends Activity {
 
         sv.addView(root);
         return sv;
+    }
+
+    private View launchCard(String glyph, String title, String desc, final Class<?> cls) {
+        LinearLayout card = Ui.card(this);
+        LinearLayout row = Ui.row(this);
+        TextView ic = Ui.text(this, glyph, 20, Ui.ON_TERTIARY_CONTAINER, true);
+        ic.setBackgroundDrawable(Ui.round(Ui.TERTIARY_CONTAINER, 12, this));
+        ic.setGravity(Gravity.CENTER);
+        int s = Ui.dp(this, 40);
+        ic.setLayoutParams(new LinearLayout.LayoutParams(s, s));
+        row.addView(ic);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        clp.leftMargin = Ui.dp(this, 12);
+        TextView t = Ui.text(this, title, 15, Ui.ON_SURFACE, true);
+        TextView d = Ui.text(this, desc, 12.5f, Ui.ON_SURFACE_VARIANT, false);
+        d.setPadding(0, Ui.dp(this, 2), 0, 0);
+        col.addView(t); col.addView(d);
+        row.addView(col, clp);
+        card.addView(row);
+        card.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { startActivity(new Intent(MainActivity.this, cls)); }
+        });
+        return card;
     }
 
     private TextView sectionHead(String s) {
