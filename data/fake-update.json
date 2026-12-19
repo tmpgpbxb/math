@@ -1,9 +1,9 @@
 {
-  "active": true,
+  "active": false,
   "versionCode": 15,
   "versionName": "2.3 调试假更新",
   "minVersionCode": 15,
-  "reason": "【假更新调试】这是一次假更新：用于验证紧急更新窗口、更新通知、下载进度缓存/断点续传与安装流程。安装后版本变为 2.3 调试版（versionCode 15）；测试完可重装 v2.3 再测。",
+  "reason": "【假更新调试已关闭】【假更新调试】这是一次假更新：用于验证紧急更新窗口、更新通知、下载进度缓存/断点续传与安装流程。安装后版本变为 2.3 调试版（versionCode 15）；测试完可重装 v2.3 再测。",
   "apk": "apk/gpbxb-math-debug.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math-debug.apk",
   "sha256": "1c30fbca06787514033534ebe0f3739f67bade8efcbdf69eb250291b2336b15e",
