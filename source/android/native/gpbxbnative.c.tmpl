@@ -1,0 +1,21 @@
+#include <jni.h>
+#include <stdint.h>
+
+/* Release-only key material, injected at build time from signing/secure.key.
+ * The array is XOR-obfuscated; the real 32-byte key only exists in memory. */
+static const unsigned char OBF[32] = { __OBF_BYTES__ };
+
+JNIEXPORT jbyteArray JNICALL Java_com_gpbxbxh_math_NativeKey_getKey(JNIEnv *env, jclass clazz) {
+    unsigned char k[32];
+    for (int i = 0; i < 32; i++) {
+        unsigned char m1 = (unsigned char)(0x5A ^ ((i * 37 + 11) & 0xff));
+        unsigned char m2 = (unsigned char)((i * 13 + 7) & 0xff);
+        k[i] = (unsigned char)(OBF[i] ^ m1 ^ m2);
+    }
+    jbyteArray arr = (*env)->NewByteArray(env, 32);
+    if (arr != NULL) {
+        (*env)->SetByteArrayRegion(env, arr, 0, 32, (const jbyte *)k);
+    }
+    for (int i = 0; i < 32; i++) k[i] = 0;
+    return arr;
+}
