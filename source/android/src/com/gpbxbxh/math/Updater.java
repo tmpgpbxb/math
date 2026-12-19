@@ -74,6 +74,8 @@ public final class Updater {
 
     // check ordering: only the latest started check may apply its result
     private static int checkSeq = 0;
+    // debug: local fake emergency update (Settings -> 更新调试); never persisted
+    private static boolean fakeMode = false;
 
     private static final class Forced {
         final int code;
@@ -81,13 +83,15 @@ public final class Updater {
         final String reason;
         final String url;
         final String sha;
+        final long size;
 
-        Forced(int code, String name, String reason, String url, String sha) {
+        Forced(int code, String name, String reason, String url, String sha, long size) {
             this.code = code;
             this.name = name;
             this.reason = reason;
             this.url = url;
             this.sha = sha == null ? "" : sha;
+            this.size = size;
         }
     }
 
@@ -124,7 +128,7 @@ public final class Updater {
             if (code > 0) {
                 stored = new Forced(code, o.optString("versionName", String.valueOf(code)),
                         o.optString("reason", ""), o.optString("url", MainActivity.BASE + "apk/gpbxb-math.apk"),
-                        o.optString("sha256", ""));
+                        o.optString("sha256", ""), o.optLong("size", 0));
             }
         } catch (Exception ignored) {
             stored = null;
@@ -140,6 +144,7 @@ public final class Updater {
             o.put("reason", f.reason);
             o.put("url", f.url);
             o.put("sha256", f.sha);
+            o.put("size", f.size);
             o.put("savedAt", System.currentTimeMillis());
             File f2 = storeFile(a);
             File tmp = new File(f2.getParentFile(), f2.getName() + ".tmp");
@@ -194,6 +199,155 @@ public final class Updater {
         }
     }
 
+    /* ------------------------------------------------------------ update cache (progress) */
+
+    private static File updateDir(Activity a) {
+        File d = new File(a.getFilesDir(), "update");
+        if (!d.exists()) d.mkdirs();
+        return d;
+    }
+
+    private static File partFile(Activity a) {
+        return new File(updateDir(a), "gpbxb-math.apk.part");
+    }
+
+    private static File metaFile(Activity a) {
+        return new File(updateDir(a), "update_progress.json");
+    }
+
+    private static JSONObject readMeta(Activity a) {
+        try {
+            File f = metaFile(a);
+            if (!f.exists()) return null;
+            return new JSONObject(new String(readAll(f), "UTF-8"));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static void writeMeta(Activity a, Forced f, long done, long total) {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("versionCode", f.code);
+            o.put("versionName", f.name);
+            o.put("sha256", f.sha);
+            o.put("url", f.url);
+            o.put("done", done);
+            o.put("total", total);
+            o.put("savedAt", System.currentTimeMillis());
+            File m = metaFile(a);
+            File tmp = new File(m.getParentFile(), m.getName() + ".tmp");
+            FileOutputStream os = new FileOutputStream(tmp);
+            os.write(o.toString().getBytes("UTF-8"));
+            os.close();
+            if (m.exists()) m.delete();
+            tmp.renameTo(m);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void deleteMeta(Activity a) {
+        try {
+            File m = metaFile(a);
+            if (m.exists()) m.delete();
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Bytes already cached for this exact APK (0 when none). */
+    private static long cachedDone(Activity a, Forced f) {
+        try {
+            File part = partFile(a);
+            if (part.exists() && part.length() > 0) {
+                JSONObject o = readMeta(a);
+                if (o != null && f.sha != null && f.sha.length() == 64
+                        && f.sha.equalsIgnoreCase(o.optString("sha256", ""))) {
+                    return part.length();
+                }
+            }
+        } catch (Exception ignored) {}
+        return 0;
+    }
+
+    private static String cachedText(Activity a, Forced f) {
+        long done = cachedDone(a, f);
+        if (done <= 0) return "";
+        long total = f.size;
+        if (total <= 0) {
+            JSONObject o = readMeta(a);
+            if (o != null) total = o.optLong("total", 0);
+        }
+        if (total > 0) {
+            int pct = (int) (done * 100 / total);
+            if (pct > 100) pct = 100;
+            return "已缓存 " + pct + "%（" + String.format("%.1f", done / 1048576.0) + " MB），联网后继续下载。";
+        }
+        return "已缓存 " + String.format("%.1f", done / 1048576.0) + " MB，联网后继续下载。";
+    }
+
+    private static void clearCacheFiles(Activity a) {
+        try { File t = apkTarget(a); if (t.exists()) t.delete(); } catch (Exception ignored) {}
+        try { File p = partFile(a); if (p.exists()) p.delete(); } catch (Exception ignored) {}
+        deleteMeta(a);
+    }
+
+    /* ------------------------------------------------------------ debug fake update */
+
+    /** Settings -> 假更新调试：fetch data/fake-update.json and show it as a (non-persisted) emergency. */
+    static void debugFakeUpdate(final Activity a) {
+        if (a == null || a.isFinishing()) return;
+        Notify.maybeRequest(a);
+        Net.getFresh(MainActivity.BASE + "data/fake-update.json?t=" + System.currentTimeMillis(), new Net.Cb() {
+            public void done(String body, Exception error) {
+                if (a.isFinishing()) return;
+                if (body == null) {
+                    toast(a, "假更新配置加载失败：" + (error == null ? "网络错误" : error.getMessage()));
+                    return;
+                }
+                try {
+                    JSONObject o = new JSONObject(body);
+                    int code = o.optInt("versionCode", 0);
+                    if (!o.optBoolean("active", true)) { toast(a, "假更新未启用"); return; }
+                    if (code <= currentVersionCode(a)) {
+                        toast(a, "假更新目标 v" + o.optString("versionName", "") + "（code " + code + "）不高于当前版本，无法触发");
+                        return;
+                    }
+                    String apk = o.optString("apk", "apk/gpbxb-math-debug.apk");
+                    Forced f = new Forced(code, o.optString("versionName", "调试假更新"),
+                            o.optString("reason", "假更新调试"), o.optString("url", MainActivity.BASE + apk),
+                            o.optString("sha256", ""), o.optLong("size", 0));
+                    fakeMode = true;
+                    pendingForced = f;
+                    Notify.available(a, f.name, true, "【假更新调试】" + f.reason);
+                    presentForce(a, f, false);
+                } catch (Exception e) {
+                    toast(a, "假更新配置解析失败：" + e.getMessage());
+                }
+            }
+        });
+    }
+
+    static void exitDebugFake(final Activity a) {
+        fakeMode = false;
+        pendingForced = null;
+        dismissForceDialog();
+        dismissOptionalDialog();
+        Notify.cancelAll(a);
+        toast(a, "已关闭假更新调试，恢复正常检查");
+        H.postDelayed(new Runnable() {
+            public void run() { if (a != null && !a.isFinishing() && !downloading && !installing) check(a, false); }
+        }, 300L);
+    }
+
+    static void clearUpdateCache(Activity a) {
+        if (a == null) return;
+        if (downloading || installing) { toast(a, "正在更新，暂不能清除缓存"); return; }
+        clearCacheFiles(a);
+        pendingFile = null;
+        waitingPermission = false;
+        toast(a, "已清除更新缓存（安装包与进度）");
+    }
+
     /* ------------------------------------------------------------ dialog helpers */
 
     private static boolean forceShowing() {
@@ -237,7 +391,7 @@ public final class Updater {
             H.postDelayed(TICK, INTERVAL);
         }
         boolean hasPendingApk = pendingFile != null && pendingFile.exists();
-        if (!hasPendingApk && stored != null) {
+        if (!fakeMode && !hasPendingApk && stored != null) {
             if (currentVersionCode(a) >= stored.code) {
                 clearStore(a);
             } else {
@@ -311,10 +465,17 @@ public final class Updater {
         // the update flow can never get stuck without a dialog.
         if (installing) installing = false;
 
+        if (fakeMode) {
+            if (downloading) return;
+            if (pendingForced != null && currentVersionCode(a) < pendingForced.code) check(a, false);
+            return;
+        }
+
         if (stored != null && currentVersionCode(a) >= stored.code) {
             clearStore(a);
             pendingForced = null;
             dismissForceDialog();
+            Notify.cancelAll(a);
         }
         if (pendingForced == null && stored != null && currentVersionCode(a) < stored.code) {
             pendingForced = stored;
@@ -379,8 +540,41 @@ public final class Updater {
 
     /* ------------------------------------------------------------ check */
 
+    private static void checkFake(final Activity a) {
+        final int seq = ++checkSeq;
+        Net.getFresh(MainActivity.BASE + "data/fake-update.json?t=" + System.currentTimeMillis(), new Net.Cb() {
+            public void done(String body, Exception error) {
+                if (a.isFinishing() || seq != checkSeq) return;
+                if (body != null) {
+                    try {
+                        JSONObject o = new JSONObject(body);
+                        int target = Math.max(o.optInt("versionCode", 0), o.optInt("minVersionCode", 0));
+                        int cur = currentVersionCode(a);
+                        if (o.optBoolean("active", true) && target > cur) {
+                            String apk = o.optString("apk", "apk/gpbxb-math-debug.apk");
+                            Forced f = new Forced(target, o.optString("versionName", "调试假更新"),
+                                    o.optString("reason", "假更新调试"), o.optString("url", MainActivity.BASE + apk),
+                                    o.optString("sha256", ""), o.optLong("size", 0));
+                            pendingForced = f;
+                            if (!downloading && !installing) presentForce(a, f, false);
+                            return;
+                        }
+                        pendingForced = null;
+                        dismissForceDialog();
+                        return;
+                    } catch (Exception e) {
+                        keepOrOffline(a);
+                        return;
+                    }
+                }
+                keepOrOffline(a);
+            }
+        });
+    }
+
     private static void check(final Activity a, final boolean manual) {
         if (a == null || a.isFinishing()) return;
+        if (fakeMode) { checkFake(a); return; }
         final int seq = ++checkSeq;
         final String eurl = MainActivity.BASE + "data/emergency.json?t=" + System.currentTimeMillis();
         Net.getFresh(eurl, new Net.Cb() {
@@ -403,9 +597,10 @@ public final class Updater {
                                 String reason = o.optString("reason", o.optString("notes", "服务器发布了紧急更新，请立即更新。"));
                                 String apk = o.optString("apk", "apk/gpbxb-math.apk");
                                 String url = o.optString("url", MainActivity.BASE + apk);
-                                Forced f = new Forced(target, name, reason, url, o.optString("sha256", ""));
+                                Forced f = new Forced(target, name, reason, url, o.optString("sha256", ""), o.optLong("size", 0));
                                 pendingForced = f;
                                 saveStore(a, f);
+                                Notify.available(a, f.name, true, f.reason);
                                 if (!downloading && !installing) presentForce(a, f, false);
                                 return;
                             }
@@ -417,6 +612,7 @@ public final class Updater {
                         clearStore(a);
                         pendingForced = null;
                         dismissForceDialog();
+                        Notify.cancelAll(a);
                     } else {
                         keepOrOffline(a);
                         return;
@@ -425,6 +621,7 @@ public final class Updater {
                     clearStore(a);
                     pendingForced = null;
                     dismissForceDialog();
+                    Notify.cancelAll(a);
                 } else {
                     keepOrOffline(a);
                     return;
@@ -443,6 +640,7 @@ public final class Updater {
             if (stored != null && cur >= stored.code) clearStore(a);
             pendingForced = null;
             dismissForceDialog();
+            Notify.cancelAll(a);
             return;
         }
         pendingForced = f;
@@ -458,19 +656,21 @@ public final class Updater {
     private static void presentForce(Activity a, Forced f, boolean offline) {
         if (a == null || a.isFinishing()) return;
         if (forceShowing()) {
-            updateForceDialog(f, offline);
+            updateForceDialog(a, f, offline);
             return;
         }
         dismissOptionalDialog();
         showForceDialog(a, f, offline);
     }
 
-    private static void updateForceDialog(Forced f, boolean offline) {
+    private static void updateForceDialog(Activity a, Forced f, boolean offline) {
         if (forceDialog == null || forceTitle == null || forceMsg == null || forcePos == null || forceNeg == null) return;
         forceDialogOffline = offline;
         forceTitle.setText(offline ? "版本落后 · 请打开网络更新" : "紧急更新 · 必须更新才能继续使用");
+        String cache = offline ? cachedText(a, f) : "";
         forceMsg.setText(offline
                 ? "检测到紧急更新，需要更新到 v" + f.name + "，但当前无法联网。\n请打开网络后完成更新，更新前无法继续使用。\n\n" + f.reason
+                        + (cache.length() > 0 ? "\n\n" + cache : "")
                 : f.reason + "\n\n请更新到 v" + f.name + " 后继续使用。");
         forcePos.setText(offline ? "打开网络设置" : "应用内更新");
         forceNeg.setText(offline ? "重试更新" : "浏览器更新");
@@ -542,12 +742,12 @@ public final class Updater {
             forceDialog = null;
             forceDialogShowing = false;
         }
-        updateForceDialog(f, offline);
+        updateForceDialog(a, f, offline);
     }
 
     /** Normal (cancelable) release check via data/version.json. */
     private static void checkVersion(final Activity a, final boolean manual) {
-        if (a == null || a.isFinishing()) return;
+        if (a == null || a.isFinishing() || fakeMode) return;
         final int seq = checkSeq;
         Net.getFresh(MainActivity.BASE + "data/version.json?t=" + System.currentTimeMillis(), new Net.Cb() {
             public void done(String body, Exception error) {
@@ -564,8 +764,10 @@ public final class Updater {
                     String apk = o.optString("apk", "apk/gpbxb-math.apk");
                     final String url = o.optString("url", MainActivity.BASE + apk);
                     final String sha = o.optString("sha256", "");
+                    final long size = o.optLong("size", 0);
                     int cur = currentVersionCode(a);
                     if (code <= cur) {
+                        Notify.cancelAll(a);
                         if (manual) toast(a, "当前已是最新版本（v" + name + "）");
                         return;
                     }
@@ -573,7 +775,8 @@ public final class Updater {
                     if (!manual && promptedCode == code) return;
                     if (optionalDialog != null && optionalDialog.isShowing()) return;
                     promptedCode = code;
-                    showUpdateDialog(a, name, notes, url, sha, code);
+                    Notify.available(a, name, false, notes);
+                    showUpdateDialog(a, name, notes, url, sha, code, size);
                 } catch (Exception e) {
                     if (manual) toast(a, "检查更新失败：" + e.getMessage());
                 }
@@ -582,14 +785,14 @@ public final class Updater {
     }
 
     private static void showUpdateDialog(final Activity a, final String name, final String notes,
-                                         final String url, final String sha, final int code) {
+                                         final String url, final String sha, final int code, final long size) {
         if (forceShowing() || (optionalDialog != null && optionalDialog.isShowing())) return;
         AlertDialog.Builder b = new AlertDialog.Builder(a);
         b.setTitle("发现新版本 v" + name);
         b.setMessage(notes.length() == 0 ? "有新的版本可用，是否更新？" : notes);
         b.setPositiveButton("应用内更新", new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface d, int w) {
-                Forced f = new Forced(code, name, "", url, sha);
+                Forced f = new Forced(code, name, "", url, sha, size);
                 startInApp(a, f, false);
             }
         });
@@ -670,21 +873,61 @@ public final class Updater {
             return;
         }
 
+        final File part = partFile(a);
+        // A complete .part from a previous run can be promoted directly.
+        if (reusable(a, part, f)) {
+            try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
+            if (part.renameTo(target)) {
+                deleteMeta(a);
+                beginInstall(a, target);
+                return;
+            }
+        }
+        // Resume from a cached partial file only when it belongs to this exact APK.
+        boolean resume = false;
+        long resumeBytes = 0;
+        long knownTotal = f.size;
+        JSONObject meta = readMeta(a);
+        if (meta != null && f.sha != null && f.sha.length() == 64
+                && f.sha.equalsIgnoreCase(meta.optString("sha256", ""))
+                && part.exists() && part.length() > 0) {
+            long mt = meta.optLong("total", 0);
+            if (mt > 0 && knownTotal <= 0) knownTotal = mt;
+            if (mt <= 0 || part.length() < mt) {
+                resume = true;
+                resumeBytes = part.length();
+            }
+        }
+        if (!resume) {
+            try { if (part.exists()) part.delete(); } catch (Exception ignored) {}
+            deleteMeta(a);
+            resumeBytes = 0;
+        }
+        try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
+
         if (optionalDialog != null && optionalDialog.isShowing()) {
             try { optionalDialog.dismiss(); } catch (Exception ignored) {}
             optionalDialog = null;
         }
-        try { if (target.exists()) target.delete(); } catch (Exception ignored) {}
-        try { File p = new File(target.getParentFile(), target.getName() + ".part"); if (p.exists()) p.delete(); } catch (Exception ignored) {}
-
+        Notify.maybeRequest(a);
+        final long[] totalRef = {knownTotal > 0 ? knownTotal : 0};
+        final long[] lastSave = {0L};
+        int initPct = 0;
+        if (resumeBytes > 0 && knownTotal > 0) {
+            initPct = (int) (resumeBytes * 100 / knownTotal);
+            if (initPct > 100) initPct = 100;
+        }
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(Ui.dp(a, 22), Ui.dp(a, 8), Ui.dp(a, 22), Ui.dp(a, 4));
-        final TextView label = Ui.text(a, "正在连接更新源… 0%", 13, Ui.ON_SURFACE_VARIANT, false);
+        final TextView label = Ui.text(a,
+                resume ? ("继续下载（已缓存 " + String.format("%.1f", resumeBytes / 1048576.0) + " MB）…")
+                        : "正在连接更新源… 0%",
+                13, Ui.ON_SURFACE_VARIANT, false);
         label.setGravity(Gravity.CENTER);
         final ProgressBar bar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
-        bar.setProgress(0);
+        bar.setProgress(initPct);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(a, 8));
         blp.topMargin = Ui.dp(a, 12);
@@ -697,6 +940,7 @@ public final class Updater {
                 .setCancelable(false)
                 .show();
         downloading = true;
+        if (resumeBytes > 0) Notify.progress(a, f.name, initPct, resumeBytes, totalRef[0]);
         final String url = cacheBust(f.url, f.code);
         Net.downloadFast(url, target, f.sha, new Net.FileCb() {
             public void done(File file, Exception error) {
@@ -704,25 +948,39 @@ public final class Updater {
                 try { progress.dismiss(); } catch (Exception ignored) {}
                 if (a.isFinishing()) return;
                 if (file == null) {
-                    toast(a, "更新下载失败：" + (error == null ? "网络错误" : error.getMessage()));
+                    long saved = part.exists() ? part.length() : 0;
+                    if (saved > 0) writeMeta(a, f, saved, totalRef[0]); else deleteMeta(a);
+                    Notify.cancelProgress(a);
+                    String extra = saved > 0 ? "；已缓存 " + String.format("%.1f", saved / 1048576.0) + " MB，下次继续" : "";
+                    toast(a, "更新下载失败：" + (error == null ? "网络错误" : error.getMessage()) + extra);
                     if (force && pendingForced != null) checkLater(a, 200);
                     return;
                 }
+                deleteMeta(a);
                 // sha was already checked by downloadFast; do a final confirmation.
                 if (f.sha != null && f.sha.length() == 64 && !f.sha.equalsIgnoreCase(sha256(file))) {
                     toast(a, "安装包校验失败，请重试");
                     try { file.delete(); } catch (Exception ignored) {}
+                    Notify.cancelProgress(a);
                     if (force && pendingForced != null) checkLater(a, 200);
                     return;
                 }
+                Notify.downloaded(a, f.name);
                 beginInstall(a, file);
             }
         }, new Net.PctCb() {
             public void onProgress(int percent, long done, long total) {
+                if (total > 0) totalRef[0] = total;
                 bar.setProgress(percent);
                 String size = total > 0 ? String.format("  %.1f / %.1f MB", done / 1048576.0, total / 1048576.0)
                         : String.format("  %.1f MB", done / 1048576.0);
                 label.setText("正在下载更新… " + percent + "%" + size);
+                Notify.progress(a, f.name, percent, done, total);
+                long now = System.currentTimeMillis();
+                if (now - lastSave[0] > 800L || percent >= 100) {
+                    lastSave[0] = now;
+                    writeMeta(a, f, done, total > 0 ? total : totalRef[0]);
+                }
             }
         });
     }
@@ -816,11 +1074,13 @@ public final class Updater {
                             installing = false;
                             waitingPermission = false;
                             pendingFile = null;
+                            Notify.cancelAll(context);
                             if (act != null) toast(act, "更新完成");
                         } else {
                             installing = false;
                             waitingPermission = false;
                             pendingFile = null;
+                            Notify.cancelProgress(context);
                             String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
                             if (act != null) {
                                 toast(act, "更新未完成：" + (msg == null ? "已取消" : msg));
