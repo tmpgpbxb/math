@@ -66,6 +66,12 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## 更新通知 · 进度缓存 · 假更新调试（v2.3）
+
+- **通知**（`Notify.java`）：发现新版本/紧急更新（id 7001）、下载进度（id 7002，带百分比与 MB）、下载完成（id 7003，点击回到应用安装）；Android 13+ 首次启动/开始更新时请求 `POST_NOTIFICATIONS`（拒绝也不会影响更新，只少了通知）。通道 `update`（IMPORTANCE_DEFAULT）。
+- **进度缓存/断点续传**：下载写入 `filesDir/update/gpbxb-math.apk.part`，同时节流写入 `update_progress.json`（sha256/code/name/url/done/total）。`Store.downloadSync` 用 `Range: bytes=<已缓存>-` 续传；`Net.downloadFast` 失败时保留 `.part` 以便换镜像/下次继续，只有 SHA-256 不符（旧缓存/坏包）才删除重下。完成后按 sha256 校验并重命名为 `gpbxb-math.apk`、清进度；离线窗口会显示“已缓存 X%，联网后继续下载”；设置页「清缓存」可清空。
+- **假更新调试**：`data/fake-update.json` 指向 `apk/gpbxb-math-debug.apk`（versionCode 15，versionName “2.3 调试假更新”，与正式 v2.3 同功能、仅版本号更高）。设置 → 「假更新调试」会拉取该配置并走**真实紧急更新流程**（但 `fakeMode` 不落盘、不改正式紧急状态）；「关假更新」退出调试；「清缓存」清 APK/进度。安装成功后即为 code 15，假目标（15）不再触发；重装 v2.3 可再次测试。
+
 ## 做题格式提示（v2.1）
 
 打开「题库」时自动弹出「做题格式 & 给分说明」：10 类作答格式（选择题、整数/小数/百分数、分数、根式、方程/根、坐标/点、代数式/不等式、多解与分类讨论、文字/关键词/开放题、判断题）+ 给分规则 + **5 张示例图**（`android/assets/help/fmt_1..5_*.jpg`，由 `source/tools/make_help_images.py` 生成）。
