@@ -95,7 +95,7 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 - 仍无法在无设备/无扬声器环境试听；已做时长/音量/静音检测与抽帧。
 
 ### 其他
-- 8 上 24 + 8 下 21 个课时上线（共 100 个视频、84 个自动课时）；9 上/9 下后续。
+- 8 上 24 + 8 下 21 + 9 上 21 个课时上线（共 121 个视频、105 个自动课时）；9 下后续。
 - 全站「君兰中学」→「珺烂中学」。
 - 源码构建：`source` 增加 variants 工具、SecureTool2、模板样本；source sample 用 v2 加密（277 题小样，官方 APK 10500 题）。
 
@@ -104,7 +104,7 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 **版本：1.0 加固版（versionCode 20）**。APK 详情可见 `versionName = 1.0 加固版`、`application-description` 与 manifest `meta-data gpbxb.hardened`；历史 1.x–3.x Release 全部删除归档。
 
 ### 1.0 主要更新
-- 课时视频按教材每节一个课时；1.0 时 **7 上 19 + 7 下 20 个课时已上线**（另有 6 精选、6 全书复习、4 旧版，共 55 个视频）；1.1 已追加 8 上 24 + 8 下 21（共 100 个视频）；9 上 21、9 下 20 后续批次。
+- 课时视频按教材每节一个课时；1.0 时 **7 上 19 + 7 下 20 个课时已上线**（另有 6 精选、6 全书复习、4 旧版，共 55 个视频）；1.1 已追加 8 上 24 + 8 下 21 + 9 上 21（共 121 个视频）；9 下 20 后续批次。
 - 修复：`auto_lessons.py --merge` 改用全局节 ID（此前按章内 `index` 生成，导致 7 上 s07–s19 未正确挂载且 ID 重复；现已 55 个 ID 唯一、资源全部存在）。
 - 视频/PPT 吉祥物统一为透明通道 G 图标；升级 1.0 首次启动清空旧视频缓存（`cache_ver`），旧猫头鹰视频不再出现。
 - 做题禁止截图（题库/考试/视频互动题 `FLAG_SECURE`）；Root 强制禁止 + 调试/注入环境拦截；`allowBackup=false`、明文流量关闭。
