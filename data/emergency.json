@@ -1,11 +1,11 @@
 {
   "active": true,
-  "versionCode": 22,
-  "versionName": "1.2 加固版",
-  "minVersionCode": 22,
-  "reason": "强制更新：狗屁数学 1.2 加固版（versionCode 22）——客户端签名认证 + 服务器密钥（主密钥不进 APK）、500 万题库去重与关键词展示、资源用新主密钥重新加密（旧版 1.1 与 1.2 资源不兼容）、历史 Release 全部删除；请立即更新到 1.2。",
+  "versionCode": 23,
+  "versionName": "1.3 加固版",
+  "minVersionCode": 23,
+  "reason": "强制更新：狗屁数学 1.3 加固版（versionCode 23）——首页/视频页单元折叠标签、全屏播放器重做（16:9 不拉伸、沉浸式控制条）、16KB 页对齐；历史 Release 已全部删除，请立即更新到 1.3。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "1d641774efb87005ca74ee143f859201811e8e65d4316c5d64c2a77c9ad978bf",
+  "sha256": "2cf8a4792f0c4dabd4838f4b41b4935e72679fc5d9de3ea3972f49b50c2fd820",
   "size": 1572442
 }
