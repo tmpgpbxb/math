@@ -4,9 +4,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Release-only key material (injected at build time from signing/secure.key).
- * OBF is XOR-obfuscated; the real key only exists in memory after gate checks pass. */
-static const unsigned char OBF[32] = { __OBF_BYTES__ };
+/* Release-only key material: split into two random arrays (A ^ B = real key) and read through
+ * volatile pointers so the compiler cannot constant-fold them back into a plaintext key. */
+static const unsigned char KEY_A[32] = { __OBF_A__ };
+static const unsigned char KEY_B[32] = { __OBF_B__ };
 static const char EXPECT_CERT[] = "__CERT_SHA256__";
 
 static int ci_equal(const char *a, const char *b) {
@@ -70,10 +71,10 @@ JNIEXPORT jbyteArray JNICALL Java_com_gpbxbxh_math_NativeKey_getKey(JNIEnv *env,
     if (cs != NULL) (*env)->ReleaseStringUTFChars(env, certSha, cs);
     if (!ok) return NULL;
     unsigned char k[32];
+    volatile const unsigned char *pa = KEY_A;
+    volatile const unsigned char *pb = KEY_B;
     for (int i = 0; i < 32; i++) {
-        unsigned char m1 = (unsigned char)(0x5A ^ ((i * 37 + 11) & 0xff));
-        unsigned char m2 = (unsigned char)((i * 13 + 7) & 0xff);
-        k[i] = (unsigned char)(OBF[i] ^ m1 ^ m2);
+        k[i] = (unsigned char)(pa[i] ^ pb[i]);
     }
     jbyteArray arr = (*env)->NewByteArray(env, 32);
     if (arr != NULL) {
