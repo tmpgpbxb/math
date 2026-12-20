@@ -71,7 +71,8 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 **版本：1.0 加固版（versionCode 20）**。APK 详情可见 `versionName = 1.0 加固版`、`application-description` 与 manifest `meta-data gpbxb.hardened`；历史 1.x–3.x Release 全部删除归档。
 
 ### 1.0 主要更新
-- 课时视频按教材每节一个课时；**7 上 19 个课时已上线**（另有 6 精选、6 全书复习、4 旧版，共 35 个视频）；7 下 20、8 上 24、8 下 21、9 上 21、9 下 20 后续批次。
+- 课时视频按教材每节一个课时；**7 上 19 + 7 下 20 个课时已上线**（另有 6 精选、6 全书复习、4 旧版，共 55 个视频）；8 上 24、8 下 21、9 上 21、9 下 20 后续批次。
+- 修复：`auto_lessons.py --merge` 改用全局节 ID（此前按章内 `index` 生成，导致 7 上 s07–s19 未正确挂载且 ID 重复；现已 55 个 ID 唯一、资源全部存在）。
 - 视频/PPT 吉祥物统一为透明通道 G 图标；升级 1.0 首次启动清空旧视频缓存（`cache_ver`），旧猫头鹰视频不再出现。
 - 做题禁止截图（题库/考试/视频互动题 `FLAG_SECURE`）；Root 强制禁止 + 调试/注入环境拦截；`allowBackup=false`、明文流量关闭。
 - R8 深度混淆、`-repackageclasses 'x'`、自定义混淆字典（已清理非法标识符）、去除元数据。
@@ -86,6 +87,7 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 4. **R8 警告**：已移除被忽略的 `-optimizationpasses`，删除字典中非法标识符 `1lI`；R8 日志无警告，字典实测生效（字段名 `I/II/Il/I1` 等）。
 5. **题库差异**：`source/android/assets/secure/problems.enc` 是公开小样（277 题），官方 APK 内置完整 10500 题；两者均用同一密钥方案，但密钥不同/证书门禁不同，自编译包解不开官方密文。
 6. **旧视频残留**：旧版猫头鹰只存在于 v3.0 时代生成的视频与 App 本地缓存；1.0 已全量替换视频并清空旧缓存。
+7. **课时挂载 bug**：合并脚本曾用章内序号生成 ID，导致重复 ID、7 上后半课时未上线；1.0 已改用 `curriculum.json` 的全局节 ID 并重新合并（55 个 ID 唯一）。
 
 ## v3.3：自建加强（收紧 R8 反反编译 + native 门禁）
 
