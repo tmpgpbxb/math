@@ -5,7 +5,7 @@
 - 官网 / 下载：<https://tmpgpbxb.github.io/math/>
 - 网页版：<https://tmpgpbxb.github.io/math/web/>
 - 官方 APK：<https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk>
-- GitHub Release（v1.7 紧急更新）：<https://github.com/tmpgpbxb/math/releases/latest>
+- GitHub Release（v1.0 正式版 · 加固版）：<https://github.com/tmpgpbxb/math/releases/latest>
 - 狗屁补习班：<https://tmpgpbxb.github.io/gpbxb/>
 - 招生站：<https://tmpgpbxb.github.io/zhaosheng/>
 
@@ -13,22 +13,29 @@
 
 本项目**除签名与解密密钥外全部开源**：Android 源码、内容生产脚本、加密工具、宣传片生成器、网页版源码均在 `source/`（详见 [source/README.md](source/README.md)）。
 
-**v3.3 自建加强**：R8 收紧（Activity 仅保留类名+构造，方法同名 621→75；repackage + 自定义混淆字典 + 去元数据）、native 门禁（官方证书哈希 + 反调试/反 Frida 才返回密钥）、Root/调试环境强制拦截。
+## 1.0 更新日志（2026-12 · 正式版）
 
-**v3.2 Root 强制禁止 + 做题禁止截图**：Root 设备整机不可用（拦截页仅可退出、拒绝解密）、题库/考试/视频互动题启用 FLAG_SECURE 禁止截图；关闭 allowBackup 与明文流量。
+**版本：1.0 加固版（versionCode 20，APK 详情里可见「1.0 加固版」）**。历史 1.x–3.x 版本与 Release 已全部归档删除，更新日志重写如下。
 
-**v3.1 Material 3 + 7 上课时**：界面按 M3 规范重做（M3 配色/药丸按钮/矢量图标/底部导航/学习路径），视频与 PPT 的吉祥物换成透明通道 G 图标；按教材每节批量生成课时视频，7 上 19 个课时已上线（另有 6 精选 + 6 全书复习 + 4 旧版）。
-
-**v3.0 多邻国风格 + 课时视频**：学习路径 / 🔥连续天数 / ⚡XP、一个课时一个视频（例题+课后练习+互动答题，含演示与切换动画）、视频内互动答题、PPT 下载、考试进度可选保存/续做、交卷后才显示答案。详见 [source/README.md](source/README.md)。
-
-**APK 加固**：v2.1 起官方 APK 使用 **R8 混淆/裁剪** + **密钥 native 化**（`NativeKey` 从 `libgpbxbnative.so` 取密钥；Java 层不再含密钥）；NDK/生成源码/mapping 均不进入仓库。详见 [source/README.md](source/README.md)。
-
-**试题资源加密**：题库（10500 题）、考试模拟卷（186 套）、课本习题原文（551 页）、教师用书参考答案（143 节）使用 AES-256-GCM 加密，密文位于 `data/secure/*.enc` 并内置进官方 APK。解密密钥 `secure.key` 与 Android 发布签名密钥库不在仓库中；官方 release 构建时注入，运行时还会校验 APK 签名证书指纹。因此**只有官方发布版 APK 能解密**；网页版、源码仓库、自编译版本均无法解密。
-
-- 密文目录：`data/secure/`
-- 加密工具：`source/tools/secure/SecureTool.java`
-- 客户端解密与证书校验：`source/android/src/com/gpbxbxh/math/SecureData.java`
-- 官方发布证书指纹（SHA-256）：`32c31a2467c85d3ff48ca0f38e3d492089e6640b98d5ea8eef15e3d9fb66b852`
+- **课时视频**：按教材每一节一个课时一个视频（知识讲解 → 例题精讲 → 互动答题 → 课后练习 → 小结），配套 PPT 可下载。
+  - 已上线：**7 上 19 个课时**；加上 6 个精选课时、6 节全书复习课、4 个旧版短视频，共 35 个视频。
+  - 7 下 20 个课时、8 上 24、8 下 21、9 上 21、9 下 20 于后续批次更新（教材共 125 节）。
+  - 视频/PPT 的吉祥物统一为**透明通道 G 图标**；旧版猫头鹰与旧缓存视频已全部替换，升级 1.0 首次启动会清空旧视频缓存。
+- **题库与考试**：10000+ 题库（简单/中等/进阶，按知识点筛选、跳题）；186 套考试模拟卷（31 省 × 3 难度 × 2 套）；开考可选保存/不保存进度，保存后可续做；交卷后才显示答案、关键词与解析。
+- **界面**：Material 3 设计（绿色种子调色板、圆角卡片、药丸按钮+水波纹、24dp Material 矢量图标、M3 底部导航、首页学习路径、连续天数与 XP）；G 图标替换 emoji。
+- **安全与加固**：
+  - 做题禁止截图：题库、考试整页、视频互动题弹层启用 `FLAG_SECURE`，禁止截图/录屏/最近任务预览。
+  - Root 强制禁止：检测 su 路径、Magisk/SuperSU/KingRoot、root 管理包、test-keys 等；Root 设备整机不可用（不可取消拦截页，仅「退出应用」），且拒绝解密题库。
+  - 调试/注入环境禁止：native 检测 `TracerPid` 与 frida/gadget/gdb/xposed 等映射；命中即拦截。
+  - R8 深度混淆：Activity 仅保留类名+构造，其余方法与字段混淆/裁剪；`-repackageclasses` 压平包名；自定义混淆字典（已清理非法标识符）；去除内部类/泛型/行号元数据。
+  - native 门禁：密钥拆成两个随机数组，运行时经 volatile 读取再异或还原（`libgpbxbnative.so` 中**不再存放明文/连续 32 字节密钥**）；`getKey(certSha)` 仅在官方签名证书哈希匹配且未检测到调试/注入时返回密钥；`NativeGuard.isHooked()` 供 Java 层拦截。
+  - 关闭 `allowBackup`、`usesCleartextTraffic`；全部接口 HTTPS。
+  - **边界**：以上属于「自建加强」，不是商业加壳。字符串/文件名/URL 仍可能在 dex 中可见；native 仍可被逆向（两个随机数组异或即可还原密钥）；Root/Frida 检测可被 DenyList、隐藏、改包绕过。**离线层面不能保证密钥绝对不可提取**；真正防扒需服务端判分（答案不下发）或商业加固。
+- **资源与课本**：新版北师大版 6 册电子课本、34 章知识清单、551 页习题原文、143 节教师答案；题库/考试/习题/答案均为 AES-256-GCM 加密资源。
+- **更新**：5 秒检查更新；普通更新可取消；`emergency.json` 紧急更新强制拦截；更新下载通知、`.part` 断点续传与进度缓存；假更新调试（`fake-update.json`，需手动开启）。
+- **源码构建修复**：仓库补全 `res/mipmap-*/ic_launcher.png` 与 `drawable/logo.png`、`g_logo.png`，按 `build_apk.ps1` 步骤（或 source/README）可构建成功；自编译包使用占位密钥，只能解开公开小样（277 题），官方 APK 内置完整 10500 题。
+- **宣传片**：两个宣传片重做为 **60fps**，修正 TTS 语速/截断导致的抽风，去掉旧版猫头鹰与荣哥/马等旧素材，统一使用 G 图标；文案同步 1.0 的数据与功能。
+- **保留**：6 节全书复习课、4 个旧版短视频、交卷后看答案、考试进度保存/续做、教师答案、知识清单、几何画板、AI 视觉重录课本。
 
 ## 更新机制
 
