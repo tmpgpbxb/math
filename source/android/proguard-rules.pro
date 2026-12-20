@@ -22,7 +22,6 @@
 # drop debug metadata (no InnerClasses/Signature/LineNumberTable).
 -repackageclasses 'x'
 -allowaccessmodification
--optimizationpasses 5
 -obfuscationdictionary proguard-dict.txt
 -classobfuscationdictionary proguard-dict.txt
 -dontwarn android.**
