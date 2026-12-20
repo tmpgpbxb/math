@@ -146,7 +146,17 @@
       'https://gcore.jsdelivr.net/gh/tmpgpbxb/' + repo + '@main/',
       'https://raw.githubusercontent.com/tmpgpbxb/' + repo + '/main/'
     ];
-    function isLocal(u){ return u && !/^(https?:|data:|blob:|\/\/|#)/i.test(u); }
+    function relOf(u){
+      if (!u) return null;
+      if (u.indexOf(location.origin + '/') === 0) {
+        var q = u.substring(location.origin.length + 1).split('/');
+        var at = q.indexOf(repo);
+        return at >= 0 ? q.slice(at + 1).join('/') : q.join('/');
+      }
+      if (!/^(https?:|data:|blob:|\/\/|#)/i.test(u)) return u.replace(/^\.?\//, '');
+      return null;
+    }
+    function isLocal(u){ return !!relOf(u); }
     function chain(u){ var rel = u.replace(/^\.?\//, ''); var out = []; for (var i=0;i<MIRRORS.length;i++) out.push(MIRRORS[i] + rel); out.push(u); return out; }
     function urlsFor(el, def){
       // If element has data-mirror="repo/relative/path", try mirrors of that path first, then the origin URL.
@@ -157,7 +167,8 @@
     var imgs = document.querySelectorAll('img[src]');
     for (var i=0;i<imgs.length;i++){
       var im = imgs[i], s = im.getAttribute('src');
-      if (!isLocal(s) || im.hasAttribute('data-no-mirror')) continue;
+      var rp = relOf(s);
+      if (!rp || im.hasAttribute('data-no-mirror')) continue;
       (function(el, urls, idx){
         if (idx >= urls.length){ el.src = urls[urls.length-1]; return; }
         var done = false;
@@ -168,7 +179,7 @@
         el.onerror = function(){ tryIdx(urls, idx+1); };
         el.onload = function(){};
         el.src = urls[idx];
-      })(im, chain(s), 0);
+      })(im, chain(rp), 0);
     }
     var vids = document.querySelectorAll('video');
     for (var v=0; v<vids.length; v++){
@@ -178,16 +189,18 @@
           (function(srcEl){
             var s = srcEl.getAttribute('src');
             var dmem = srcEl.getAttribute('data-mirror');
-            if (!isLocal(s) && !dmem) return;
-            var urls = dmem ? (function(){ var c = chain(dmem); c.pop(); c.push(s); return c; })() : chain(s), idx = 0;
+            var rp = relOf(s);
+            if (!rp && !dmem) return;
+            var urls = dmem ? (function(){ var c = chain(dmem); c.pop(); c.push(s); return c; })() : chain(rp), idx = 0;
             function next(){ idx++; if (idx < urls.length){ srcEl.src = urls[idx]; vid.load(); } }
             function arm(){ var t = setTimeout(function(){ if (vid.readyState < 1) next(); }, 7000); srcEl.onerror = function(){ clearTimeout(t); next(); }; }
             srcEl.src = urls[0]; arm(); vid.load();
           })(sources[k]);
         }
         var poster = vid.getAttribute('poster');
-        if (isLocal(poster)){
-          (function(p){ var urls = chain(p), idx = 0; var probe = new Image(); probe.onload = function(){ vid.setAttribute('poster', probe.src); }; probe.onerror = function(){ idx++; if (idx < urls.length) probe.src = urls[idx]; }; probe.src = urls[0]; })(poster);
+        var prp = relOf(poster);
+        if (prp){
+          (function(p){ var urls = chain(prp), idx = 0; var probe = new Image(); probe.onload = function(){ vid.setAttribute('poster', probe.src); }; probe.onerror = function(){ idx++; if (idx < urls.length) probe.src = urls[idx]; }; probe.src = urls[0]; })(poster);
         }
       })(vids[v]);
     }
@@ -201,10 +214,12 @@
         try { bg = getComputedStyle(el).backgroundImage || ''; } catch (x) { continue; }
         if (!bg || bg.indexOf('url(') < 0) continue;
         var mm = bg.match(/url\(["']?([^"')]+)["']?\)/);
-        if (!mm || !isLocal(mm[1])) continue;
+        if (!mm) continue;
+        var brp = relOf(mm[1]);
+        if (!brp) continue;
         if (bg.indexOf('url(', bg.indexOf(mm[0]) + mm[0].length) >= 0) continue;
         (function(node, orig){
-          var urls = chain(orig), idx = 0;
+          var urls = chain(brp), idx = 0;
           var probe = new Image();
           probe.onload = function(){ node.style.backgroundImage = 'url("' + probe.src + '")'; };
           probe.onerror = function(){ idx++; if (idx < urls.length) probe.src = urls[idx]; };
