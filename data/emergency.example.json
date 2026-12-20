@@ -1,9 +1,9 @@
 {
   "active": true,
-  "versionCode": 21,
-  "versionName": "1.0.1 加固版",
-  "minVersionCode": 21,
-  "reason": "紧急更新：检测到严重问题，请立即更新到 1.0.1 后继续使用。",
+  "versionCode": 22,
+  "versionName": "1.1.1 加固版",
+  "minVersionCode": 22,
+  "reason": "紧急更新：检测到严重问题，请立即更新到 1.1.1 后继续使用。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
   "size": 0,
