@@ -539,7 +539,7 @@ def main():
                 ls.append(l)
             for ch in book["chapters"]:
                 for sec in ch["sections"]:
-                    sid = "%s-s%02d" % (book["key"], sec["index"])
+                    sid = sec["id"]
                     sb = auto.get(sid)
                     if not sb:
                         continue
