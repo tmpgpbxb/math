@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Release-only key material: split into two random arrays (A ^ B = real key) and read through
- * volatile pointers so the compiler cannot constant-fold them back into a plaintext key. */
+/* Client attestation secret (NOT the data key): split into two random arrays (A ^ B = secret)
+ * and read through volatile pointers. The data master key only exists on the key server. */
 static const unsigned char KEY_A[32] = { __OBF_A__ };
 static const unsigned char KEY_B[32] = { __OBF_B__ };
 static const char EXPECT_CERT[] = "__CERT_SHA256__";
@@ -63,7 +63,7 @@ JNIEXPORT jboolean JNICALL Java_com_gpbxbxh_math_NativeGuard_isHooked(JNIEnv *en
     return is_hooked() ? JNI_TRUE : JNI_FALSE;
 }
 
-JNIEXPORT jbyteArray JNICALL Java_com_gpbxbxh_math_NativeKey_getKey(JNIEnv *env, jclass c, jstring certSha) {
+JNIEXPORT jbyteArray JNICALL Java_com_gpbxbxh_math_NativeKey_getAuthSecret(JNIEnv *env, jclass c, jstring certSha) {
     (void) c;
     if (is_hooked() || certSha == NULL) return NULL;
     const char *cs = (*env)->GetStringUTFChars(env, certSha, NULL);
