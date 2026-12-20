@@ -413,10 +413,10 @@ public class MainActivity extends Activity {
         root.addView(Ui.spacer(this, 10));
         LinearLayout g1 = new LinearLayout(this);
         g1.setOrientation(LinearLayout.HORIZONTAL);
-        g1.addView(quickCard(R.drawable.ic_quiz, "10000+ 题库", "简单 / 中等 / 进阶 · 跳题", Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER, new Runnable() {
+        g1.addView(quickCard(R.drawable.ic_quiz, "500万题库", "10,500 精选 + 同类型生成", Ui.PRIMARY_CONTAINER, Ui.ON_PRIMARY_CONTAINER, new Runnable() {
             public void run() { startActivity(new Intent(MainActivity.this, BankActivity.class)); }
         }), quickLp(0));
-        g1.addView(quickCard(R.drawable.ic_trophy, "考试模拟", "186 套卷 · 交卷后看答案", Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER, new Runnable() {
+        g1.addView(quickCard(R.drawable.ic_trophy, "考试模拟", "1116 套卷 · 交卷后看答案", Ui.SECONDARY_CONTAINER, Ui.ON_SECONDARY_CONTAINER, new Runnable() {
             public void run() { startActivity(new Intent(MainActivity.this, ExamActivity.class)); }
         }), quickLp(10));
         root.addView(g1);
