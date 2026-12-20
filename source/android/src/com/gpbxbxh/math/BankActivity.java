@@ -1,6 +1,7 @@
 package com.gpbxbxh.math;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.InputType;
@@ -55,7 +56,7 @@ public class BankActivity extends Activity {
         back.setPadding(0, 0, Ui.dp(this, 14), 0);
         back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { finish(); } });
         bar.addView(back);
-        bar.addView(Ui.text(this, "题库 · 10000+ 题", 18, Ui.ON_SURFACE, true));
+        bar.addView(Ui.text(this, "题库 · 500万题", 18, Ui.ON_SURFACE, true));
         View sp = new View(this);
         bar.addView(sp, new LinearLayout.LayoutParams(0, 1, 1f));
         countTxt = Ui.text(this, "", 12, Ui.ON_SURFACE_VARIANT, false);
@@ -78,6 +79,18 @@ public class BankActivity extends Activity {
         hlp.topMargin = Ui.dp(this, 8);
         hlp.bottomMargin = Ui.dp(this, 10);
         content.addView(helpBanner, hlp);
+
+        TextView variantBanner = Ui.text(this, "同类型题 · 500 万（10,500 精选 + 4,989,500 模板生成，可换题/对答案/看解析）→", 13, Ui.ON_PRIMARY_CONTAINER, true);
+        variantBanner.setLineSpacing(Ui.dp(this, 2), 1.05f);
+        variantBanner.setBackgroundDrawable(Ui.round(Ui.PRIMARY_CONTAINER, 16, this));
+        variantBanner.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 10));
+        variantBanner.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { startActivity(new Intent(BankActivity.this, VariantActivity.class)); }
+        });
+        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        vlp.topMargin = Ui.dp(this, 2);
+        vlp.bottomMargin = Ui.dp(this, 8);
+        content.addView(variantBanner, vlp);
 
         content.addView(Ui.text(this, "难度", 13, Ui.ON_SURFACE_VARIANT, true));
         HorizontalScrollView dsc = new HorizontalScrollView(this);
@@ -162,7 +175,7 @@ public class BankActivity extends Activity {
     private void toast(String s) { try { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {} }
 
     private void load() {
-        statusTxt.setText("正在加载 10000+ 题库…");
+        statusTxt.setText("正在加载 10,500 精选 + 500 万同类型题库…");
         new Thread(new Runnable() {
             public void run() {
                 try {
