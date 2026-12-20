@@ -26,7 +26,6 @@ lI1
 OO
 ll1
 I1l
-1lI
 a1
 b1
 c1
