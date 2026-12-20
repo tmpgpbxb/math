@@ -91,6 +91,17 @@ HINTS = {
     "图象": ["图象", "图像", "自变量", "因变量"], "全等三角形": ["全等", "SSS", "SAS", "ASA", "AAS", "HL"],
     "三角形全等": ["全等", "SSS", "SAS", "ASA", "AAS", "HL"], "轴对称图形": ["轴对称", "对称轴", "等腰", "等边"],
     "频率": ["频率", "稳定", "估计"], "可能性": ["可能", "不可能", "必然"],
+    "垂径": ["垂径", "弦", "圆心到", "距离", "平分弦", "弓形"],
+    "切线长": ["切线长", "切线", "PA", "PB", "外一点"],
+    "确定圆": ["确定圆", "不在同一条直线", "外接圆", "三个点"],
+    "内接": ["内接", "正多边形", "正六边形", "正三角形", "中心角", "边心距"],
+    "弧长": ["弧长", "扇形", "面积", "圆心角"],
+    "圆周角": ["圆周角", "圆心角", "同弧", "所对"],
+    "位置关系": ["切线", "相切", "相离", "相交", "位置关系", "圆心到"],
+    "锐角三角": ["sin", "cos", "tan", "正弦", "余弦", "正切", "锐角", "三角"],
+    "解直角": ["解直角", "斜边", "仰角", "俯角", "坡度", "三角"],
+    "测高": ["测高", "仰角", "高度", "测量", "塔"],
+    "待定系数": ["表达式", "经过", "待定系数", "顶点", "对称轴"],
 }
 
 
@@ -269,13 +280,58 @@ def extract_examples(text, maxn=2):
 
 def pick_questions(bank, book_key, chapter_title, sec_title, used, need_choice=1, need_fill=2):
     toks = tokens(sec_title)
-    pool = [q for q in bank if q.get("book") == book_key and q.get("chapter") == chapter_title]
-    if not pool:
-        # TOC and bank chapter titles may differ slightly, e.g. 第五章 图形的轴对称 vs 第五章 轴对称
-        prefix = chapter_title.split("章")[0] + "章" if "章" in chapter_title else chapter_title
-        pool = [q for q in bank if q.get("book") == book_key and q.get("chapter", "").startswith(prefix)]
+    exact = [q for q in bank if q.get("book") == book_key and q.get("chapter") == chapter_title]
+    # TOC and bank chapter numbers/names can differ (9a TOC 第三章 图形的相似 vs bank 第四章 图形的相似;
+    # 9a TOC 第六章 概率 vs bank 第三章 概率). Match by distinctive title keywords, not just chapter number,
+    # so we never pull an unrelated chapter that happens to share the same number.
+    def _rest(t):
+        r = re.sub(r"^第[一二三四五六七八九十]+章\s*", "", t or "")
+        r = r.replace("图形的", "").replace("及其应用", "").replace("的", "")
+        parts = [p for p in re.split(r"[与和、（）()]", r) if len(p) >= 2]
+        return r, parts
+    _, keys = _rest(chapter_title)
+    prefix_pool = []
+    if keys:
+        for q in bank:
+            if q.get("book") != book_key:
+                continue
+            qr, _ = _rest(q.get("chapter", ""))
+            if any(k in qr for k in keys):
+                prefix_pool.append(q)
+    pool = list(exact)
+    seen_ids = set(q["id"] for q in pool)
+    for q in prefix_pool:
+        if q["id"] not in seen_ids:
+            pool.append(q); seen_ids.add(q["id"])
     if not pool:
         pool = [q for q in bank if q.get("book") == book_key]
+    # small chapter (e.g. 8b 第一章 三角形的证明 only 3 bank items): borrow related chapters
+    if len(pool) < 10:
+        if "三角形" in chapter_title or any("三角形" in x for x in (sec_title,)):
+            for q in bank:
+                if q.get("book") in ("7b", "8a") and ("三角形" in q.get("chapter", "") or "勾股" in q.get("chapter", "")):
+                    if q["id"] not in seen_ids:
+                        pool.append(q); seen_ids.add(q["id"])
+        if "平移" in chapter_title or "旋转" in chapter_title:
+            for q in bank:
+                if q.get("book") in ("8a", "7b") and ("坐标" in q.get("chapter", "") or "轴对称" in q.get("chapter", "")):
+                    if q["id"] not in seen_ids:
+                        pool.append(q); seen_ids.add(q["id"])
+        # topic aliases: TOC chapter numbers/names differ from the bank (9a 相似=bank 图形的相似;
+        # 概率; 二次函数; 投影与视图). Borrow chapters whose title/topic shares the topic keyword.
+        aliases = []
+        for kw in ("相似", "概率", "投影", "视图"):
+            if kw in chapter_title: aliases.append(kw)
+        if "二次函数" in chapter_title or "一元二次方程" in chapter_title:
+            aliases += ["二次函数", "一元二次方程", "一次函数", "反比例函数"]
+        if "特殊平行四边形" in chapter_title:
+            aliases += ["平行四边形", "菱形", "矩形", "正方形"]
+        if aliases:
+            for q in bank:
+                blob = q.get("chapter", "") + "|" + q.get("topic", "")
+                if any(k in blob for k in aliases):
+                    if q["id"] not in seen_ids:
+                        pool.append(q); seen_ids.add(q["id"])
 
     small = len(pool) <= 8
     local = set()
@@ -324,6 +380,12 @@ def pick_questions(bank, book_key, chapter_title, sec_title, used, need_choice=1
             cand = [q for q in pool if q.get("type") == typ and q.get("id") not in local and (small or q.get("id") not in used)]
         if not cand:
             cand = [q for q in pool if q.get("type") == typ and ok(q, typ) and q.get("id") not in local]
+        if not cand and typ == "choice":
+            cand = [q for q in bank if q.get("book") == book_key and q.get("type") == "choice"
+                    and q.get("id") not in local and (small or q.get("id") not in used) and ok(q, typ)]
+            if not cand:
+                cand = [q for q in bank if q.get("book") == book_key and q.get("type") == "choice"
+                        and q.get("id") not in local and ok(q, typ)]
         scored = [q for q in cand if score(q) > 0]
         if scored:
             cand = scored
@@ -356,7 +418,7 @@ def fill_to_example(q):
 
 
 def make_storyboard(book, chapter, sec, bank, used, kb):
-    sec_title = sec["title"]
+    sec_title = sec["title"].replace("…", "").replace("*", "").strip()
     text = sec.get("text", "")
     sid = sec["id"]; seq = sec["seq"]
     pts = extract_points(text, 3, kb.get((book["key"], chapter["title"]), ""), sec_title)
