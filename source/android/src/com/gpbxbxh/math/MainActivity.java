@@ -22,6 +22,7 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashSet;
@@ -67,6 +68,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (RootGuard.enforce(this)) return;
+        cleanOldVideoCache();
         Net.appCtx = getApplicationContext();
         updateStreak();
         LinearLayout root = new LinearLayout(this);
@@ -103,6 +105,27 @@ public class MainActivity extends Activity {
         Updater.onResume(this);
         updateStreak();
         refreshHome();
+    }
+
+    /** v1.0: old cached lesson videos (removed owl mascot / old bitrate) are cleared once. */
+    private void cleanOldVideoCache() {
+        try {
+            SharedPreferences sp = prefs();
+            if ("1.0".equals(sp.getString("cache_ver", ""))) return;
+            File d = new File(getFilesDir(), "videos");
+            if (d.exists()) deleteTree(d);
+            sp.edit().putString("cache_ver", "1.0").apply();
+        } catch (Exception ignored) {}
+    }
+
+    private static void deleteTree(File f) {
+        try {
+            if (f.isDirectory()) {
+                File[] fs = f.listFiles();
+                if (fs != null) for (File c : fs) deleteTree(c);
+            }
+            f.delete();
+        } catch (Exception ignored) {}
     }
 
     private SharedPreferences prefs() {
