@@ -14,6 +14,12 @@
     ];
     function isLocal(u){ return u && !/^(https?:|data:|blob:|\/\/|#)/i.test(u); }
     function chain(u){ var rel = u.replace(/^\.?\//, ''); var out = []; for (var i=0;i<MIRRORS.length;i++) out.push(MIRRORS[i] + rel); out.push(u); return out; }
+    function urlsFor(el, def){
+      // If element has data-mirror="repo/relative/path", try mirrors of that path first, then the origin URL.
+      var rel = el.getAttribute('data-mirror');
+      if (rel) { var c = chain(rel); c.pop(); c.push(el.getAttribute('src') || def || ''); return c; }
+      return chain(el.getAttribute('src') || def || '');
+    }
     var imgs = document.querySelectorAll('img[src]');
     for (var i=0;i<imgs.length;i++){
       var im = imgs[i], s = im.getAttribute('src');
@@ -36,8 +42,10 @@
         var sources = vid.querySelectorAll('source[src]');
         for (var k=0;k<sources.length;k++){
           (function(srcEl){
-            var s = srcEl.getAttribute('src'); if (!isLocal(s)) return;
-            var urls = chain(s), idx = 0;
+            var s = srcEl.getAttribute('src');
+            var dmem = srcEl.getAttribute('data-mirror');
+            if (!isLocal(s) && !dmem) return;
+            var urls = dmem ? (function(){ var c = chain(dmem); c.pop(); c.push(s); return c; })() : chain(s), idx = 0;
             function next(){ idx++; if (idx < urls.length){ srcEl.src = urls[idx]; vid.load(); } }
             function arm(){ var t = setTimeout(function(){ if (vid.readyState < 1) next(); }, 7000); srcEl.onerror = function(){ clearTimeout(t); next(); }; }
             srcEl.src = urls[0]; arm(); vid.load();
