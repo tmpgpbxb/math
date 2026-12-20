@@ -85,6 +85,12 @@ HINTS = {
     "圆": ["圆", "半径", "弧", "圆周角", "圆心角", "切线", "垂径", "弦"],
     "统计": ["统计", "样本", "调查", "扇形", "频数", "频率"],
     "证明": ["证明", "命题", "定理", "反例"], "勾股": ["勾股", "直角", "斜边", "平方"],
+    "除法": ["除法", "÷", "除以", "商"], "幂": ["幂", "底数", "指数", "乘方"],
+    "公式": ["平方差", "完全平方", "公式"], "测量": ["测量", "距离", "全等"],
+    "表格": ["表格", "自变量", "因变量"], "关系式": ["关系式", "y=", "自变量", "因变量"],
+    "图象": ["图象", "图像", "自变量", "因变量"], "全等三角形": ["全等", "SSS", "SAS", "ASA", "AAS", "HL"],
+    "三角形全等": ["全等", "SSS", "SAS", "ASA", "AAS", "HL"], "轴对称图形": ["轴对称", "对称轴", "等腰", "等边"],
+    "频率": ["频率", "稳定", "估计"], "可能性": ["可能", "不可能", "必然"],
 }
 
 
@@ -124,6 +130,10 @@ def good_sentence(s):
     if re.search(r"图\s*\d", s):
         return None
     if s.startswith("例"):
+        return None
+    if re.match(r"^\d+\s+[\u4e00-\u9fff]", s):
+        return None
+    if s.startswith("（提示") or s.startswith("(提示"):
         return None
     zh = sum(1 for ch in s if "\u4e00" <= ch <= "\u9fff")
     if zh < len(s) * 0.45:
@@ -260,6 +270,12 @@ def extract_examples(text, maxn=2):
 def pick_questions(bank, book_key, chapter_title, sec_title, used, need_choice=1, need_fill=2):
     toks = tokens(sec_title)
     pool = [q for q in bank if q.get("book") == book_key and q.get("chapter") == chapter_title]
+    if not pool:
+        # TOC and bank chapter titles may differ slightly, e.g. 第五章 图形的轴对称 vs 第五章 轴对称
+        prefix = chapter_title.split("章")[0] + "章" if "章" in chapter_title else chapter_title
+        pool = [q for q in bank if q.get("book") == book_key and q.get("chapter", "").startswith(prefix)]
+    if not pool:
+        pool = [q for q in bank if q.get("book") == book_key]
 
     small = len(pool) <= 8
     local = set()
@@ -306,6 +322,8 @@ def pick_questions(bank, book_key, chapter_title, sec_title, used, need_choice=1
         cand = [q for q in pool if q.get("type") == typ and q.get("id") not in local and (small or q.get("id") not in used) and ok(q, typ)]
         if not cand:
             cand = [q for q in pool if q.get("type") == typ and q.get("id") not in local and (small or q.get("id") not in used)]
+        if not cand:
+            cand = [q for q in pool if q.get("type") == typ and ok(q, typ) and q.get("id") not in local]
         scored = [q for q in cand if score(q) > 0]
         if scored:
             cand = scored
@@ -398,10 +416,14 @@ def make_storyboard(book, chapter, sec, bank, used, kb):
         if q.get("q", "") in stems:
             continue
         items.append({"q": q.get("q", ""), "a": q.get("answerText", "")})
-    if not items and choices:
-        for q in choices:
+    if not items:
+        for q in extra_choices + choices:
             if q.get("q", "") in stems:
                 continue
+            items.append({"q": q.get("q", ""), "a": q.get("answerText", "")})
+            break
+    if not items:
+        for q in extra_choices + choices:
             items.append({"q": q.get("q", ""), "a": q.get("answerText", "")})
             break
     if items:
