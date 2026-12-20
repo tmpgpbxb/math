@@ -267,7 +267,7 @@ public class VariantActivity extends Activity {
         revealed = true;
         stateTxt.setTextColor(ok ? 0xFF2E7D32 : Ui.ERROR);
         stateTxt.setText(ok ? "✓ 回答正确！" : "答案：" + curQ.answer);
-        explainTxt.setText(curQ.explain);
+        explainTxt.setText(withKeywords(curQ.explain, curQ.keywords));
         explainTxt.setVisibility(View.VISIBLE);
         try { android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE); if (im != null && input != null) im.hideSoftInputFromWindow(input.getWindowToken(), 0); } catch (Exception ignored) {}
     }
@@ -277,7 +277,15 @@ public class VariantActivity extends Activity {
         revealed = true;
         stateTxt.setTextColor(Ui.ON_SURFACE);
         stateTxt.setText("答案：" + curQ.answer);
-        explainTxt.setText(curQ.explain);
+        explainTxt.setText(withKeywords(curQ.explain, curQ.keywords));
         explainTxt.setVisibility(View.VISIBLE);
+    }
+
+    private static String withKeywords(String explain, String[] kws) {
+        if (kws == null || kws.length == 0) return explain;
+        StringBuilder sb = new StringBuilder(explain == null ? "" : explain);
+        sb.append("\n关键词：");
+        for (int i = 0; i < kws.length; i++) { if (i > 0) sb.append(" / "); sb.append(kws[i]); }
+        return sb.toString();
     }
 }
