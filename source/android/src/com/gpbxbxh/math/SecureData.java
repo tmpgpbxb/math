@@ -10,6 +10,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.security.MessageDigest;
+import java.util.Arrays;
 import java.util.zip.GZIPInputStream;
 
 import javax.crypto.Cipher;
@@ -20,7 +21,7 @@ import javax.crypto.spec.SecretKeySpec;
  * Loads the encrypted question resources bundled in assets/secure/*.enc.
  *
  * Protection model:
- *  - AES-256-GCM with a random key that is NOT part of the open-source repository
+ *  - v2 (1.1): per-file random DEK + AES-256-GCM, DEK wrapped by a rotated master key, AAD binds pack name;
  *    (it lives with the release signing material and is injected at release build time).
  *  - Additionally the running APK's signing certificate must match the official release
  *    certificate fingerprint; debug / self-signed / forked builds are rejected even if
@@ -30,6 +31,7 @@ import javax.crypto.spec.SecretKeySpec;
 final class SecureData {
     private static final String CERT_SHA256 = "32c31a2467c85d3ff48ca0f38e3d492089e6640b98d5ea8eef15e3d9fb66b852";
     private static final byte[] MAGIC = "GPBXSEC1".getBytes();
+    private static final byte[] MAGIC2 = "GPBXSEC2".getBytes();
     private static final int NONCE = 12;
 
     private SecureData() {}
@@ -50,7 +52,25 @@ final class SecureData {
             throw new SecurityException("缺少发布密钥（native），无法解密资源");
         }
         if (key == null || key.length != 32) throw new SecurityException("缺少发布密钥，无法解密资源");
-        if (enc.length < MAGIC.length + NONCE + 16) throw new SecurityException("资源文件损坏");
+        // v2 envelope: random DEK + master-key wrap, AAD binds pack name; master key is rotated per release.
+        if (enc.length >= MAGIC2.length + NONCE * 2 + 48 + 16 && startsWith(enc, MAGIC2)) {
+            int o = MAGIC2.length;
+            byte[] pn = Arrays.copyOfRange(enc, o, o + NONCE); o += NONCE;
+            byte[] wn = Arrays.copyOfRange(enc, o, o + NONCE); o += NONCE;
+            byte[] wrapped = Arrays.copyOfRange(enc, o, o + 48); o += 48;
+            byte[] ct = Arrays.copyOfRange(enc, o, enc.length);
+            Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+            c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, wn));
+            c.updateAAD(("gpbxb:v2:key:" + name).getBytes("UTF-8"));
+            byte[] dek = c.doFinal(wrapped);
+            c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(dek, "AES"), new GCMParameterSpec(128, pn));
+            c.updateAAD(("gpbxb:v2:data:" + name).getBytes("UTF-8"));
+            byte[] plain = c.doFinal(ct);
+            Arrays.fill(dek, (byte) 0);
+            return new String(maybeGunzip(plain), "UTF-8");
+        }
+        // legacy v1 packs (kept only for compatibility with older resource files)
+        if (enc.length < MAGIC.length + NONCE + 16 || !startsWith(enc, MAGIC)) throw new SecurityException("资源文件损坏");
         for (int i = 0; i < MAGIC.length; i++) {
             if (enc[i] != MAGIC[i]) throw new SecurityException("资源文件格式错误");
         }
@@ -119,6 +139,12 @@ final class SecureData {
         } catch (Exception ignored) {
         }
         return null;
+    }
+
+    private static boolean startsWith(byte[] a, byte[] prefix) {
+        if (a == null || a.length < prefix.length) return false;
+        for (int i = 0; i < prefix.length; i++) if (a[i] != prefix[i]) return false;
+        return true;
     }
 
     private static byte[] readAsset(Context ctx, String path) throws Exception {
