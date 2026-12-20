@@ -1,18 +1,18 @@
 package com.gpbxbxh.math;
 
 /**
- * Release-only decryption key, moved out of Java bytecode into a native library.
- * libgpbxbnative.so is built at release time from the private signing/secure.key
- * (obfuscated array; not stored in plaintext in the APK). The open-source repo only
- * ships the native template and cannot reproduce a decryptable library.
+ * Native client-attestation secret (v1.2). This is NOT the data master key: the master key only
+ * lives in the key server (Cloudflare Worker behind the Netlify relay) and is fetched at runtime
+ * with a cert + APK-hash + HMAC proof. The secret is split into two random arrays in native and
+ * gated by the official cert hash + anti-debug check. The open-source repo cannot reproduce it.
  */
 final class NativeKey {
     static {
         System.loadLibrary("gpbxbnative");
     }
 
-    /** Returns the 32-byte key only when the caller's cert hash is official and no hook/debugger is detected. */
-    static native byte[] getKey(String certSha256);
+    /** Returns the 32-byte attestation secret only for the official cert and a clean runtime. */
+    static native byte[] getAuthSecret(String certSha256);
 
     private NativeKey() {}
 }
