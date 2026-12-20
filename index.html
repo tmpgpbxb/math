@@ -93,8 +93,8 @@
   <div class="card"><b>data/secure/exams.enc</b><span><b>1116 套考试模拟卷</b>：31 省 × 基础/提高/压轴 × 12 套，App 内作答按答案关键词给分</span><a href="apk/gpbxb-math.apk">下载官方 APK</a></div>
   <div class="card"><b>加密说明</b><span>开源仓库不含明文题库与密钥；自编译版本无密钥，无法解开官方资源（纯客户端密钥非离线绝对防护，彻底防扒需服务端判分）</span><a href="https://github.com/tmpgpbxb/math">查看源码</a></div>
 
-  <h2>课时视频与 PPT（1.1：7 上 19 + 7 下 20 + 8 上 24 + 8 下 21 + 9 上 21 课时已上线）</h2>
-  <div class="card"><b>data/lessons.json</b><span>7 上 19 + 7 下 20 + 8 上 24 + 8 下 21 + 9 上 21 个课时已上线（一个课时一个视频：例题 + 课后练习 + 互动题；含章节、互动题时间点、PPT 地址）；9 下 20 分批更新；另有 6 个精选课时 + 6 节全书复习课 + 4 个旧版短视频，共 121 个视频</span><a href="data/lessons.json">查看</a></div>
+  <h2>课时视频与 PPT（1.1：7 上 19 + 7 下 20 + 8 上 24 + 8 下 21 + 9 上 21 + 9 下 20，教材 125 节全部上线）</h2>
+  <div class="card"><b>data/lessons.json</b><span>7 上 19 + 7 下 20 + 8 上 24 + 8 下 21 + 9 上 21 + 9 下 20 个课时（教材 125 节）已全部上线（一个课时一个视频：例题 + 课后练习 + 互动题；含章节、互动题时间点、PPT 地址）；125 节全部上线；另有 6 个精选课时 + 6 节全书复习课 + 4 个旧版短视频，共 141 个视频</span><a href="data/lessons.json">查看</a></div>
   <div class="card"><b>videos/lesson-*.mp4</b><span>课时视频：TTS 讲解 + 演示动画 + 幻灯片切换动画（960×540，约 1.5–2 分钟/课时）</span><a href="videos/lesson-9a-quadratic.mp4">看示例</a></div>
   <div class="card"><b>pptx/lesson-*.pptx</b><span>对应视频的 PPT 课件（可下载/编辑，含切换动画与讲解备注）</span><a href="pptx/lesson-9a-quadratic.pptx">下载示例</a></div>
 
@@ -113,15 +113,15 @@
   <div class="card"><b>data/bookchapters/7a.json … 9b.json</b><span>按章切分的课本原文</span><a href="data/bookchapters/7a.json">查看</a></div>
 
   <h2>1.1 更新日志（紧急版本）</h2>
-  <div class="card"><b>版本 1.1 加固版（versionCode 21 · 紧急更新）</b><span>题库 500 万（10,500 精选 + 4,989,500 同类型生成）、考试卷 186→1116、GPBXSEC2 信封加密 + 主密钥轮换、全站媒体镜像、宣传片 60fps 高码率重做、8 上 24 + 8 下 21 + 9 上 21 课时上线、君兰→珺烂。</span></div>
-  <div class="card"><b>课时视频</b><span>按教材每一节一个课时（知识讲解 → 例题 → 互动 → 课后练习 → 小结 + PPT）；7 上 19 + 7 下 20 + 8 上 24 + 8 下 21 + 9 上 21 个课时已上线；另有 6 精选 + 6 全书复习 + 4 旧版，共 121 个视频；9 下后续批次。</span></div>
+  <div class="card"><b>版本 1.1 加固版（versionCode 21 · 紧急更新）</b><span>题库 500 万（10,500 精选 + 4,989,500 同类型生成）、考试卷 186→1116、GPBXSEC2 信封加密 + 主密钥轮换、全站媒体镜像、宣传片 60fps 高码率重做、8 上 24 + 8 下 21 + 9 上 21 + 9 下 20 课时上线（125 节全覆盖）、君兰→珺烂。</span></div>
+  <div class="card"><b>课时视频</b><span>按教材每一节一个课时（知识讲解 → 例题 → 互动 → 课后练习 → 小结 + PPT）；7 上 19 + 7 下 20 + 8 上 24 + 8 下 21 + 9 上 21 + 9 下 20 个课时（教材 125 节）已全部上线；另有 6 精选 + 6 全书复习 + 4 旧版，共 141 个视频；9 下后续批次。</span></div>
   <div class="card"><b>界面与图标</b><span>Material 3 界面；视频/PPT 吉祥物统一为透明通道 G 图标；旧版猫头鹰与旧缓存已清除。</span></div>
   <div class="card"><b>安全与加固</b><span>题库/考试/同类型题/视频互动题禁止截图；Root 设备整机不可用；调试/注入环境拦截；R8 深度混淆 + 重打包 + 自定义字典；native 密钥拆分随机数组 + 官方证书哈希 + 反调试门禁；资源升级为 GPBXSEC2 信封加密（随机 DEK + 主密钥包裹 + AAD 绑定 + 主密钥轮换）。</span></div>
   <div class="card"><b>宣传片与镜像</b><span>宣传片 60fps High 码率重做（约 4–4.5Mbps）；数学/补习班/招生/绿化带站点照片、视频、CSS 背景均优先走镜像（jsDelivr→Fastly→Gcore→raw），失败才回退原地址。</span></div>
   <div class="card"><b>源码与边界</b><span>仓库补全启动图标与 logo，可直接构建；自建加强非商业加壳，纯客户端密钥可被逆向，彻底防扒需服务端判分。</span></div>
 
   <h2>相关站点</h2>
-  <div class="card"><b>GitHub Release</b><span>v1.1 加固版（紧急更新）· 500 万题库 / 1116 套卷 / GPBXSEC2 信封加密 / 媒体镜像 / 8 上 24 + 8 下 21 + 9 上 21 课时 / 宣传片 60fps 高码率</span><a href="https://github.com/tmpgpbxb/math/releases/latest">打开</a></div>
+  <div class="card"><b>GitHub Release</b><span>v1.1 加固版（紧急更新）· 500 万题库 / 1116 套卷 / GPBXSEC2 信封加密 / 媒体镜像 / 8 上 24 + 8 下 21 + 9 上 21 + 9 下 20 课时（125 节全覆盖）/ 宣传片 60fps 高码率</span><a href="https://github.com/tmpgpbxb/math/releases/latest">打开</a></div>
   <div class="card"><b>网页版</b><span>无需安装（画板 / 视频 / 课本 / 知识）；题库与习题答案已加密，仅官方 App 可解密</span><a href="web/">打开</a></div>
   <div class="card"><b>狗屁补习班官网</b><span>tmpgpbxb.github.io/gpbxb</span><a href="https://tmpgpbxb.github.io/gpbxb/">访问</a></div>
   <div class="card"><b>招生网站</b><span>tmpgpbxb.github.io/zhaosheng</span><a href="https://tmpgpbxb.github.io/zhaosheng/">访问</a></div>
