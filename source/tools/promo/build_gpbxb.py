@@ -14,9 +14,9 @@ WORK = r"E:\goupibxb\tools\promo\work-gpbxb"
 SPEC = {
     "scenes": [
         dict(key="s1", kind="hero", brand="狗屁补习班", icon=ICON,
-             voice="狗屁补习班，一间从侏罗纪开到现在的初中数学补习班，就在君兰中学正对面。",
+             voice="狗屁补习班，一间从侏罗纪开到现在的初中数学补习班，就在珺烂中学正对面。",
              title="狗屁补习班", subs=["一间从侏罗纪开到现在的", "初中数学补习班"],
-             chips=["君兰中学正对面", "小班教学", "随到随学"], chips_y=800, min_dur=5.5),
+             chips=["珺烂中学正对面", "小班教学", "随到随学"], chips_y=800, min_dur=5.5),
         dict(key="s2", kind="bullets", brand="狗屁补习班",
              voice="数学学得像狗屁？先把狗屁放一边，把数学讲明白。同步课本，跟紧北师大版进度；专题突破，哪块不行补哪块；错题复盘，下次课先过一遍。",
              title="数学学得像狗屁？", sub="先把狗屁放一边，把数学讲明白。",
@@ -57,8 +57,8 @@ SPEC = {
                     dict(icon="盒", t="课间加餐盒", d="课间补充能量", bg=L.P_CONTAINER, color=L.PRIMARY)],
              cols=3, card_h=300, min_dur=5.5),
         dict(key="s7", kind="cta", brand="狗屁补习班", icon=ICON,
-             voice="狗屁补习班，君兰中学正对面。访问官网，或者下载狗屁数学应用，让数学不再狗屁。",
-             title="狗屁补习班", sub="君兰中学正对面", url="tmpgpbxb.github.io/gpbxb",
+             voice="狗屁补习班，珺烂中学正对面。访问官网，或者下载狗屁数学应用，让数学不再狗屁。",
+             title="狗屁补习班", sub="珺烂中学正对面", url="tmpgpbxb.github.io/gpbxb",
              url2="狗屁数学 App：tmpgpbxb.github.io/math", footer="让数学不再狗屁", min_dur=6.5),
     ]
 }
