@@ -25,6 +25,14 @@
 
 **不公开**：签名 keystore、`AUTH_SECRET`、`MASTER_KEY`、完整题库/考试/习题/答案明文、官方 141 个视频的源文件（成品在站点）。
 
+## 1.3：UI 折叠 + 全屏播放器 + 16KB 对齐（2026-12）
+
+- `MainActivity.java`：新增内部类 `UnitAccordion`，首页学习路径与视频页共用；按 `lessons.json` 的 `units` 生成单元折叠标签（完成度 `done/total`、chevron 旋转、单开、记忆 `open_home_unit` / `open_video_unit`）；展开时按需构建紧凑课时行；移除了首页 141 节点长路径与视频页横向分类 chips 长列表。
+- `VideoActivity.java`：全屏状态机 `setFullscreen/applyImmersive`；横屏隐藏系统栏与普通 UI，`stage` 满屏、`VideoView` 按 16:9 居中适配；新增 `fsPanel` 底部控制条、`fsSeek/fsPlay/fsTime/fsSpeed`；返回键先退全屏；`showQuiz` 等自动退全屏；进入全屏前隐藏顶部重复标题/章节胶囊。
+- `build_apk.ps1`：clang 增加 `-Wl,-z,max-page-size=16384`，native `.so` 支持 16KB page。
+- 测试：Android 37 x86_64（16KB）模拟器实测折叠/全屏/退出/16KB 无兼容提示；真机未测。
+- 1.3 未新增防护；1.2 的 `AUTH_SECRET` 可被逆向并在线取主密钥的边界不变。
+
 ## 1.2 服务器密钥与客户端签名认证
 
 ```
