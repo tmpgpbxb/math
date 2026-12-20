@@ -1,14 +1,14 @@
 {
-  "versionCode": 22,
-  "versionName": "1.2 加固版",
+  "versionCode": 23,
+  "versionName": "1.3 加固版",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
   "size": 1572442,
-  "sha256": "1d641774efb87005ca74ee143f859201811e8e65d4316c5d64c2a77c9ad978bf",
+  "sha256": "2cf8a4792f0c4dabd4838f4b41b4935e72679fc5d9de3ea3972f49b50c2fd820",
   "hardened": true,
   "questionTotal": 5000000,
   "curated": 10500,
   "variants": 4989500,
   "examPapers": 1116,
-  "notes": "1.2 加固版（versionCode 22，强制更新）更新日志：\\n• 客户端签名认证 + 服务器密钥：数据主密钥不再进 APK，只存在密钥服务器（Cloudflare Worker + KV 防重放，国内入口 gpbxb-keys.netlify.app）；App 提交证书 SHA-256 + APK SHA-256 + 时间戳 + nonce + 原生 HMAC，服务器校验通过后下发用 AUTH_SECRET 派生密钥包裹的主密钥；Keystore 设备绑定缓存 30 天，首次需联网；全部资源用新主密钥重新加密，移除 v1 旧格式兼容；\\n• 500 万题库去重：填充题型改为 a×b+a / a×b−a / a×(b+1) / a×b+a×c 等非交换形式，消除 1.1 的交换律重复；做题解析新增关键词展示；仍为 10,500 精选 + 4,989,500 模板生成；\\n• 保留 1116 套考试卷、教材 125 节 141 个课时视频 + PPT、6 精选 + 6 复习 + 4 旧版；\\n• 宣传片随 1.2 Release 重新上传（v1.2 链接），历史 Release（含 1.1）已全部删除，只保留 1.2；\\n• 说明：AUTH_SECRET 仍在 native 中可被逆向模拟客户端，服务器密钥防的是离线解包提取主密钥，彻底防扒仍需服务端判分；宣传片 >40MB 无法进 jsDelivr，仅 Release 直链 + 镜像回退；\\n• 加固：R8 紧 keep + 重打包 + 字典 + 去元数据 + 官方证书门禁 + Root/Frida/调试检测 + 做题禁止截图。"
+  "notes": "1.3 加固版（versionCode 23，强制更新）更新日志：\n• UI：首页学习路径 / 视频页改为按教材单元折叠标签（单元 1–8，显示已完成/课时数，一次只展开一个，紧凑课时行，记忆展开状态）；\n• 全屏播放器重做：横屏沉浸式、16:9 居中不拉伸、底部半透明控制条（进度/暂停/±10s/时间/倍速/退出全屏），返回键先退全屏，互动题自动退全屏；\n• 16KB page 对齐 native .so，Android 15+/16KB 设备不再提示兼容模式；\n• 保留 1.2：客户端签名认证 + 服务器密钥、500 万题库去重 + 关键词、141 视频/125 节/1116 套卷；\n• 边界：1.3 未新增防护；1.2 的 AUTH_SECRET 仍可从 native 还原并在线取主密钥；\n• 旧 Release 全部删除，只保留 1.3。"
 }
