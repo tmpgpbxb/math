@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 考试模拟：31 省 × 3 难度 × 2 套 = 186 套卷。
+ * 考试模拟：31 省 × 3 难度 × 12 套 = 1116 套卷。
  * 只给题目；作答后按答案关键词给分（支持输入关键词或语音说出关键词）。
  */
 public class ExamActivity extends Activity {
@@ -108,7 +108,7 @@ public class ExamActivity extends Activity {
     private void loadData() {
         root.removeAllViews();
         root.addView(bar("考试模拟", new Runnable() { public void run() { finish(); } }));
-        TextView loading = Ui.text(this, "正在加载 10000+ 题库与 186 套试卷…", 14, Ui.ON_SURFACE_VARIANT, false);
+        TextView loading = Ui.text(this, "正在加载 500 万题库与 1116 套试卷…", 14, Ui.ON_SURFACE_VARIANT, false);
         loading.setPadding(Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 16));
         root.addView(loading);
         new Thread(new Runnable() {
@@ -250,7 +250,7 @@ public class ExamActivity extends Activity {
         c.setOrientation(LinearLayout.VERTICAL);
         c.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 28));
 
-        TextView intro = Ui.text(this, "31 省 × 3 难度 × 2 套 = 186 套模拟卷。难度按各省备考难度系数与「基础 / 提高 / 压轴」分层组卷（系数为备考参考，非官方数据）。\n只给题目，交卷后统一显示答案与解析；开考时可选择保存或不保存进度，保存后退出也能继续作答。", 13, Ui.ON_SURFACE_VARIANT, false);
+        TextView intro = Ui.text(this, "31 省 × 3 难度 × 12 套 = 1116 套模拟卷（题目来自 10,500 精选库；同类型题另见题库「同类型题 · 500 万」）。难度按各省备考难度系数与「基础 / 提高 / 压轴」分层组卷（系数为备考参考，非官方数据）。\n只给题目，交卷后统一显示答案与解析；开考时可选择保存或不保存进度，保存后退出也能继续作答。", 13, Ui.ON_SURFACE_VARIANT, false);
         intro.setLineSpacing(Ui.dp(this, 2), 1.05f);
         c.addView(intro);
         TextView helpLink = Ui.text(this, "查看做题格式 & 给分说明（分数 / 多解 / 分类讨论 / 语音）→", 13, Ui.PRIMARY, true);
