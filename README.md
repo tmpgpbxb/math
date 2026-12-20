@@ -1,6 +1,22 @@
-## 1.1 更新日志（紧急版本 · 2026-12）
+## 1.2 更新日志（强制版本 · 2026-12）
 
-**版本：1.1 加固版（versionCode 21）**。线上 `emergency.json` 已指向 1.1，旧版本联网会被强制升级；历史 Release 只保留最新一个。
+**版本：1.2 加固版（versionCode 22）**。线上 `emergency.json` 已指向 1.2，旧版本联网会被强制升级；**历史 Release（含 1.1）已全部删除，只保留 v1.2**。
+
+- **客户端签名认证 + 服务器密钥**：数据主密钥（`MASTER_KEY`）只保存在密钥服务器 Secret 中，**不再进入 APK**。服务器为 Cloudflare Worker（`tools/keyserver/worker.mjs`，KV 防重放），国内入口 `https://gpbxb-keys.netlify.app`（Netlify 反向代理到 Worker，`*.workers.dev` 在大陆被 DNS 污染/SNI 阻断）。App 提交 **官方证书 SHA-256 + APK 文件 SHA-256 + 时间戳 + 一次性 nonce + 原生 HMAC（AUTH_SECRET）**；服务器校验证书/APK 白名单、时间窗（±120s）、nonce 未复用、HMAC 后，用 HKDF(AUTH_SECRET, nonce) 派生密钥包裹主密钥下发（AES-256-GCM，AAD 绑定全部字段）；错误证书/APK/证明返回 403，重放返回 409。
+- **运行时取密钥与缓存**：`KeyProtocol.java`（纯 Java 协议/加解密，JVM 可测）+ `KeyClient.java`（APK 哈希、原生 AUTH_SECRET、Keystore 设备绑定缓存 30 天、服务器不可达回退缓存、首次需联网）；`SecureData` 只接受 GPBXSEC2，**移除 v1 旧格式兼容**；全部资源（problems/exams/exercises/answers/templates）用新服务器主密钥重新加密。APK 内已核查不含主密钥/旧密钥/ AUTH_SECRET 明文或原始字节。
+- **500 万题库去重 + 关键词**：填充题型改为 `a×b+a`、`a×b−a`、`a×(b+1)`、`a×b+a×c` 等非交换形式，去掉 1.1 中 `a+b`/`a×b` 交换律重复；仍为 **10,500 精选 + 4,989,500 模板生成 = 5,000,000**（40 题型，120 样本 Java/Python 校验通过）；做题解析新增「关键词」展示（`Q.keywords` 不再为空）。考试卷 1116 套仍来自 10,500 精选库。
+- **课时与内容保留**：教材 125 节全部上线（7 上 19 + 7 下 20 + 8 上 24 + 8 下 21 + 9 上 21 + 9 下 20）；自动 125 + 6 精选 + 6 全书复习 + 4 旧版 = **141 个视频**，每节含知识讲解/例题/互动题/课后练习/小结 + PPT。
+- **宣传片**：60fps High 码率版（数学篇 95.5s / 补习班篇 79.5s）随 v1.2 Release 重新上传，页面全部改为 v1.2 链接。因 46–49MB 超过 jsDelivr/仓库 API 限制，宣传片只能 Release 直链，CDN 镜像不可用（已如实说明）。
+- **边界（如实）**：`AUTH_SECRET` 仍在 native（拆分数组 + 证书门禁 + 反调试）中，逆向后可模拟客户端**在线**取密钥；服务器密钥解决的是「只解包 APK 离线提取主密钥」，不能防「逆向 native 后在线请求」；Root/Frida/改包仍可绕过检测（DenyList、隐藏、Frida）；native 可被逆向。彻底防扒仍需服务端判分或商业加固。宣传片/大文件不镜像；`workers.dev` 不可达是网络环境限制，不是服务器逻辑问题。
+- **保留**：Root 强制禁止、调试/注入拦截、做题禁止截图（题库/考试/同类型题/视频互动题）、R8 紧 keep + 重打包 + 字典 + 去元数据、Material 3、透明 G 图标、交卷后看答案、考试进度续做。
+
+## 历史版本：1.1（已下线，仅存档）
+
+> 1.1 的 Release 与下载已删除；1.1 资源使用已废弃的旧主密钥，无法与 1.2 互通。
+
+### 1.1 原更新日志（存档）
+
+1.1 加固版（versionCode 21）曾为紧急更新；现已由 1.2 取代并删除 Release。
 
 - **题库 → 5,000,000 道**：10,500 道精选 + 4,989,500 道**同类型生成题**（`tools/variants/gen_variants.py` 定义 40 个模板题型；App 内「同类型题 · 500 万」按参数范围本地生成，可换题 / 对答案 / 看解析 / 返回题型）。5M = 40 个题型参数笛卡尔积之和（4,989,500）+ 精选 10,500，**不是** 500 万条独立录入的题；模板存于加密资源 `templates.enc`，App 用 `VariantBank.java` 与 Python 工具同一套有理数表达式求值（120 个样本逐字对拍）。
 - **考试卷 186 → 1116 套**：31 省 × 3 难度 × 12 套；题目全部来自 10,500 精选库（qid 可在交卷后回查答案与解析）；每套 10 选择 + 10 填空/简答。
@@ -19,7 +35,7 @@
 - 官网 / 下载：<https://tmpgpbxb.github.io/math/>
 - 网页版：<https://tmpgpbxb.github.io/math/web/>
 - 官方 APK：<https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk>
-- GitHub Release（v1.1 加固版 · 紧急更新）：<https://github.com/tmpgpbxb/math/releases/latest>
+- GitHub Release（v1.2 加固版 · 强制更新）：<https://github.com/tmpgpbxb/math/releases/latest>
 - 狗屁补习班：<https://tmpgpbxb.github.io/gpbxb/>
 - 招生站：<https://tmpgpbxb.github.io/zhaosheng/>
 
@@ -42,12 +58,12 @@
   - Root 强制禁止：检测 su 路径、Magisk/SuperSU/KingRoot、root 管理包、test-keys 等；Root 设备整机不可用（不可取消拦截页，仅「退出应用」），且拒绝解密题库。
   - 调试/注入环境禁止：native 检测 `TracerPid` 与 frida/gadget/gdb/xposed 等映射；命中即拦截。
   - R8 深度混淆：Activity 仅保留类名+构造，其余方法与字段混淆/裁剪；`-repackageclasses` 压平包名；自定义混淆字典（已清理非法标识符）；去除内部类/泛型/行号元数据。
-  - native 门禁：密钥拆成两个随机数组，运行时经 volatile 读取再异或还原（`libgpbxbnative.so` 中**不再存放明文/连续 32 字节密钥**）；`getKey(certSha)` 仅在官方签名证书哈希匹配且未检测到调试/注入时返回密钥；`NativeGuard.isHooked()` 供 Java 层拦截。
+  - native 门禁（1.2）：native 中保存的是 **AUTH_SECRET（客户端证明密钥，不是数据密钥）**，拆成两个随机数组、volatile 读取再异或还原；`getAuthSecret(certSha)` 仅在官方证书哈希匹配且未检测到调试/注入时返回；`NativeGuard.isHooked()` 供 Java 层拦截；数据主密钥只存在于密钥服务器（见 1.2 小节）。
   - 关闭 `allowBackup`、`usesCleartextTraffic`；全部接口 HTTPS。
-  - **边界**：以上属于「自建加强」，不是商业加壳。字符串/文件名/URL 仍可能在 dex 中可见；native 仍可被逆向（两个随机数组异或即可还原密钥）；Root/Frida 检测可被 DenyList、隐藏、改包绕过。**离线层面不能保证密钥绝对不可提取**；真正防扒需服务端判分（答案不下发）或商业加固。
+  - **边界**：以上属于「自建加强」，不是商业加壳。字符串/文件名/URL 仍可能在 dex 中可见；native 可被逆向（两个随机数组异或可还原 AUTH_SECRET，从而模拟客户端在线取密钥）；Root/Frida 检测可被 DenyList、隐藏、改包绕过；1.2 的服务器密钥只解决「离线解包提取主密钥」。彻底防扒需服务端判分（答案不下发）或商业加固。
 - **资源与课本**：新版北师大版 6 册电子课本、34 章知识清单、551 页习题原文、143 节教师答案；题库/考试/习题/答案均为 AES-256-GCM 加密资源。
 - **更新**：5 秒检查更新；普通更新可取消；`emergency.json` 紧急更新强制拦截；更新下载通知、`.part` 断点续传与进度缓存；假更新调试（`fake-update.json`，需手动开启）。
-- **源码构建修复**：仓库补全 `res/mipmap-*/ic_launcher.png` 与 `drawable/logo.png`、`g_logo.png`，按 `build_apk.ps1` 步骤（或 source/README）可构建成功；自编译包使用占位密钥，只能解开公开小样（277 题），官方 APK 内置完整 10500 题。
+- **源码构建修复**：仓库补全 `res/mipmap-*/ic_launcher.png` 与 `drawable/logo.png`、`g_logo.png`，按 `build_apk.ps1` 步骤（或 source/README）可构建成功；自编译包无法连接官方密钥服务器（证书/APK 哈希不匹配），只能解开公开小样（277 题）；1.2 起官方完整资源由服务器主密钥保护，主密钥不在 APK 中 题。
 - **修复**：`lessons.json` 课时 ID 改为全局节 ID（此前 7 上课时 s07–s19 因按章内序号生成而未被正确挂载/重复；1.0 已修复，7 上 19 + 7 下 20 全部可播放）。
 - **宣传片**：两个宣传片重做为 **60fps**，修正 TTS 语速/截断导致的抽风，去掉旧版猫头鹰与荣哥/马等旧素材，统一使用 G 图标；文案同步 1.0 的数据与功能。
 - **保留**：6 节全书复习课、4 个旧版短视频、交卷后看答案、考试进度保存/续做、教师答案、知识清单、几何画板、AI 视觉重录课本。
