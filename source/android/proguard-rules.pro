@@ -9,6 +9,7 @@
 -keep class com.gpbxbxh.math.PdfActivity { <init>(); }
 -keep class com.gpbxbxh.math.VideoActivity { <init>(); }
 -keep class com.gpbxbxh.math.SettingsActivity { <init>(); }
+-keep class com.gpbxbxh.math.VariantActivity { <init>(); }
 # Service is started explicitly and uses static state from other classes.
 -keep class com.gpbxbxh.math.DownloadService { *; }
 # JNI entry points (names must match Java_com_gpbxbxh_math_* symbols in libgpbxbnative.so).
