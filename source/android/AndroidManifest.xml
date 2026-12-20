@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.gpbxbxh.math"
-    android:versionCode="20"
-    android:versionName="1.0 加固版">
+    android:versionCode="21"
+    android:versionName="1.1 加固版">
 
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
 
@@ -35,6 +35,10 @@
             android:name=".DownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <activity
+            android:name=".VariantActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"
