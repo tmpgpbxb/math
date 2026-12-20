@@ -66,6 +66,27 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## 1.0 更新日志（重写）与审计修正
+
+**版本：1.0 加固版（versionCode 20）**。APK 详情可见 `versionName = 1.0 加固版`、`application-description` 与 manifest `meta-data gpbxb.hardened`；历史 1.x–3.x Release 全部删除归档。
+
+### 1.0 主要更新
+- 课时视频按教材每节一个课时；**7 上 19 个课时已上线**（另有 6 精选、6 全书复习、4 旧版，共 35 个视频）；7 下 20、8 上 24、8 下 21、9 上 21、9 下 20 后续批次。
+- 视频/PPT 吉祥物统一为透明通道 G 图标；升级 1.0 首次启动清空旧视频缓存（`cache_ver`），旧猫头鹰视频不再出现。
+- 做题禁止截图（题库/考试/视频互动题 `FLAG_SECURE`）；Root 强制禁止 + 调试/注入环境拦截；`allowBackup=false`、明文流量关闭。
+- R8 深度混淆、`-repackageclasses 'x'`、自定义混淆字典（已清理非法标识符）、去除元数据。
+- native 密钥改为**两个随机数组 + volatile 读取 + 运行时异或**，`.so` 中不再有明文/连续 32 字节密钥；`getKey(certSha)` 校验官方证书哈希并检测 TracerPid/Frida；`NativeGuard.isHooked()`。
+- 宣传片重做为 60fps，修复 TTS 语速/截断抽风；去掉旧版猫头鹰与荣哥/旧素材，统一 G 图标。
+- 仓库补全 mipmap 启动图标与 logo，修复公开仓库无法直接构建的问题。
+
+### 对 1.0 之前 README 说法的修正（审计反馈）
+1. **构建失败（缺 mipmap）**：已补 `source/android/res/mipmap-*/ic_launcher.png`、`drawable/logo.png`、`g_logo.png`；按 `build_apk.ps1` 可构建（无密钥时用占位密钥，只能解开公开小样 277 题）。
+2. **“只有官方 APK 才能解密”**：仅在运行时的证书门禁 + native 门禁这一层成立；**离线静态提取是可能的**（native 可逆向；两个随机数组可被异或还原），因此 1.0 不再作绝对承诺。新增的 volatile 拆分数组只保证 `.so` 里不出现明文连续密钥（v3.3 的 XOR 被编译器常量折叠成明文密钥的问题已修复）。
+3. **混淆统计**：MainActivity 同名成员 79 个、改名 403 个（此前“621→75”是旧口径，含方法与字段的混算）；`RootGuard→l`、`SecureData→I`、`Updater→x.w`，类全部压平进 `x.`；类总数 213→90。
+4. **R8 警告**：已移除被忽略的 `-optimizationpasses`，删除字典中非法标识符 `1lI`；R8 日志无警告，字典实测生效（字段名 `I/II/Il/I1` 等）。
+5. **题库差异**：`source/android/assets/secure/problems.enc` 是公开小样（277 题），官方 APK 内置完整 10500 题；两者均用同一密钥方案，但密钥不同/证书门禁不同，自编译包解不开官方密文。
+6. **旧视频残留**：旧版猫头鹰只存在于 v3.0 时代生成的视频与 App 本地缓存；1.0 已全量替换视频并清空旧缓存。
+
 ## v3.3：自建加强（收紧 R8 反反编译 + native 门禁）
 
 ### R8 收紧（反反编译）
