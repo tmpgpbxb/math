@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">狗屁数学</string>
-    <string name="app_desc">狗屁数学 1.2 加固版：客户端签名认证 + 服务器密钥 + R8 深度混淆 + Root/调试拦截 + 做题禁止截图</string>
+    <string name="app_desc">狗屁数学 1.3 加固版：UI 优化（单元折叠 / 全屏播放器）+ 16KB 页对齐 + 客户端签名认证 + 服务器密钥 + R8 深度混淆</string>
 </resources>
