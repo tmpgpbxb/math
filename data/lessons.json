@@ -183,110 +183,6 @@
           "category": "七年级上册"
         },
         {
-          "id": "7a-s01",
-          "title": "生活中的立体图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s01.mp4",
-          "ppt": "pptx/lesson-7a-s01.pptx",
-          "poster": "videos/lesson-7a-s01.jpg",
-          "duration": 71.8,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 26.3,
-              "title": "例题精讲"
-            },
-            {
-              "t": 37.0,
-              "title": "互动"
-            },
-            {
-              "t": 45.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 54.7,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 38.0,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s02",
-          "title": "从立体图形到平面图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 2 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s02.mp4",
-          "ppt": "pptx/lesson-7a-s02.pptx",
-          "poster": "videos/lesson-7a-s02.jpg",
-          "duration": 74.7,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 28.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 38.7,
-              "title": "互动"
-            },
-            {
-              "t": 47.5,
-              "title": "课后练习"
-            },
-            {
-              "t": 56.5,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 39.7,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
           "id": "7a-s03",
           "title": "认识有理数",
           "grade": "七年级上册",
@@ -455,25 +351,673 @@
           "category": "七年级上册"
         },
         {
-          "id": "7a-s01",
-          "title": "生活中的立体图形",
+          "id": "7a-s06",
+          "title": "有理数的乘方",
           "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
           "color": "green",
           "xp": 20,
-          "url": "videos/lesson-7a-s01.mp4",
-          "ppt": "pptx/lesson-7a-s01.pptx",
-          "poster": "videos/lesson-7a-s01.jpg",
-          "duration": 71.8,
+          "url": "videos/lesson-7a-s06.mp4",
+          "ppt": "pptx/lesson-7a-s06.pptx",
+          "poster": "videos/lesson-7a-s06.jpg",
+          "duration": 98.6,
           "sections": [
             {
               "t": 0.0,
               "title": "知识讲解"
             },
             {
-              "t": 26.3,
+              "t": 20.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.0,
+              "title": "互动"
+            },
+            {
+              "t": 48.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 87.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.0,
+              "q": "计算：(-2)³ × (-2)² = ?",
+              "options": [
+                "-32",
+                "32",
+                "-64",
+                "64"
+              ],
+              "answer": 0,
+              "explain": "(-2)³ = -8，(-2)² = 4，(-8) × 4 = -32。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s07",
+          "title": "有理数的混合运算",
+          "grade": "七年级上册",
+          "chapter": "第二章 有理数及其运算",
+          "subtitle": "第 5 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s07.mp4",
+          "ppt": "pptx/lesson-7a-s07.pptx",
+          "poster": "videos/lesson-7a-s07.jpg",
+          "duration": 85.3,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 27.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 44.3,
+              "title": "互动"
+            },
+            {
+              "t": 51.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 67.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 45.3,
+              "q": "计算：-5 + (2) = ?",
+              "options": [
+                "3",
+                "-3",
+                "-1",
+                "-5"
+              ],
+              "answer": 1,
+              "explain": "异号相加取绝对值较大数的符号，并用较大绝对值减去较小绝对值：-5 + (2) = -3。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s08",
+          "title": "代数式",
+          "grade": "七年级上册",
+          "chapter": "第三章 整式及其加减",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s08.mp4",
+          "ppt": "pptx/lesson-7a-s08.pptx",
+          "poster": "videos/lesson-7a-s08.jpg",
+          "duration": 86.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 21.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 48.0,
+              "title": "互动"
+            },
+            {
+              "t": 55.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 73.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 49.0,
+              "q": "当 x=5 时，代数式 8x+3 的值为（ ）",
+              "options": [
+                "43",
+                "37",
+                "35",
+                "51"
+              ],
+              "answer": 0,
+              "explain": "代入得 8×(5)+3=43。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s09",
+          "title": "整式的加减",
+          "grade": "七年级上册",
+          "chapter": "第三章 整式及其加减",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s09.mp4",
+          "ppt": "pptx/lesson-7a-s09.pptx",
+          "poster": "videos/lesson-7a-s09.jpg",
+          "duration": 123.3,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 53.4,
+              "title": "互动"
+            },
+            {
+              "t": 62.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 87.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 101.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 54.4,
+              "q": "多项式 2x² - 3x + 1 的次数和项数分别是？",
+              "options": [
+                "2 次 3 项",
+                "3 次 3 项",
+                "2 次 2 项",
+                "3 次 2 项"
+              ],
+              "answer": 0,
+              "explain": "最高次项 2x² 的次数是 2，共 3 项。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s10",
+          "title": "探索与表达规律",
+          "grade": "七年级上册",
+          "chapter": "第三章 整式及其加减",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s10.mp4",
+          "ppt": "pptx/lesson-7a-s10.pptx",
+          "poster": "videos/lesson-7a-s10.jpg",
+          "duration": 76.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 34.2,
+              "title": "互动"
+            },
+            {
+              "t": 44.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 62.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 35.2,
+              "q": "化简：(4x - 2) - (-2x - 5) = ?",
+              "options": [
+                "6x + 3",
+                "6x - 7",
+                "-6x - 3",
+                "2x - 7"
+              ],
+              "answer": 0,
+              "explain": "去括号、合并同类项：x 项系数为 4 - (-2) = 6，常数项为 -2 - (-5) = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s11",
+          "title": "线段、射线、直线",
+          "grade": "七年级上册",
+          "chapter": "第四章 基本平面图形",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s11.mp4",
+          "ppt": "pptx/lesson-7a-s11.pptx",
+          "poster": "videos/lesson-7a-s11.jpg",
+          "duration": 77.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 36.4,
+              "title": "互动"
+            },
+            {
+              "t": 45.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 62.9,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 37.4,
+              "q": "钟表 3 点整时，时针与分针所成的角（小于平角）是多少度？",
+              "options": [
+                "30°",
+                "60°",
+                "90°",
+                "120°"
+              ],
+              "answer": 2,
+              "explain": "钟面一圈 360°，每个大格 30°，3 点整相差 3 个大格，即 90°。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s12",
+          "title": "角",
+          "grade": "七年级上册",
+          "chapter": "第四章 基本平面图形",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 0 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s12.mp4",
+          "ppt": "pptx/lesson-7a-s12.pptx",
+          "poster": "videos/lesson-7a-s12.jpg",
+          "duration": 74.1,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 22.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 59.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s13",
+          "title": "多边形和圆的初步认识",
+          "grade": "七年级上册",
+          "chapter": "第四章 基本平面图形",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 0 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s13.mp4",
+          "ppt": "pptx/lesson-7a-s13.pptx",
+          "poster": "videos/lesson-7a-s13.jpg",
+          "duration": 74.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 32.5,
+              "title": "例题精讲"
+            },
+            {
+              "t": 42.8,
+              "title": "课后练习"
+            },
+            {
+              "t": 51.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s14",
+          "title": "认识方程",
+          "grade": "七年级上册",
+          "chapter": "第五章 一元一次方程",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s14.mp4",
+          "ppt": "pptx/lesson-7a-s14.pptx",
+          "poster": "videos/lesson-7a-s14.jpg",
+          "duration": 78.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 40.0,
+              "title": "互动"
+            },
+            {
+              "t": 48.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 61.1,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 41.0,
+              "q": "解方程：2(x - 1) = 3x - 4",
+              "options": [
+                "x = 2",
+                "x = -2",
+                "x = 6",
+                "x = 1"
+              ],
+              "answer": 0,
+              "explain": "去括号得 2x - 2 = 3x - 4，移项得 x = 2。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s15",
+          "title": "一元一次方程的解法",
+          "grade": "七年级上册",
+          "chapter": "第五章 一元一次方程",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s15.mp4",
+          "ppt": "pptx/lesson-7a-s15.pptx",
+          "poster": "videos/lesson-7a-s15.jpg",
+          "duration": 75.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 24.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.9,
+              "title": "互动"
+            },
+            {
+              "t": 44.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 59.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.9,
+              "q": "解方程：3x + 9 = 0",
+              "options": [
+                "x = -3",
+                "x = -2",
+                "x = -4",
+                "x = 3"
+              ],
+              "answer": 0,
+              "explain": "移项得 3x = -9，两边除以 3 得 x = -3。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s16",
+          "title": "一元一次方程的应用",
+          "grade": "七年级上册",
+          "chapter": "第五章 一元一次方程",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s16.mp4",
+          "ppt": "pptx/lesson-7a-s16.pptx",
+          "poster": "videos/lesson-7a-s16.jpg",
+          "duration": 82.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.9,
+              "title": "互动"
+            },
+            {
+              "t": 46.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.9,
+              "q": "解方程：5x + 2 = 12",
+              "options": [
+                "x = 1",
+                "x = 2",
+                "x = -2",
+                "x = 3"
+              ],
+              "answer": 1,
+              "explain": "移项得 5x = 10，两边除以 5 得 x = 2。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s17",
+          "title": "丰富的数据世界",
+          "grade": "七年级上册",
+          "chapter": "第六章 数据的收集与整理",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s17.mp4",
+          "ppt": "pptx/lesson-7a-s17.pptx",
+          "poster": "videos/lesson-7a-s17.jpg",
+          "duration": 97.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 36.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 49.4,
+              "title": "互动"
+            },
+            {
+              "t": 57.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 70.1,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 50.4,
+              "q": "要表示一周内气温的变化情况，最适合的统计图是？",
+              "options": [
+                "条形统计图",
+                "折线统计图",
+                "扇形统计图",
+                "以上都可以"
+              ],
+              "answer": 1,
+              "explain": "折线统计图能清楚地反映数据的变化趋势。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s18",
+          "title": "数据的收集",
+          "grade": "七年级上册",
+          "chapter": "第六章 数据的收集与整理",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s18.mp4",
+          "ppt": "pptx/lesson-7a-s18.pptx",
+          "poster": "videos/lesson-7a-s18.jpg",
+          "duration": 82.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.9,
+              "title": "互动"
+            },
+            {
+              "t": 49.8,
+              "title": "课后练习"
+            },
+            {
+              "t": 62.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.9,
+              "q": "为了解全市九年级学生的视力情况，从中抽取 1000 名学生进行调查，样本容量是？",
+              "options": [
+                "1000",
+                "1000 名",
+                "全市九年级学生",
+                "抽取的 1000 名学生"
+              ],
+              "answer": 0,
+              "explain": "样本容量是样本中个体的数目，不带单位，为 1000。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级上册"
+        },
+        {
+          "id": "7a-s19",
+          "title": "数据的表示",
+          "grade": "七年级上册",
+          "chapter": "第六章 数据的收集与整理",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-7a-s19.mp4",
+          "ppt": "pptx/lesson-7a-s19.pptx",
+          "poster": "videos/lesson-7a-s19.jpg",
+          "duration": 70.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.4,
               "title": "例题精讲"
             },
             {
@@ -481,59 +1025,7 @@
               "title": "互动"
             },
             {
-              "t": 45.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 54.7,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 38.0,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s02",
-          "title": "从立体图形到平面图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 2 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s02.mp4",
-          "ppt": "pptx/lesson-7a-s02.pptx",
-          "poster": "videos/lesson-7a-s02.jpg",
-          "duration": 74.7,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 28.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 38.7,
-              "title": "互动"
-            },
-            {
-              "t": 47.5,
+              "t": 45.5,
               "title": "课后练习"
             },
             {
@@ -543,552 +1035,16 @@
           ],
           "quizzes": [
             {
-              "t": 39.7,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s03",
-          "title": "认识有理数",
-          "grade": "七年级上册",
-          "chapter": "第二章 有理数及其运算",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s03.mp4",
-          "ppt": "pptx/lesson-7a-s03.pptx",
-          "poster": "videos/lesson-7a-s03.jpg",
-          "duration": 99.9,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.1,
-              "title": "例题精讲"
-            },
-            {
-              "t": 45.8,
-              "title": "互动"
-            },
-            {
-              "t": 53.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 71.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 83.6,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 46.8,
-              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-              "options": [
-                "6",
-                "8",
-                "7",
-                "3"
-              ],
-              "answer": 2,
-              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s01",
-          "title": "生活中的立体图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s01.mp4",
-          "ppt": "pptx/lesson-7a-s01.pptx",
-          "poster": "videos/lesson-7a-s01.jpg",
-          "duration": 71.8,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 26.3,
-              "title": "例题精讲"
-            },
-            {
-              "t": 37.0,
-              "title": "互动"
-            },
-            {
-              "t": 45.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 54.7,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
               "t": 38.0,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+              "q": "要表示一周内气温的变化情况，最适合的统计图是？",
               "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
+                "条形统计图",
+                "折线统计图",
+                "扇形统计图",
+                "以上都可以"
               ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s02",
-          "title": "从立体图形到平面图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 2 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s02.mp4",
-          "ppt": "pptx/lesson-7a-s02.pptx",
-          "poster": "videos/lesson-7a-s02.jpg",
-          "duration": 74.7,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 28.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 38.7,
-              "title": "互动"
-            },
-            {
-              "t": 47.5,
-              "title": "课后练习"
-            },
-            {
-              "t": 56.5,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 39.7,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s03",
-          "title": "认识有理数",
-          "grade": "七年级上册",
-          "chapter": "第二章 有理数及其运算",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s03.mp4",
-          "ppt": "pptx/lesson-7a-s03.pptx",
-          "poster": "videos/lesson-7a-s03.jpg",
-          "duration": 99.9,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.1,
-              "title": "例题精讲"
-            },
-            {
-              "t": 45.8,
-              "title": "互动"
-            },
-            {
-              "t": 53.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 71.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 83.6,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 46.8,
-              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-              "options": [
-                "6",
-                "8",
-                "7",
-                "3"
-              ],
-              "answer": 2,
-              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s01",
-          "title": "生活中的立体图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s01.mp4",
-          "ppt": "pptx/lesson-7a-s01.pptx",
-          "poster": "videos/lesson-7a-s01.jpg",
-          "duration": 71.8,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 26.3,
-              "title": "例题精讲"
-            },
-            {
-              "t": 37.0,
-              "title": "互动"
-            },
-            {
-              "t": 45.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 54.7,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 38.0,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s02",
-          "title": "从立体图形到平面图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 2 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s02.mp4",
-          "ppt": "pptx/lesson-7a-s02.pptx",
-          "poster": "videos/lesson-7a-s02.jpg",
-          "duration": 74.7,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 28.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 38.7,
-              "title": "互动"
-            },
-            {
-              "t": 47.5,
-              "title": "课后练习"
-            },
-            {
-              "t": 56.5,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 39.7,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s03",
-          "title": "认识有理数",
-          "grade": "七年级上册",
-          "chapter": "第二章 有理数及其运算",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s03.mp4",
-          "ppt": "pptx/lesson-7a-s03.pptx",
-          "poster": "videos/lesson-7a-s03.jpg",
-          "duration": 99.9,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.1,
-              "title": "例题精讲"
-            },
-            {
-              "t": 45.8,
-              "title": "互动"
-            },
-            {
-              "t": 53.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 71.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 83.6,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 46.8,
-              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-              "options": [
-                "6",
-                "8",
-                "7",
-                "3"
-              ],
-              "answer": 2,
-              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s01",
-          "title": "生活中的立体图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s01.mp4",
-          "ppt": "pptx/lesson-7a-s01.pptx",
-          "poster": "videos/lesson-7a-s01.jpg",
-          "duration": 71.8,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 26.3,
-              "title": "例题精讲"
-            },
-            {
-              "t": 37.0,
-              "title": "互动"
-            },
-            {
-              "t": 45.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 54.7,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 38.0,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s02",
-          "title": "从立体图形到平面图形",
-          "grade": "七年级上册",
-          "chapter": "第一章 丰富的图形世界",
-          "subtitle": "第 2 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s02.mp4",
-          "ppt": "pptx/lesson-7a-s02.pptx",
-          "poster": "videos/lesson-7a-s02.jpg",
-          "duration": 74.7,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 28.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 38.7,
-              "title": "互动"
-            },
-            {
-              "t": 47.5,
-              "title": "课后练习"
-            },
-            {
-              "t": 56.5,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 39.7,
-              "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-              "options": [
-                "三角形",
-                "正方形",
-                "五边形",
-                "七边形"
-              ],
-              "answer": 3,
-              "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-              "xp": 5
-            }
-          ],
-          "category": "七年级上册"
-        },
-        {
-          "id": "7a-s03",
-          "title": "认识有理数",
-          "grade": "七年级上册",
-          "chapter": "第二章 有理数及其运算",
-          "subtitle": "第 1 节 · 一个课时一个视频",
-          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-          "color": "green",
-          "xp": 20,
-          "url": "videos/lesson-7a-s03.mp4",
-          "ppt": "pptx/lesson-7a-s03.pptx",
-          "poster": "videos/lesson-7a-s03.jpg",
-          "duration": 99.9,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.1,
-              "title": "例题精讲"
-            },
-            {
-              "t": 45.8,
-              "title": "互动"
-            },
-            {
-              "t": 53.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 71.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 83.6,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 46.8,
-              "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-              "options": [
-                "6",
-                "8",
-                "7",
-                "3"
-              ],
-              "answer": 2,
-              "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+              "answer": 1,
+              "explain": "折线统计图能清楚地反映数据的变化趋势。",
               "xp": 5
             }
           ],
@@ -1171,6 +1127,1062 @@
               "xp": 5
             }
           ]
+        },
+        {
+          "id": "7b-s01",
+          "title": "幂的乘除",
+          "grade": "七年级下册",
+          "chapter": "第一章 整式的乘除",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s01.mp4",
+          "ppt": "pptx/lesson-7b-s01.pptx",
+          "poster": "videos/lesson-7b-s01.jpg",
+          "duration": 118.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 56.5,
+              "title": "互动"
+            },
+            {
+              "t": 65.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 86.8,
+              "title": "课后练习"
+            },
+            {
+              "t": 98.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 57.5,
+              "q": "计算：(-2x²y)³ = ?",
+              "options": [
+                "-8x⁶y³",
+                "8x⁶y³",
+                "-6x⁶y³",
+                "-8x⁵y³"
+              ],
+              "answer": 0,
+              "explain": "积的乘方：(ab)ⁿ = aⁿbⁿ，(-2)³ = -8，x² 的立方是 x⁶，所以结果为 -8x⁶y³。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s02",
+          "title": "整式的乘法",
+          "grade": "七年级下册",
+          "chapter": "第一章 整式的乘除",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s02.mp4",
+          "ppt": "pptx/lesson-7b-s02.pptx",
+          "poster": "videos/lesson-7b-s02.jpg",
+          "duration": 119.1,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 48.2,
+              "title": "互动"
+            },
+            {
+              "t": 57.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 84.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 97.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 49.2,
+              "q": "计算：(x + 3)(x - 3) = ?",
+              "options": [
+                "x² - 9",
+                "x² + 9",
+                "x² - 6x + 9",
+                "x² - 3"
+              ],
+              "answer": 0,
+              "explain": "平方差公式：(a + b)(a - b) = a² - b²，得 x² - 9。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s03",
+          "title": "乘法公式",
+          "grade": "七年级下册",
+          "chapter": "第一章 整式的乘除",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s03.mp4",
+          "ppt": "pptx/lesson-7b-s03.pptx",
+          "poster": "videos/lesson-7b-s03.jpg",
+          "duration": 100.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 41.1,
+              "title": "互动"
+            },
+            {
+              "t": 49.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 69.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 83.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 42.1,
+              "q": "当 x=7 时，(x+1)² 的值是（ ）",
+              "options": [
+                "62",
+                "50",
+                "65",
+                "64"
+              ],
+              "answer": 3,
+              "explain": "完全平方公式：(x+1)²=x²+2x+1，代入得 49+14+1=64。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s04",
+          "title": "整式的除法",
+          "grade": "七年级下册",
+          "chapter": "第一章 整式的乘除",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s04.mp4",
+          "ppt": "pptx/lesson-7b-s04.pptx",
+          "poster": "videos/lesson-7b-s04.jpg",
+          "duration": 70.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 33.3,
+              "title": "互动"
+            },
+            {
+              "t": 42.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 55.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 34.3,
+              "q": "计算：(2x)³ 的系数是（ ）",
+              "options": [
+                "6",
+                "4",
+                "9",
+                "8"
+              ],
+              "answer": 3,
+              "explain": "积的乘方等于各因式分别乘方：(2x)³=8 x³。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s05",
+          "title": "两条直线的位置关系",
+          "grade": "七年级下册",
+          "chapter": "第二章 相交线与平行线",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s05.mp4",
+          "ppt": "pptx/lesson-7b-s05.pptx",
+          "poster": "videos/lesson-7b-s05.jpg",
+          "duration": 82.2,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.5,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.8,
+              "title": "互动"
+            },
+            {
+              "t": 46.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.8,
+              "q": "同一平面内，垂直于同一条直线的两条直线？",
+              "options": [
+                "互相平行",
+                "互相垂直",
+                "相交但不垂直",
+                "无法确定"
+              ],
+              "answer": 0,
+              "explain": "在同一平面内，垂直于同一直线的两条直线互相平行。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s06",
+          "title": "探索直线平行的条件",
+          "grade": "七年级下册",
+          "chapter": "第二章 相交线与平行线",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s06.mp4",
+          "ppt": "pptx/lesson-7b-s06.pptx",
+          "poster": "videos/lesson-7b-s06.jpg",
+          "duration": 81.2,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 34.2,
+              "title": "互动"
+            },
+            {
+              "t": 46.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 66.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 35.2,
+              "q": "已知 AB∥CD，点 E 在两平行线之间，∠BAE=23°，∠DCE=38°，则 ∠AEC= ? 度",
+              "options": [
+                "61",
+                "15",
+                "119",
+                "71"
+              ],
+              "answer": 0,
+              "explain": "过点 E 作平行线，∠AEC=∠BAE+∠DCE=23+38=61°。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s07",
+          "title": "平行线的性质",
+          "grade": "七年级下册",
+          "chapter": "第二章 相交线与平行线",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s07.mp4",
+          "ppt": "pptx/lesson-7b-s07.pptx",
+          "poster": "videos/lesson-7b-s07.jpg",
+          "duration": 102.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 21.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 40.6,
+              "title": "互动"
+            },
+            {
+              "t": 52.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 71.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 89.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 41.6,
+              "q": "已知 AB∥CD，点 E 在两平行线之间，∠BAE=40°，∠DCE=53°，则 ∠AEC= ? 度",
+              "options": [
+                "103",
+                "93",
+                "13",
+                "87"
+              ],
+              "answer": 1,
+              "explain": "过点 E 作平行线，∠AEC=∠BAE+∠DCE=40+53=93°。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s08",
+          "title": "感受可能性",
+          "grade": "七年级下册",
+          "chapter": "第三章 概率初步",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s08.mp4",
+          "ppt": "pptx/lesson-7b-s08.pptx",
+          "poster": "videos/lesson-7b-s08.jpg",
+          "duration": 85.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.5,
+              "title": "例题精讲"
+            },
+            {
+              "t": 43.4,
+              "title": "互动"
+            },
+            {
+              "t": 50.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 44.4,
+              "q": "下列事件中，是不可能事件的是？",
+              "options": [
+                "买一张彩票中一等奖",
+                "掷一枚骰子出现 7 点",
+                "明天会下雨",
+                "抛一枚硬币正面朝上"
+              ],
+              "answer": 1,
+              "explain": "骰子上只有 1～6 点，不可能出现 7 点。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s09",
+          "title": "频率的稳定性",
+          "grade": "七年级下册",
+          "chapter": "第三章 概率初步",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s09.mp4",
+          "ppt": "pptx/lesson-7b-s09.pptx",
+          "poster": "videos/lesson-7b-s09.jpg",
+          "duration": 87.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 31.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.7,
+              "title": "互动"
+            },
+            {
+              "t": 51.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 64.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.7,
+              "q": "一个不透明袋中有 3 个红球、2 个白球，除颜色外都相同，任摸一球，摸到白球的概率是？",
+              "options": [
+                "2/5",
+                "3/5",
+                "1/2",
+                "2/3"
+              ],
+              "answer": 0,
+              "explain": "共 5 个球，白球 2 个，概率为 2/5。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s10",
+          "title": "等可能事件的概率",
+          "grade": "七年级下册",
+          "chapter": "第三章 概率初步",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s10.mp4",
+          "ppt": "pptx/lesson-7b-s10.pptx",
+          "poster": "videos/lesson-7b-s10.jpg",
+          "duration": 84.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 43.1,
+              "title": "互动"
+            },
+            {
+              "t": 50.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 44.1,
+              "q": "下列事件中，是不可能事件的是？",
+              "options": [
+                "买一张彩票中一等奖",
+                "掷一枚骰子出现 7 点",
+                "明天会下雨",
+                "抛一枚硬币正面朝上"
+              ],
+              "answer": 1,
+              "explain": "骰子上只有 1～6 点，不可能出现 7 点。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s11",
+          "title": "认识三角形",
+          "grade": "七年级下册",
+          "chapter": "第四章 三角形",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s11.mp4",
+          "ppt": "pptx/lesson-7b-s11.pptx",
+          "poster": "videos/lesson-7b-s11.jpg",
+          "duration": 78.1,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 24.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.1,
+              "title": "互动"
+            },
+            {
+              "t": 44.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 61.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.1,
+              "q": "下列长度的三条线段能组成三角形的是？",
+              "options": [
+                "2, 3, 4",
+                "1, 2, 4",
+                "3, 3, 6",
+                "1, 3, 5"
+              ],
+              "answer": 0,
+              "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s12",
+          "title": "全等三角形",
+          "grade": "七年级下册",
+          "chapter": "第四章 三角形",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s12.mp4",
+          "ppt": "pptx/lesson-7b-s12.pptx",
+          "poster": "videos/lesson-7b-s12.jpg",
+          "duration": 90.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 42.7,
+              "title": "互动"
+            },
+            {
+              "t": 50.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 68.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 43.7,
+              "q": "下列长度的三条线段能组成三角形的是？",
+              "options": [
+                "2, 3, 4",
+                "1, 2, 4",
+                "3, 3, 6",
+                "1, 3, 5"
+              ],
+              "answer": 0,
+              "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s13",
+          "title": "探索三角形全等的条件",
+          "grade": "七年级下册",
+          "chapter": "第四章 三角形",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s13.mp4",
+          "ppt": "pptx/lesson-7b-s13.pptx",
+          "poster": "videos/lesson-7b-s13.jpg",
+          "duration": 87.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 46.0,
+              "title": "互动"
+            },
+            {
+              "t": 53.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 70.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 47.0,
+              "q": "下列长度的三条线段能组成三角形的是？",
+              "options": [
+                "2, 3, 4",
+                "1, 2, 4",
+                "3, 3, 6",
+                "1, 3, 5"
+              ],
+              "answer": 0,
+              "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s14",
+          "title": "利用三角形全等测距离",
+          "grade": "七年级下册",
+          "chapter": "第四章 三角形",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s14.mp4",
+          "ppt": "pptx/lesson-7b-s14.pptx",
+          "poster": "videos/lesson-7b-s14.jpg",
+          "duration": 86.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 41.3,
+              "title": "互动"
+            },
+            {
+              "t": 48.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 66.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 42.3,
+              "q": "下列长度的三条线段能组成三角形的是？",
+              "options": [
+                "2, 3, 4",
+                "1, 2, 4",
+                "3, 3, 6",
+                "1, 3, 5"
+              ],
+              "answer": 0,
+              "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s15",
+          "title": "轴对称及其性质",
+          "grade": "七年级下册",
+          "chapter": "第五章 图形的轴对称",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s15.mp4",
+          "ppt": "pptx/lesson-7b-s15.pptx",
+          "poster": "videos/lesson-7b-s15.jpg",
+          "duration": 99.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 34.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 51.5,
+              "title": "互动"
+            },
+            {
+              "t": 58.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 74.1,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 52.5,
+              "q": "等边三角形有多少条对称轴？",
+              "options": [
+                "1 条",
+                "2 条",
+                "3 条",
+                "无数条"
+              ],
+              "answer": 2,
+              "explain": "等边三角形有三条对称轴，分别是三条边的垂直平分线。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s16",
+          "title": "简单的轴对称图形",
+          "grade": "七年级下册",
+          "chapter": "第五章 图形的轴对称",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s16.mp4",
+          "ppt": "pptx/lesson-7b-s16.pptx",
+          "poster": "videos/lesson-7b-s16.jpg",
+          "duration": 84.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 43.9,
+              "title": "互动"
+            },
+            {
+              "t": 52.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 66.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 44.9,
+              "q": "下列图形中，是轴对称图形但不是中心对称图形的是？",
+              "options": [
+                "等边三角形",
+                "矩形",
+                "圆",
+                "菱形"
+              ],
+              "answer": 0,
+              "explain": "等边三角形是轴对称图形，但不是中心对称图形；矩形、圆、菱形都是中心对称图形。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s17",
+          "title": "现实中的变量",
+          "grade": "七年级下册",
+          "chapter": "第六章 变量之间的关系",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s17.mp4",
+          "ppt": "pptx/lesson-7b-s17.pptx",
+          "poster": "videos/lesson-7b-s17.jpg",
+          "duration": 81.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.4,
+              "title": "互动"
+            },
+            {
+              "t": 51.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 61.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.4,
+              "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+              "options": [
+                "s = 50t",
+                "s = 50 + t",
+                "t = 50s",
+                "s = 50/t"
+              ],
+              "answer": 0,
+              "explain": "路程 = 速度 × 时间，所以 s = 50t。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s18",
+          "title": "用表格表示变量之间的关系",
+          "grade": "七年级下册",
+          "chapter": "第六章 变量之间的关系",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s18.mp4",
+          "ppt": "pptx/lesson-7b-s18.pptx",
+          "poster": "videos/lesson-7b-s18.jpg",
+          "duration": 79.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.9,
+              "title": "互动"
+            },
+            {
+              "t": 51.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 60.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.9,
+              "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+              "options": [
+                "s = 50t",
+                "s = 50 + t",
+                "t = 50s",
+                "s = 50/t"
+              ],
+              "answer": 0,
+              "explain": "路程 = 速度 × 时间，所以 s = 50t。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s19",
+          "title": "用关系式表示变量之间的关系",
+          "grade": "七年级下册",
+          "chapter": "第六章 变量之间的关系",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s19.mp4",
+          "ppt": "pptx/lesson-7b-s19.pptx",
+          "poster": "videos/lesson-7b-s19.jpg",
+          "duration": 83.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 41.0,
+              "title": "互动"
+            },
+            {
+              "t": 53.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 62.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 42.0,
+              "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+              "options": [
+                "s = 50t",
+                "s = 50 + t",
+                "t = 50s",
+                "s = 50/t"
+              ],
+              "answer": 0,
+              "explain": "路程 = 速度 × 时间，所以 s = 50t。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
+        },
+        {
+          "id": "7b-s20",
+          "title": "用图象表示变量之间的关系",
+          "grade": "七年级下册",
+          "chapter": "第六章 变量之间的关系",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "blue",
+          "xp": 20,
+          "url": "videos/lesson-7b-s20.mp4",
+          "ppt": "pptx/lesson-7b-s20.pptx",
+          "poster": "videos/lesson-7b-s20.jpg",
+          "duration": 73.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 35.9,
+              "title": "互动"
+            },
+            {
+              "t": 48.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 57.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 36.9,
+              "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+              "options": [
+                "s = 50t",
+                "s = 50 + t",
+                "t = 50s",
+                "s = 50/t"
+              ],
+              "answer": 0,
+              "explain": "路程 = 速度 × 时间，所以 s = 50t。",
+              "xp": 5
+            }
+          ],
+          "category": "七年级下册"
         }
       ]
     },
@@ -1839,110 +2851,6 @@
       "category": "七年级上册"
     },
     {
-      "id": "7a-s01",
-      "title": "生活中的立体图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s01.mp4",
-      "ppt": "pptx/lesson-7a-s01.pptx",
-      "poster": "videos/lesson-7a-s01.jpg",
-      "duration": 71.8,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 26.3,
-          "title": "例题精讲"
-        },
-        {
-          "t": 37.0,
-          "title": "互动"
-        },
-        {
-          "t": 45.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 54.7,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 38.0,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s02",
-      "title": "从立体图形到平面图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 2 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s02.mp4",
-      "ppt": "pptx/lesson-7a-s02.pptx",
-      "poster": "videos/lesson-7a-s02.jpg",
-      "duration": 74.7,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 28.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 38.7,
-          "title": "互动"
-        },
-        {
-          "t": 47.5,
-          "title": "课后练习"
-        },
-        {
-          "t": 56.5,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 39.7,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
       "id": "7a-s03",
       "title": "认识有理数",
       "grade": "七年级上册",
@@ -2111,25 +3019,673 @@
       "category": "七年级上册"
     },
     {
-      "id": "7a-s01",
-      "title": "生活中的立体图形",
+      "id": "7a-s06",
+      "title": "有理数的乘方",
       "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
       "color": "green",
       "xp": 20,
-      "url": "videos/lesson-7a-s01.mp4",
-      "ppt": "pptx/lesson-7a-s01.pptx",
-      "poster": "videos/lesson-7a-s01.jpg",
-      "duration": 71.8,
+      "url": "videos/lesson-7a-s06.mp4",
+      "ppt": "pptx/lesson-7a-s06.pptx",
+      "poster": "videos/lesson-7a-s06.jpg",
+      "duration": 98.6,
       "sections": [
         {
           "t": 0.0,
           "title": "知识讲解"
         },
         {
-          "t": 26.3,
+          "t": 20.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.0,
+          "title": "互动"
+        },
+        {
+          "t": 48.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 87.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.0,
+          "q": "计算：(-2)³ × (-2)² = ?",
+          "options": [
+            "-32",
+            "32",
+            "-64",
+            "64"
+          ],
+          "answer": 0,
+          "explain": "(-2)³ = -8，(-2)² = 4，(-8) × 4 = -32。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s07",
+      "title": "有理数的混合运算",
+      "grade": "七年级上册",
+      "chapter": "第二章 有理数及其运算",
+      "subtitle": "第 5 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s07.mp4",
+      "ppt": "pptx/lesson-7a-s07.pptx",
+      "poster": "videos/lesson-7a-s07.jpg",
+      "duration": 85.3,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 27.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 44.3,
+          "title": "互动"
+        },
+        {
+          "t": 51.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 67.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 45.3,
+          "q": "计算：-5 + (2) = ?",
+          "options": [
+            "3",
+            "-3",
+            "-1",
+            "-5"
+          ],
+          "answer": 1,
+          "explain": "异号相加取绝对值较大数的符号，并用较大绝对值减去较小绝对值：-5 + (2) = -3。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s08",
+      "title": "代数式",
+      "grade": "七年级上册",
+      "chapter": "第三章 整式及其加减",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s08.mp4",
+      "ppt": "pptx/lesson-7a-s08.pptx",
+      "poster": "videos/lesson-7a-s08.jpg",
+      "duration": 86.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 21.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 48.0,
+          "title": "互动"
+        },
+        {
+          "t": 55.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 73.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 49.0,
+          "q": "当 x=5 时，代数式 8x+3 的值为（ ）",
+          "options": [
+            "43",
+            "37",
+            "35",
+            "51"
+          ],
+          "answer": 0,
+          "explain": "代入得 8×(5)+3=43。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s09",
+      "title": "整式的加减",
+      "grade": "七年级上册",
+      "chapter": "第三章 整式及其加减",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s09.mp4",
+      "ppt": "pptx/lesson-7a-s09.pptx",
+      "poster": "videos/lesson-7a-s09.jpg",
+      "duration": 123.3,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 53.4,
+          "title": "互动"
+        },
+        {
+          "t": 62.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 87.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 101.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 54.4,
+          "q": "多项式 2x² - 3x + 1 的次数和项数分别是？",
+          "options": [
+            "2 次 3 项",
+            "3 次 3 项",
+            "2 次 2 项",
+            "3 次 2 项"
+          ],
+          "answer": 0,
+          "explain": "最高次项 2x² 的次数是 2，共 3 项。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s10",
+      "title": "探索与表达规律",
+      "grade": "七年级上册",
+      "chapter": "第三章 整式及其加减",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s10.mp4",
+      "ppt": "pptx/lesson-7a-s10.pptx",
+      "poster": "videos/lesson-7a-s10.jpg",
+      "duration": 76.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 34.2,
+          "title": "互动"
+        },
+        {
+          "t": 44.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 62.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 35.2,
+          "q": "化简：(4x - 2) - (-2x - 5) = ?",
+          "options": [
+            "6x + 3",
+            "6x - 7",
+            "-6x - 3",
+            "2x - 7"
+          ],
+          "answer": 0,
+          "explain": "去括号、合并同类项：x 项系数为 4 - (-2) = 6，常数项为 -2 - (-5) = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s11",
+      "title": "线段、射线、直线",
+      "grade": "七年级上册",
+      "chapter": "第四章 基本平面图形",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s11.mp4",
+      "ppt": "pptx/lesson-7a-s11.pptx",
+      "poster": "videos/lesson-7a-s11.jpg",
+      "duration": 77.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 36.4,
+          "title": "互动"
+        },
+        {
+          "t": 45.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 62.9,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 37.4,
+          "q": "钟表 3 点整时，时针与分针所成的角（小于平角）是多少度？",
+          "options": [
+            "30°",
+            "60°",
+            "90°",
+            "120°"
+          ],
+          "answer": 2,
+          "explain": "钟面一圈 360°，每个大格 30°，3 点整相差 3 个大格，即 90°。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s12",
+      "title": "角",
+      "grade": "七年级上册",
+      "chapter": "第四章 基本平面图形",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 0 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s12.mp4",
+      "ppt": "pptx/lesson-7a-s12.pptx",
+      "poster": "videos/lesson-7a-s12.jpg",
+      "duration": 74.1,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 22.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 59.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s13",
+      "title": "多边形和圆的初步认识",
+      "grade": "七年级上册",
+      "chapter": "第四章 基本平面图形",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 0 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s13.mp4",
+      "ppt": "pptx/lesson-7a-s13.pptx",
+      "poster": "videos/lesson-7a-s13.jpg",
+      "duration": 74.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 32.5,
+          "title": "例题精讲"
+        },
+        {
+          "t": 42.8,
+          "title": "课后练习"
+        },
+        {
+          "t": 51.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s14",
+      "title": "认识方程",
+      "grade": "七年级上册",
+      "chapter": "第五章 一元一次方程",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s14.mp4",
+      "ppt": "pptx/lesson-7a-s14.pptx",
+      "poster": "videos/lesson-7a-s14.jpg",
+      "duration": 78.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 40.0,
+          "title": "互动"
+        },
+        {
+          "t": 48.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 61.1,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 41.0,
+          "q": "解方程：2(x - 1) = 3x - 4",
+          "options": [
+            "x = 2",
+            "x = -2",
+            "x = 6",
+            "x = 1"
+          ],
+          "answer": 0,
+          "explain": "去括号得 2x - 2 = 3x - 4，移项得 x = 2。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s15",
+      "title": "一元一次方程的解法",
+      "grade": "七年级上册",
+      "chapter": "第五章 一元一次方程",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s15.mp4",
+      "ppt": "pptx/lesson-7a-s15.pptx",
+      "poster": "videos/lesson-7a-s15.jpg",
+      "duration": 75.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 24.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.9,
+          "title": "互动"
+        },
+        {
+          "t": 44.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 59.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.9,
+          "q": "解方程：3x + 9 = 0",
+          "options": [
+            "x = -3",
+            "x = -2",
+            "x = -4",
+            "x = 3"
+          ],
+          "answer": 0,
+          "explain": "移项得 3x = -9，两边除以 3 得 x = -3。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s16",
+      "title": "一元一次方程的应用",
+      "grade": "七年级上册",
+      "chapter": "第五章 一元一次方程",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s16.mp4",
+      "ppt": "pptx/lesson-7a-s16.pptx",
+      "poster": "videos/lesson-7a-s16.jpg",
+      "duration": 82.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.9,
+          "title": "互动"
+        },
+        {
+          "t": 46.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.9,
+          "q": "解方程：5x + 2 = 12",
+          "options": [
+            "x = 1",
+            "x = 2",
+            "x = -2",
+            "x = 3"
+          ],
+          "answer": 1,
+          "explain": "移项得 5x = 10，两边除以 5 得 x = 2。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s17",
+      "title": "丰富的数据世界",
+      "grade": "七年级上册",
+      "chapter": "第六章 数据的收集与整理",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s17.mp4",
+      "ppt": "pptx/lesson-7a-s17.pptx",
+      "poster": "videos/lesson-7a-s17.jpg",
+      "duration": 97.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 36.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 49.4,
+          "title": "互动"
+        },
+        {
+          "t": 57.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 70.1,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 50.4,
+          "q": "要表示一周内气温的变化情况，最适合的统计图是？",
+          "options": [
+            "条形统计图",
+            "折线统计图",
+            "扇形统计图",
+            "以上都可以"
+          ],
+          "answer": 1,
+          "explain": "折线统计图能清楚地反映数据的变化趋势。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s18",
+      "title": "数据的收集",
+      "grade": "七年级上册",
+      "chapter": "第六章 数据的收集与整理",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s18.mp4",
+      "ppt": "pptx/lesson-7a-s18.pptx",
+      "poster": "videos/lesson-7a-s18.jpg",
+      "duration": 82.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.9,
+          "title": "互动"
+        },
+        {
+          "t": 49.8,
+          "title": "课后练习"
+        },
+        {
+          "t": 62.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.9,
+          "q": "为了解全市九年级学生的视力情况，从中抽取 1000 名学生进行调查，样本容量是？",
+          "options": [
+            "1000",
+            "1000 名",
+            "全市九年级学生",
+            "抽取的 1000 名学生"
+          ],
+          "answer": 0,
+          "explain": "样本容量是样本中个体的数目，不带单位，为 1000。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级上册"
+    },
+    {
+      "id": "7a-s19",
+      "title": "数据的表示",
+      "grade": "七年级上册",
+      "chapter": "第六章 数据的收集与整理",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-7a-s19.mp4",
+      "ppt": "pptx/lesson-7a-s19.pptx",
+      "poster": "videos/lesson-7a-s19.jpg",
+      "duration": 70.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.4,
           "title": "例题精讲"
         },
         {
@@ -2137,59 +3693,7 @@
           "title": "互动"
         },
         {
-          "t": 45.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 54.7,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 38.0,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s02",
-      "title": "从立体图形到平面图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 2 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s02.mp4",
-      "ppt": "pptx/lesson-7a-s02.pptx",
-      "poster": "videos/lesson-7a-s02.jpg",
-      "duration": 74.7,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 28.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 38.7,
-          "title": "互动"
-        },
-        {
-          "t": 47.5,
+          "t": 45.5,
           "title": "课后练习"
         },
         {
@@ -2199,552 +3703,16 @@
       ],
       "quizzes": [
         {
-          "t": 39.7,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s03",
-      "title": "认识有理数",
-      "grade": "七年级上册",
-      "chapter": "第二章 有理数及其运算",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s03.mp4",
-      "ppt": "pptx/lesson-7a-s03.pptx",
-      "poster": "videos/lesson-7a-s03.jpg",
-      "duration": 99.9,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.1,
-          "title": "例题精讲"
-        },
-        {
-          "t": 45.8,
-          "title": "互动"
-        },
-        {
-          "t": 53.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 71.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 83.6,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 46.8,
-          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-          "options": [
-            "6",
-            "8",
-            "7",
-            "3"
-          ],
-          "answer": 2,
-          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s01",
-      "title": "生活中的立体图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s01.mp4",
-      "ppt": "pptx/lesson-7a-s01.pptx",
-      "poster": "videos/lesson-7a-s01.jpg",
-      "duration": 71.8,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 26.3,
-          "title": "例题精讲"
-        },
-        {
-          "t": 37.0,
-          "title": "互动"
-        },
-        {
-          "t": 45.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 54.7,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
           "t": 38.0,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
+          "q": "要表示一周内气温的变化情况，最适合的统计图是？",
           "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
+            "条形统计图",
+            "折线统计图",
+            "扇形统计图",
+            "以上都可以"
           ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s02",
-      "title": "从立体图形到平面图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 2 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s02.mp4",
-      "ppt": "pptx/lesson-7a-s02.pptx",
-      "poster": "videos/lesson-7a-s02.jpg",
-      "duration": 74.7,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 28.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 38.7,
-          "title": "互动"
-        },
-        {
-          "t": 47.5,
-          "title": "课后练习"
-        },
-        {
-          "t": 56.5,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 39.7,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s03",
-      "title": "认识有理数",
-      "grade": "七年级上册",
-      "chapter": "第二章 有理数及其运算",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s03.mp4",
-      "ppt": "pptx/lesson-7a-s03.pptx",
-      "poster": "videos/lesson-7a-s03.jpg",
-      "duration": 99.9,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.1,
-          "title": "例题精讲"
-        },
-        {
-          "t": 45.8,
-          "title": "互动"
-        },
-        {
-          "t": 53.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 71.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 83.6,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 46.8,
-          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-          "options": [
-            "6",
-            "8",
-            "7",
-            "3"
-          ],
-          "answer": 2,
-          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s01",
-      "title": "生活中的立体图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s01.mp4",
-      "ppt": "pptx/lesson-7a-s01.pptx",
-      "poster": "videos/lesson-7a-s01.jpg",
-      "duration": 71.8,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 26.3,
-          "title": "例题精讲"
-        },
-        {
-          "t": 37.0,
-          "title": "互动"
-        },
-        {
-          "t": 45.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 54.7,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 38.0,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s02",
-      "title": "从立体图形到平面图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 2 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s02.mp4",
-      "ppt": "pptx/lesson-7a-s02.pptx",
-      "poster": "videos/lesson-7a-s02.jpg",
-      "duration": 74.7,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 28.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 38.7,
-          "title": "互动"
-        },
-        {
-          "t": 47.5,
-          "title": "课后练习"
-        },
-        {
-          "t": 56.5,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 39.7,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s03",
-      "title": "认识有理数",
-      "grade": "七年级上册",
-      "chapter": "第二章 有理数及其运算",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s03.mp4",
-      "ppt": "pptx/lesson-7a-s03.pptx",
-      "poster": "videos/lesson-7a-s03.jpg",
-      "duration": 99.9,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.1,
-          "title": "例题精讲"
-        },
-        {
-          "t": 45.8,
-          "title": "互动"
-        },
-        {
-          "t": 53.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 71.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 83.6,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 46.8,
-          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-          "options": [
-            "6",
-            "8",
-            "7",
-            "3"
-          ],
-          "answer": 2,
-          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s01",
-      "title": "生活中的立体图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s01.mp4",
-      "ppt": "pptx/lesson-7a-s01.pptx",
-      "poster": "videos/lesson-7a-s01.jpg",
-      "duration": 71.8,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 26.3,
-          "title": "例题精讲"
-        },
-        {
-          "t": 37.0,
-          "title": "互动"
-        },
-        {
-          "t": 45.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 54.7,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 38.0,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s02",
-      "title": "从立体图形到平面图形",
-      "grade": "七年级上册",
-      "chapter": "第一章 丰富的图形世界",
-      "subtitle": "第 2 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s02.mp4",
-      "ppt": "pptx/lesson-7a-s02.pptx",
-      "poster": "videos/lesson-7a-s02.jpg",
-      "duration": 74.7,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 28.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 38.7,
-          "title": "互动"
-        },
-        {
-          "t": 47.5,
-          "title": "课后练习"
-        },
-        {
-          "t": 56.5,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 39.7,
-          "q": "用一个平面去截正方体，截面不可能是下列哪种图形？",
-          "options": [
-            "三角形",
-            "正方形",
-            "五边形",
-            "七边形"
-          ],
-          "answer": 3,
-          "explain": "正方体只有 6 个面，截面最多是六边形，不可能是七边形。",
-          "xp": 5
-        }
-      ],
-      "category": "七年级上册"
-    },
-    {
-      "id": "7a-s03",
-      "title": "认识有理数",
-      "grade": "七年级上册",
-      "chapter": "第二章 有理数及其运算",
-      "subtitle": "第 1 节 · 一个课时一个视频",
-      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
-      "color": "green",
-      "xp": 20,
-      "url": "videos/lesson-7a-s03.mp4",
-      "ppt": "pptx/lesson-7a-s03.pptx",
-      "poster": "videos/lesson-7a-s03.jpg",
-      "duration": 99.9,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.1,
-          "title": "例题精讲"
-        },
-        {
-          "t": 45.8,
-          "title": "互动"
-        },
-        {
-          "t": 53.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 71.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 83.6,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 46.8,
-          "q": "数轴上表示 -5 和 2 的两点之间的距离是（ ）",
-          "options": [
-            "6",
-            "8",
-            "7",
-            "3"
-          ],
-          "answer": 2,
-          "explain": "两点距离等于两数差的绝对值：|-5-2|=7。",
+          "answer": 1,
+          "explain": "折线统计图能清楚地反映数据的变化趋势。",
           "xp": 5
         }
       ],
@@ -2817,6 +3785,1062 @@
           ],
           "answer": 0,
           "explain": "两锐角互余：90° - 28° = 62°。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s01",
+      "title": "幂的乘除",
+      "grade": "七年级下册",
+      "chapter": "第一章 整式的乘除",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s01.mp4",
+      "ppt": "pptx/lesson-7b-s01.pptx",
+      "poster": "videos/lesson-7b-s01.jpg",
+      "duration": 118.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 56.5,
+          "title": "互动"
+        },
+        {
+          "t": 65.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 86.8,
+          "title": "课后练习"
+        },
+        {
+          "t": 98.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 57.5,
+          "q": "计算：(-2x²y)³ = ?",
+          "options": [
+            "-8x⁶y³",
+            "8x⁶y³",
+            "-6x⁶y³",
+            "-8x⁵y³"
+          ],
+          "answer": 0,
+          "explain": "积的乘方：(ab)ⁿ = aⁿbⁿ，(-2)³ = -8，x² 的立方是 x⁶，所以结果为 -8x⁶y³。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s02",
+      "title": "整式的乘法",
+      "grade": "七年级下册",
+      "chapter": "第一章 整式的乘除",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s02.mp4",
+      "ppt": "pptx/lesson-7b-s02.pptx",
+      "poster": "videos/lesson-7b-s02.jpg",
+      "duration": 119.1,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 48.2,
+          "title": "互动"
+        },
+        {
+          "t": 57.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 84.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 97.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 49.2,
+          "q": "计算：(x + 3)(x - 3) = ?",
+          "options": [
+            "x² - 9",
+            "x² + 9",
+            "x² - 6x + 9",
+            "x² - 3"
+          ],
+          "answer": 0,
+          "explain": "平方差公式：(a + b)(a - b) = a² - b²，得 x² - 9。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s03",
+      "title": "乘法公式",
+      "grade": "七年级下册",
+      "chapter": "第一章 整式的乘除",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s03.mp4",
+      "ppt": "pptx/lesson-7b-s03.pptx",
+      "poster": "videos/lesson-7b-s03.jpg",
+      "duration": 100.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 41.1,
+          "title": "互动"
+        },
+        {
+          "t": 49.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 69.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 83.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 42.1,
+          "q": "当 x=7 时，(x+1)² 的值是（ ）",
+          "options": [
+            "62",
+            "50",
+            "65",
+            "64"
+          ],
+          "answer": 3,
+          "explain": "完全平方公式：(x+1)²=x²+2x+1，代入得 49+14+1=64。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s04",
+      "title": "整式的除法",
+      "grade": "七年级下册",
+      "chapter": "第一章 整式的乘除",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s04.mp4",
+      "ppt": "pptx/lesson-7b-s04.pptx",
+      "poster": "videos/lesson-7b-s04.jpg",
+      "duration": 70.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 33.3,
+          "title": "互动"
+        },
+        {
+          "t": 42.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 55.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 34.3,
+          "q": "计算：(2x)³ 的系数是（ ）",
+          "options": [
+            "6",
+            "4",
+            "9",
+            "8"
+          ],
+          "answer": 3,
+          "explain": "积的乘方等于各因式分别乘方：(2x)³=8 x³。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s05",
+      "title": "两条直线的位置关系",
+      "grade": "七年级下册",
+      "chapter": "第二章 相交线与平行线",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s05.mp4",
+      "ppt": "pptx/lesson-7b-s05.pptx",
+      "poster": "videos/lesson-7b-s05.jpg",
+      "duration": 82.2,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.5,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.8,
+          "title": "互动"
+        },
+        {
+          "t": 46.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.8,
+          "q": "同一平面内，垂直于同一条直线的两条直线？",
+          "options": [
+            "互相平行",
+            "互相垂直",
+            "相交但不垂直",
+            "无法确定"
+          ],
+          "answer": 0,
+          "explain": "在同一平面内，垂直于同一直线的两条直线互相平行。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s06",
+      "title": "探索直线平行的条件",
+      "grade": "七年级下册",
+      "chapter": "第二章 相交线与平行线",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s06.mp4",
+      "ppt": "pptx/lesson-7b-s06.pptx",
+      "poster": "videos/lesson-7b-s06.jpg",
+      "duration": 81.2,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 34.2,
+          "title": "互动"
+        },
+        {
+          "t": 46.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 66.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 35.2,
+          "q": "已知 AB∥CD，点 E 在两平行线之间，∠BAE=23°，∠DCE=38°，则 ∠AEC= ? 度",
+          "options": [
+            "61",
+            "15",
+            "119",
+            "71"
+          ],
+          "answer": 0,
+          "explain": "过点 E 作平行线，∠AEC=∠BAE+∠DCE=23+38=61°。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s07",
+      "title": "平行线的性质",
+      "grade": "七年级下册",
+      "chapter": "第二章 相交线与平行线",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s07.mp4",
+      "ppt": "pptx/lesson-7b-s07.pptx",
+      "poster": "videos/lesson-7b-s07.jpg",
+      "duration": 102.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 21.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 40.6,
+          "title": "互动"
+        },
+        {
+          "t": 52.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 71.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 89.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 41.6,
+          "q": "已知 AB∥CD，点 E 在两平行线之间，∠BAE=40°，∠DCE=53°，则 ∠AEC= ? 度",
+          "options": [
+            "103",
+            "93",
+            "13",
+            "87"
+          ],
+          "answer": 1,
+          "explain": "过点 E 作平行线，∠AEC=∠BAE+∠DCE=40+53=93°。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s08",
+      "title": "感受可能性",
+      "grade": "七年级下册",
+      "chapter": "第三章 概率初步",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s08.mp4",
+      "ppt": "pptx/lesson-7b-s08.pptx",
+      "poster": "videos/lesson-7b-s08.jpg",
+      "duration": 85.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.5,
+          "title": "例题精讲"
+        },
+        {
+          "t": 43.4,
+          "title": "互动"
+        },
+        {
+          "t": 50.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 44.4,
+          "q": "下列事件中，是不可能事件的是？",
+          "options": [
+            "买一张彩票中一等奖",
+            "掷一枚骰子出现 7 点",
+            "明天会下雨",
+            "抛一枚硬币正面朝上"
+          ],
+          "answer": 1,
+          "explain": "骰子上只有 1～6 点，不可能出现 7 点。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s09",
+      "title": "频率的稳定性",
+      "grade": "七年级下册",
+      "chapter": "第三章 概率初步",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s09.mp4",
+      "ppt": "pptx/lesson-7b-s09.pptx",
+      "poster": "videos/lesson-7b-s09.jpg",
+      "duration": 87.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 31.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.7,
+          "title": "互动"
+        },
+        {
+          "t": 51.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 64.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.7,
+          "q": "一个不透明袋中有 3 个红球、2 个白球，除颜色外都相同，任摸一球，摸到白球的概率是？",
+          "options": [
+            "2/5",
+            "3/5",
+            "1/2",
+            "2/3"
+          ],
+          "answer": 0,
+          "explain": "共 5 个球，白球 2 个，概率为 2/5。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s10",
+      "title": "等可能事件的概率",
+      "grade": "七年级下册",
+      "chapter": "第三章 概率初步",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s10.mp4",
+      "ppt": "pptx/lesson-7b-s10.pptx",
+      "poster": "videos/lesson-7b-s10.jpg",
+      "duration": 84.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 43.1,
+          "title": "互动"
+        },
+        {
+          "t": 50.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 44.1,
+          "q": "下列事件中，是不可能事件的是？",
+          "options": [
+            "买一张彩票中一等奖",
+            "掷一枚骰子出现 7 点",
+            "明天会下雨",
+            "抛一枚硬币正面朝上"
+          ],
+          "answer": 1,
+          "explain": "骰子上只有 1～6 点，不可能出现 7 点。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s11",
+      "title": "认识三角形",
+      "grade": "七年级下册",
+      "chapter": "第四章 三角形",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s11.mp4",
+      "ppt": "pptx/lesson-7b-s11.pptx",
+      "poster": "videos/lesson-7b-s11.jpg",
+      "duration": 78.1,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 24.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.1,
+          "title": "互动"
+        },
+        {
+          "t": 44.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 61.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.1,
+          "q": "下列长度的三条线段能组成三角形的是？",
+          "options": [
+            "2, 3, 4",
+            "1, 2, 4",
+            "3, 3, 6",
+            "1, 3, 5"
+          ],
+          "answer": 0,
+          "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s12",
+      "title": "全等三角形",
+      "grade": "七年级下册",
+      "chapter": "第四章 三角形",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s12.mp4",
+      "ppt": "pptx/lesson-7b-s12.pptx",
+      "poster": "videos/lesson-7b-s12.jpg",
+      "duration": 90.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 42.7,
+          "title": "互动"
+        },
+        {
+          "t": 50.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 68.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 43.7,
+          "q": "下列长度的三条线段能组成三角形的是？",
+          "options": [
+            "2, 3, 4",
+            "1, 2, 4",
+            "3, 3, 6",
+            "1, 3, 5"
+          ],
+          "answer": 0,
+          "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s13",
+      "title": "探索三角形全等的条件",
+      "grade": "七年级下册",
+      "chapter": "第四章 三角形",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s13.mp4",
+      "ppt": "pptx/lesson-7b-s13.pptx",
+      "poster": "videos/lesson-7b-s13.jpg",
+      "duration": 87.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 46.0,
+          "title": "互动"
+        },
+        {
+          "t": 53.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 70.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 47.0,
+          "q": "下列长度的三条线段能组成三角形的是？",
+          "options": [
+            "2, 3, 4",
+            "1, 2, 4",
+            "3, 3, 6",
+            "1, 3, 5"
+          ],
+          "answer": 0,
+          "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s14",
+      "title": "利用三角形全等测距离",
+      "grade": "七年级下册",
+      "chapter": "第四章 三角形",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s14.mp4",
+      "ppt": "pptx/lesson-7b-s14.pptx",
+      "poster": "videos/lesson-7b-s14.jpg",
+      "duration": 86.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 41.3,
+          "title": "互动"
+        },
+        {
+          "t": 48.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 66.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 42.3,
+          "q": "下列长度的三条线段能组成三角形的是？",
+          "options": [
+            "2, 3, 4",
+            "1, 2, 4",
+            "3, 3, 6",
+            "1, 3, 5"
+          ],
+          "answer": 0,
+          "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s15",
+      "title": "轴对称及其性质",
+      "grade": "七年级下册",
+      "chapter": "第五章 图形的轴对称",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s15.mp4",
+      "ppt": "pptx/lesson-7b-s15.pptx",
+      "poster": "videos/lesson-7b-s15.jpg",
+      "duration": 99.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 34.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 51.5,
+          "title": "互动"
+        },
+        {
+          "t": 58.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 74.1,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 52.5,
+          "q": "等边三角形有多少条对称轴？",
+          "options": [
+            "1 条",
+            "2 条",
+            "3 条",
+            "无数条"
+          ],
+          "answer": 2,
+          "explain": "等边三角形有三条对称轴，分别是三条边的垂直平分线。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s16",
+      "title": "简单的轴对称图形",
+      "grade": "七年级下册",
+      "chapter": "第五章 图形的轴对称",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s16.mp4",
+      "ppt": "pptx/lesson-7b-s16.pptx",
+      "poster": "videos/lesson-7b-s16.jpg",
+      "duration": 84.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 43.9,
+          "title": "互动"
+        },
+        {
+          "t": 52.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 66.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 44.9,
+          "q": "下列图形中，是轴对称图形但不是中心对称图形的是？",
+          "options": [
+            "等边三角形",
+            "矩形",
+            "圆",
+            "菱形"
+          ],
+          "answer": 0,
+          "explain": "等边三角形是轴对称图形，但不是中心对称图形；矩形、圆、菱形都是中心对称图形。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s17",
+      "title": "现实中的变量",
+      "grade": "七年级下册",
+      "chapter": "第六章 变量之间的关系",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s17.mp4",
+      "ppt": "pptx/lesson-7b-s17.pptx",
+      "poster": "videos/lesson-7b-s17.jpg",
+      "duration": 81.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.4,
+          "title": "互动"
+        },
+        {
+          "t": 51.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 61.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.4,
+          "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+          "options": [
+            "s = 50t",
+            "s = 50 + t",
+            "t = 50s",
+            "s = 50/t"
+          ],
+          "answer": 0,
+          "explain": "路程 = 速度 × 时间，所以 s = 50t。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s18",
+      "title": "用表格表示变量之间的关系",
+      "grade": "七年级下册",
+      "chapter": "第六章 变量之间的关系",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s18.mp4",
+      "ppt": "pptx/lesson-7b-s18.pptx",
+      "poster": "videos/lesson-7b-s18.jpg",
+      "duration": 79.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.9,
+          "title": "互动"
+        },
+        {
+          "t": 51.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 60.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.9,
+          "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+          "options": [
+            "s = 50t",
+            "s = 50 + t",
+            "t = 50s",
+            "s = 50/t"
+          ],
+          "answer": 0,
+          "explain": "路程 = 速度 × 时间，所以 s = 50t。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s19",
+      "title": "用关系式表示变量之间的关系",
+      "grade": "七年级下册",
+      "chapter": "第六章 变量之间的关系",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s19.mp4",
+      "ppt": "pptx/lesson-7b-s19.pptx",
+      "poster": "videos/lesson-7b-s19.jpg",
+      "duration": 83.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 41.0,
+          "title": "互动"
+        },
+        {
+          "t": 53.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 62.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 42.0,
+          "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+          "options": [
+            "s = 50t",
+            "s = 50 + t",
+            "t = 50s",
+            "s = 50/t"
+          ],
+          "answer": 0,
+          "explain": "路程 = 速度 × 时间，所以 s = 50t。",
+          "xp": 5
+        }
+      ],
+      "category": "七年级下册"
+    },
+    {
+      "id": "7b-s20",
+      "title": "用图象表示变量之间的关系",
+      "grade": "七年级下册",
+      "chapter": "第六章 变量之间的关系",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "blue",
+      "xp": 20,
+      "url": "videos/lesson-7b-s20.mp4",
+      "ppt": "pptx/lesson-7b-s20.pptx",
+      "poster": "videos/lesson-7b-s20.jpg",
+      "duration": 73.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 35.9,
+          "title": "互动"
+        },
+        {
+          "t": 48.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 57.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 36.9,
+          "q": "汽车以 50 km/h 的速度匀速行驶，行驶路程 s(km) 与时间 t(h) 之间的关系式是？",
+          "options": [
+            "s = 50t",
+            "s = 50 + t",
+            "t = 50s",
+            "s = 50/t"
+          ],
+          "answer": 0,
+          "explain": "路程 = 速度 × 时间，所以 s = 50t。",
           "xp": 5
         }
       ],
