@@ -151,7 +151,7 @@
     function urlsFor(el, def){
       // If element has data-mirror="repo/relative/path", try mirrors of that path first, then the origin URL.
       var rel = el.getAttribute('data-mirror');
-      if (rel) { var c = chain(rel); c.push(el.getAttribute('src') || def || ''); return c; }
+      if (rel) { var c = chain(rel); c.pop(); c.push(el.getAttribute('src') || def || ''); return c; }
       return chain(el.getAttribute('src') || def || '');
     }
     var imgs = document.querySelectorAll('img[src]');
@@ -179,7 +179,7 @@
             var s = srcEl.getAttribute('src');
             var dmem = srcEl.getAttribute('data-mirror');
             if (!isLocal(s) && !dmem) return;
-            var urls = dmem ? (function(){ var c = chain(dmem); c.push(s); return c; })() : chain(s), idx = 0;
+            var urls = dmem ? (function(){ var c = chain(dmem); c.pop(); c.push(s); return c; })() : chain(s), idx = 0;
             function next(){ idx++; if (idx < urls.length){ srcEl.src = urls[idx]; vid.load(); } }
             function arm(){ var t = setTimeout(function(){ if (vid.readyState < 1) next(); }, 7000); srcEl.onerror = function(){ clearTimeout(t); next(); }; }
             srcEl.src = urls[0]; arm(); vid.load();
