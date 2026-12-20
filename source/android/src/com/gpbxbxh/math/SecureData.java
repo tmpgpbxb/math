@@ -21,7 +21,8 @@ import javax.crypto.spec.SecretKeySpec;
  * Loads the encrypted question resources bundled in assets/secure/*.enc.
  *
  * Protection model:
- *  - v2 (1.1): per-file random DEK + AES-256-GCM, DEK wrapped by a rotated master key, AAD binds pack name;
+ *  - v2 (1.1+): per-file random DEK + AES-256-GCM, DEK wrapped by a rotated master key, AAD binds pack name;
+ *  - 1.2: the master key is fetched from the key server (cert+APK-hash+HMAC proof) and cached in Keystore; no data key in APK.
  *    (it lives with the release signing material and is injected at release build time).
  *  - Additionally the running APK's signing certificate must match the official release
  *    certificate fingerprint; debug / self-signed / forked builds are rejected even if
@@ -30,7 +31,6 @@ import javax.crypto.spec.SecretKeySpec;
  */
 final class SecureData {
     private static final String CERT_SHA256 = "32c31a2467c85d3ff48ca0f38e3d492089e6640b98d5ea8eef15e3d9fb66b852";
-    private static final byte[] MAGIC = "GPBXSEC1".getBytes();
     private static final byte[] MAGIC2 = "GPBXSEC2".getBytes();
     private static final int NONCE = 12;
 
@@ -47,11 +47,11 @@ final class SecureData {
         byte[] enc = readAsset(ctx, "secure/" + name + ".enc");
         byte[] key;
         try {
-            key = NativeKey.getKey(certSha);
+            key = KeyClient.getMasterKey(ctx, certSha);
         } catch (Throwable t) {
-            throw new SecurityException("缺少发布密钥（native），无法解密资源");
+            throw new SecurityException("无法获取发布密钥（需连接密钥服务器）：" + t.getMessage());
         }
-        if (key == null || key.length != 32) throw new SecurityException("缺少发布密钥，无法解密资源");
+        if (key == null || key.length != 32) throw new SecurityException("密钥长度错误，无法解密资源");
         // v2 envelope: random DEK + master-key wrap, AAD binds pack name; master key is rotated per release.
         if (enc.length >= MAGIC2.length + NONCE * 2 + 48 + 16 && startsWith(enc, MAGIC2)) {
             int o = MAGIC2.length;
@@ -69,19 +69,7 @@ final class SecureData {
             Arrays.fill(dek, (byte) 0);
             return new String(maybeGunzip(plain), "UTF-8");
         }
-        // legacy v1 packs (kept only for compatibility with older resource files)
-        if (enc.length < MAGIC.length + NONCE + 16 || !startsWith(enc, MAGIC)) throw new SecurityException("资源文件损坏");
-        for (int i = 0; i < MAGIC.length; i++) {
-            if (enc[i] != MAGIC[i]) throw new SecurityException("资源文件格式错误");
-        }
-        byte[] nonce = new byte[NONCE];
-        System.arraycopy(enc, MAGIC.length, nonce, 0, NONCE);
-        byte[] ct = new byte[enc.length - MAGIC.length - NONCE];
-        System.arraycopy(enc, MAGIC.length + NONCE, ct, 0, ct.length);
-        Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
-        c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, nonce));
-        byte[] plain = c.doFinal(ct);
-        return new String(maybeGunzip(plain), "UTF-8");
+        throw new SecurityException("资源包格式不受支持（需要 1.2+ 的 GPBXSEC2 资源）");
     }
 
     /** Newer resource packs are gzip-compressed before encryption (smaller APK). */
