@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -63,6 +64,7 @@ public class MainActivity extends Activity {
     private String vCat = null;
     private LinearLayout vList;
     private HorizontalScrollView vChips;
+    private UnitAccordion videoAcc;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -395,7 +397,7 @@ public class MainActivity extends Activity {
         });
         pathHead.addView(refresh);
         root.addView(pathHead);
-        TextView phSub = Ui.text(this, "按教材每一节，一个课时一个视频：知识讲解 → 例题 → 互动 → 课后练习 → 小结；旧版全书复习课也保留在下方。", 13, Ui.ON_SURFACE_VARIANT, false);
+        TextView phSub = Ui.text(this, "按教材单元折叠展示：点击单元标签展开/收起；每个课时一个视频：知识讲解 → 例题 → 互动 → 课后练习 → 小结。", 13, Ui.ON_SURFACE_VARIANT, false);
         phSub.setLineSpacing(Ui.dp(this, 2), 1.05f);
         phSub.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 12));
         root.addView(phSub);
@@ -443,7 +445,7 @@ public class MainActivity extends Activity {
 
         sv.addView(root);
 
-        // load path
+        // load path (collapsible unit tabs)
         Net.getFresh(BASE + "data/lessons.json?t=" + System.currentTimeMillis(), new Net.Cb() {
             public void done(String body, Exception error) {
                 if (seq != homeSeq || isFinishing()) return;
@@ -458,84 +460,7 @@ public class MainActivity extends Activity {
                     JSONObject o = new JSONObject(body);
                     JSONArray units = o.optJSONArray("units");
                     Set<String> doneSet = prefs().getStringSet("done_lessons", new HashSet<String>());
-                    int unitNo = 0;
-                    for (int u = 0; units != null && u < units.length(); u++) {
-                        JSONObject unit = units.optJSONObject(u);
-                        if (unit == null) continue;
-                        JSONArray ls = unit.optJSONArray("lessons");
-                        if (ls == null || ls.length() == 0) continue;
-                        unitNo++;
-                        String colorName = unit.optString("color", "green");
-                        int uc = unitColor(colorName);
-                        int ud = unitDark(colorName);
-                        // unit header card
-                        LinearLayout uhWrap = new LinearLayout(MainActivity.this);
-                        uhWrap.setOrientation(LinearLayout.VERTICAL);
-                        uhWrap.setBackgroundDrawable(Ui.round(Ui.SURFACE_CONTAINER, 20, MainActivity.this));
-                        uhWrap.setPadding(Ui.dp(MainActivity.this, 14), Ui.dp(MainActivity.this, 10), Ui.dp(MainActivity.this, 14), Ui.dp(MainActivity.this, 10));
-                        LinearLayout uh = Ui.row(MainActivity.this);
-                        TextView badge = Ui.text(MainActivity.this, "单元 " + unitNo, 12, ud, true);
-                        badge.setBackgroundDrawable(Ui.round(uc, 8, MainActivity.this));
-                        badge.setPadding(Ui.dp(MainActivity.this, 10), Ui.dp(MainActivity.this, 4), Ui.dp(MainActivity.this, 10), Ui.dp(MainActivity.this, 4));
-                        uh.addView(badge);
-                        TextView ut = Ui.text(MainActivity.this, "  " + unit.optString("title", ""), 17, Ui.ON_SURFACE, true);
-                        uh.addView(ut);
-                        uh.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(0, 1, 1f));
-                        uh.addView(Ui.text(MainActivity.this, ls.length() + " 课时", 12, Ui.ON_SURFACE_VARIANT, false));
-                        uhWrap.addView(uh);
-                        pathBox.addView(uhWrap, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-                        // nodes
-                        for (int i = 0; i < ls.length(); i++) {
-                            final JSONObject l = ls.optJSONObject(i);
-                            if (l == null) continue;
-                            final String id = l.optString("id", "");
-                            boolean isDone = doneSet.contains(id);
-                            View line = new View(MainActivity.this);
-                            line.setBackgroundColor(Ui.OUTLINE_VARIANT);
-                            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 2), Ui.dp(MainActivity.this, 18));
-                            llp.gravity = Gravity.CENTER_HORIZONTAL;
-                            pathBox.addView(line, llp);
-                            LinearLayout row = new LinearLayout(MainActivity.this);
-                            row.setOrientation(LinearLayout.HORIZONTAL);
-                            row.setGravity(Gravity.CENTER_VERTICAL);
-                            int side = (i % 2 == 0) ? 1 : 0;
-                            if (side == 1) row.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 20), 1));
-                            LinearLayout node = new LinearLayout(MainActivity.this);
-                            node.setOrientation(LinearLayout.VERTICAL);
-                            node.setGravity(Gravity.CENTER_HORIZONTAL);
-                            node.setPadding(Ui.dp(MainActivity.this, 4), 0, Ui.dp(MainActivity.this, 4), 0);
-                            FrameLayout circle = new FrameLayout(MainActivity.this);
-                            int circleBg = isDone ? Ui.PRIMARY : Ui.SURFACE_CONTAINER_HIGH;
-                            circle.setBackgroundDrawable(Ui.ripple(circleBg, 32, MainActivity.this));
-                            circle.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 64), Ui.dp(MainActivity.this, 64)));
-                            ImageView ni = Ui.icon(MainActivity.this, isDone ? R.drawable.ic_check : R.drawable.ic_play,
-                                    isDone ? Ui.ON_PRIMARY : Ui.ON_SURFACE_VARIANT, 26);
-                            circle.addView(ni, new FrameLayout.LayoutParams(Ui.dp(MainActivity.this, 26), Ui.dp(MainActivity.this, 26), Gravity.CENTER));
-                            node.addView(circle);
-                            String ttl = l.optString("title", "课时");
-                            TextView nt = Ui.text(MainActivity.this, ttl, 15, Ui.ON_SURFACE, true);
-                            nt.setGravity(Gravity.CENTER);
-                            nt.setPadding(0, Ui.dp(MainActivity.this, 8), 0, 0);
-                            node.addView(nt);
-                            String meta = l.optString("desc", "");
-                            TextView nd = Ui.text(MainActivity.this, meta, 11.5f, Ui.ON_SURFACE_VARIANT, false);
-                            nd.setGravity(Gravity.CENTER);
-                            nd.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
-                            node.addView(nd);
-                            int secs = (int) Math.round(l.optDouble("duration", 0));
-                            String xp = "+" + l.optInt("xp", 20) + " XP" + (isDone ? " · 已完成" : "");
-                            TextView nm = Ui.text(MainActivity.this, (secs > 0 ? String.format("%d:%02d", secs / 60, secs % 60) + " · " : "") + xp, 11, isDone ? Ui.PRIMARY : Ui.ON_SURFACE_VARIANT, true);
-                            nm.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
-                            node.addView(nm);
-                            node.setOnClickListener(new View.OnClickListener() {
-                                public void onClick(View v) { openLesson(l); }
-                            });
-                            row.addView(node);
-                            if (side == 0) row.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 20), 1));
-                            pathBox.addView(row, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-                        }
-                        pathBox.addView(Ui.spacer(MainActivity.this, 10));
-                    }
+                    new UnitAccordion(pathBox, units, doneSet, "open_home_unit").build();
                 } catch (Exception e) {
                     pathBox.addView(Ui.text(MainActivity.this, "学习路径解析失败：" + e.getMessage(), 13, Ui.ERROR, false));
                 }
@@ -951,6 +876,171 @@ public class MainActivity extends Activity {
 
     /* ------------------------------------------------------------ videos */
 
+    private class UnitAccordion {
+        final LinearLayout container;
+        final JSONArray units;
+        final Set<String> doneSet;
+        final String prefKey;
+        final List<JSONObject> unitList = new ArrayList<JSONObject>();
+        final List<JSONArray> lessonsList = new ArrayList<JSONArray>();
+        final List<LinearLayout> cards = new ArrayList<LinearLayout>();
+        final List<LinearLayout> heads = new ArrayList<LinearLayout>();
+        final List<LinearLayout> bodies = new ArrayList<LinearLayout>();
+        final List<ImageView> chevrons = new ArrayList<ImageView>();
+        final List<Boolean> built = new ArrayList<Boolean>();
+        int open = -1;
+
+        UnitAccordion(LinearLayout container, JSONArray units, Set<String> doneSet, String prefKey) {
+            this.container = container; this.units = units; this.doneSet = doneSet; this.prefKey = prefKey;
+        }
+
+        void build() {
+            container.removeAllViews();
+            unitList.clear(); lessonsList.clear(); cards.clear(); heads.clear(); bodies.clear(); chevrons.clear(); built.clear();
+            if (units == null) return;
+            int unitNo = 0;
+            for (int u = 0; u < units.length(); u++) {
+                JSONObject unit = units.optJSONObject(u);
+                if (unit == null) continue;
+                JSONArray ls = unit.optJSONArray("lessons");
+                if (ls == null || ls.length() == 0) continue;
+                unitList.add(unit); lessonsList.add(ls);
+                final int idx = unitNo;
+                unitNo++;
+                int total = ls.length(), done = 0;
+                for (int i = 0; i < total; i++) {
+                    JSONObject l = ls.optJSONObject(i);
+                    if (l != null && doneSet.contains(l.optString("id", ""))) done++;
+                }
+                int uc = unitColor(unit.optString("color", "green"));
+                int ud = unitDark(unit.optString("color", "green"));
+                final LinearLayout wrap = new LinearLayout(MainActivity.this);
+                wrap.setOrientation(LinearLayout.VERTICAL);
+                wrap.setBackgroundDrawable(Ui.rippleStroke(Ui.SURFACE_CONTAINER_LOWEST, Ui.OUTLINE_VARIANT, 16, MainActivity.this));
+                final LinearLayout head = new LinearLayout(MainActivity.this);
+                head.setOrientation(LinearLayout.HORIZONTAL);
+                head.setGravity(Gravity.CENTER_VERTICAL);
+                head.setPadding(Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 12), Ui.dp(MainActivity.this, 10), Ui.dp(MainActivity.this, 12));
+                head.setBackgroundDrawable(Ui.ripple(Ui.SURFACE_CONTAINER_LOWEST, 16, MainActivity.this));
+                TextView badge = Ui.text(MainActivity.this, "单元 " + (idx + 1), 11, ud, true);
+                badge.setBackgroundDrawable(Ui.round(uc, 8, MainActivity.this));
+                badge.setPadding(Ui.dp(MainActivity.this, 8), Ui.dp(MainActivity.this, 3), Ui.dp(MainActivity.this, 8), Ui.dp(MainActivity.this, 3));
+                head.addView(badge);
+                TextView title = Ui.text(MainActivity.this, "  " + unit.optString("title", ""), 16, Ui.ON_SURFACE, true);
+                title.setSingleLine(true);
+                title.setEllipsize(TextUtils.TruncateAt.END);
+                LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                tlp.leftMargin = Ui.dp(MainActivity.this, 6);
+                head.addView(title, tlp);
+                TextView cnt = Ui.text(MainActivity.this, done + "/" + total, 12, done > 0 && done == total ? Ui.PRIMARY : Ui.ON_SURFACE_VARIANT, true);
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                clp.leftMargin = Ui.dp(MainActivity.this, 6);
+                head.addView(cnt, clp);
+                ImageView chev = Ui.icon(MainActivity.this, R.drawable.ic_chevron, Ui.ON_SURFACE_VARIANT, 22);
+                LinearLayout.LayoutParams chlp = new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 22), Ui.dp(MainActivity.this, 22));
+                chlp.leftMargin = Ui.dp(MainActivity.this, 4);
+                head.addView(chev, chlp);
+                wrap.addView(head);
+                final LinearLayout body = new LinearLayout(MainActivity.this);
+                body.setOrientation(LinearLayout.VERTICAL);
+                body.setPadding(Ui.dp(MainActivity.this, 8), Ui.dp(MainActivity.this, 2), Ui.dp(MainActivity.this, 8), Ui.dp(MainActivity.this, 8));
+                body.setVisibility(View.GONE);
+                wrap.addView(body);
+                head.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { toggle(idx); }
+                });
+                LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                wlp.bottomMargin = Ui.dp(MainActivity.this, 10);
+                container.addView(wrap, wlp);
+                cards.add(wrap); heads.add(head); bodies.add(body); chevrons.add(chev); built.add(false);
+            }
+            int want = prefs().getInt(prefKey, -1);
+            open = -1;
+            if (want >= 0 && want < bodies.size()) openUnit(want, true);
+        }
+
+        void toggle(int idx) {
+            if (open == idx) {
+                closeUnit(idx); open = -1;
+                prefs().edit().putInt(prefKey, -1).apply();
+            } else {
+                if (open >= 0) closeUnit(open);
+                openUnit(idx, true); open = idx;
+                prefs().edit().putInt(prefKey, idx).apply();
+            }
+        }
+
+        void openUnit(int idx, boolean scroll) {
+            if (!built.get(idx)) { buildRows(idx); built.set(idx, true); }
+            bodies.get(idx).setVisibility(View.VISIBLE);
+            chevrons.get(idx).setRotation(90f);
+            heads.get(idx).setBackgroundDrawable(Ui.ripple(Ui.SECONDARY_CONTAINER, 16, MainActivity.this));
+        }
+
+        void closeUnit(int idx) {
+            bodies.get(idx).setVisibility(View.GONE);
+            chevrons.get(idx).setRotation(0f);
+            heads.get(idx).setBackgroundDrawable(Ui.ripple(Ui.SURFACE_CONTAINER_LOWEST, 16, MainActivity.this));
+        }
+
+        void buildRows(int idx) {
+            JSONObject unit = unitList.get(idx);
+            JSONArray ls = lessonsList.get(idx);
+            int uc = unitColor(unit.optString("color", "green"));
+            int ud = unitDark(unit.optString("color", "green"));
+            LinearLayout body = bodies.get(idx);
+            body.removeAllViews();
+            for (int i = 0; i < ls.length(); i++) {
+                final JSONObject l = ls.optJSONObject(i);
+                if (l == null) continue;
+                String id = l.optString("id", "");
+                boolean isDone = doneSet.contains(id);
+                LinearLayout row = new LinearLayout(MainActivity.this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(Ui.dp(MainActivity.this, 8), Ui.dp(MainActivity.this, 8), Ui.dp(MainActivity.this, 8), Ui.dp(MainActivity.this, 8));
+                row.setBackgroundDrawable(Ui.ripple(Ui.SURFACE, 12, MainActivity.this));
+                FrameLayout icWrap = new FrameLayout(MainActivity.this);
+                icWrap.setBackgroundDrawable(Ui.round(isDone ? Ui.PRIMARY : uc, 20, MainActivity.this));
+                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(Ui.dp(MainActivity.this, 40), Ui.dp(MainActivity.this, 40));
+                row.addView(icWrap, ilp);
+                ImageView ic = Ui.icon(MainActivity.this, isDone ? R.drawable.ic_check : R.drawable.ic_play, isDone ? Ui.ON_PRIMARY : ud, 20);
+                icWrap.addView(ic, new FrameLayout.LayoutParams(Ui.dp(MainActivity.this, 20), Ui.dp(MainActivity.this, 20), Gravity.CENTER));
+                LinearLayout col = new LinearLayout(MainActivity.this);
+                col.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout.LayoutParams colp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                colp.leftMargin = Ui.dp(MainActivity.this, 10);
+                TextView t = Ui.text(MainActivity.this, l.optString("title", "课时"), 15, Ui.ON_SURFACE, true);
+                t.setSingleLine(true);
+                t.setEllipsize(TextUtils.TruncateAt.END);
+                col.addView(t);
+                String sub = l.optString("subtitle", l.optString("desc", ""));
+                if (sub.length() > 0) {
+                    TextView st = Ui.text(MainActivity.this, sub, 12, Ui.ON_SURFACE_VARIANT, false);
+                    st.setSingleLine(true);
+                    st.setEllipsize(TextUtils.TruncateAt.END);
+                    st.setPadding(0, Ui.dp(MainActivity.this, 1), 0, 0);
+                    col.addView(st);
+                }
+                int secs = (int) Math.round(l.optDouble("duration", 0));
+                String meta = (secs > 0 ? String.format("%d:%02d", secs / 60, secs % 60) + " · " : "") + "+" + l.optInt("xp", 20) + " XP";
+                if (isDone) meta += " · 已完成";
+                if (l.optJSONArray("quizzes") != null && l.optJSONArray("quizzes").length() > 0) meta += " · 含互动题";
+                if (l.optString("ppt", "").length() > 0) meta += " · 有 PPT";
+                TextView mt = Ui.text(MainActivity.this, meta, 11.5f, isDone ? Ui.PRIMARY : Ui.ON_SURFACE_VARIANT, false);
+                mt.setPadding(0, Ui.dp(MainActivity.this, 2), 0, 0);
+                col.addView(mt);
+                row.addView(col, colp);
+                row.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { openLesson(l); }
+                });
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                rlp.bottomMargin = Ui.dp(MainActivity.this, 4);
+                body.addView(row, rlp);
+            }
+        }
+    }
+
     private View buildVideo() {
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(Ui.SURFACE);
@@ -958,16 +1048,13 @@ public class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 100));
         root.addView(Ui.text(this, "课时视频", 22, Ui.ON_SURFACE, true));
-        TextView sub = Ui.text(this, "一个课时一个视频：知识讲解 → 例题精讲 → 互动答题 → 课后练习 → 小结；可下载对应 PPT，看视频时能互动答题。", 13, Ui.ON_SURFACE_VARIANT, false);
+        final TextView sub = Ui.text(this, "教材 125 节 · 141 个视频；按单元折叠，点击单元标签展开/收起。一个课时一个视频：知识讲解 → 例题精讲 → 互动答题 → 课后练习 → 小结。", 13, Ui.ON_SURFACE_VARIANT, false);
         sub.setLineSpacing(Ui.dp(this, 2), 1.05f);
         sub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
         root.addView(sub);
-        vChips = new HorizontalScrollView(this);
-        vChips.setHorizontalScrollBarEnabled(false);
-        root.addView(vChips);
         vList = new LinearLayout(this);
         vList.setOrientation(LinearLayout.VERTICAL);
-        vList.setPadding(0, Ui.dp(this, 10), 0, 0);
+        vList.setPadding(0, Ui.dp(this, 2), 0, 0);
         root.addView(vList);
         sv.addView(root);
 
@@ -984,21 +1071,16 @@ public class MainActivity extends Activity {
                 try {
                     JSONObject o = new JSONObject(body);
                     JSONArray units = o.optJSONArray("units");
-                    allLessons.clear();
+                    int total = 0;
                     for (int u = 0; units != null && u < units.length(); u++) {
                         JSONObject unit = units.optJSONObject(u);
-                        if (unit == null) continue;
-                        JSONArray ls = unit.optJSONArray("lessons");
-                        for (int i = 0; ls != null && i < ls.length(); i++) {
-                            JSONObject l = ls.optJSONObject(i);
-                            if (l == null) continue;
-                            if (l.optString("grade", "").length() == 0) l.put("grade", unit.optString("title", ""));
-                            l.put("unitColor", unit.optString("color", "green"));
-                            allLessons.add(l);
-                        }
+                        JSONArray ls = unit == null ? null : unit.optJSONArray("lessons");
+                        if (ls != null) total += ls.length();
                     }
-                    buildVCats();
-                    applyCat(null);
+                    sub.setText("共 " + total + " 个视频 · 按教材单元折叠，点击单元标签展开/收起；每个课时一个视频（含互动题与 PPT）。");
+                    Set<String> doneSet = prefs().getStringSet("done_lessons", new HashSet<String>());
+                    videoAcc = new UnitAccordion(vList, units, doneSet, "open_video_unit");
+                    videoAcc.build();
                 } catch (Exception e) {
                     vList.addView(Ui.text(MainActivity.this, "课时数据解析失败：" + e.getMessage(), 13, Ui.ERROR, false));
                 }
