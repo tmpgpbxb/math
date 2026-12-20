@@ -88,7 +88,7 @@ $abis = @(@('arm64-v8a', 'aarch64-linux-android21'), @('armeabi-v7a', 'armv7a-li
 foreach ($a in $abis) {
   $dir = Join-Path $libOut $a[0]
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
-  & $clang "--target=$($a[1])" "--sysroot=$sysroot" '-shared' '-fPIC' '-O2' '-s' '-Wl,--build-id=none' '-o' (Join-Path $dir 'libgpbxbnative.so') $cgen 2>&1 | Out-Null
+  & $clang "--target=$($a[1])" "--sysroot=$sysroot" '-shared' '-fPIC' '-O2' '-s' '-Wl,--build-id=none' '-Wl,-z,max-page-size=16384' '-o' (Join-Path $dir 'libgpbxbnative.so') $cgen 2>&1 | Out-Null
   if ($LASTEXITCODE -ne 0) { throw "native build failed: $($a[0])" }
   Write-Output ("   " + $a[0] + " ok")
 }
