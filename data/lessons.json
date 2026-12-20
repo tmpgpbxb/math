@@ -2261,6 +2261,1270 @@
               "xp": 5
             }
           ]
+        },
+        {
+          "id": "8a-s01",
+          "title": "探索勾股定理",
+          "grade": "八年级上册",
+          "chapter": "第一章 勾股定理",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s01.mp4",
+          "ppt": "pptx/lesson-8a-s01.pptx",
+          "poster": "videos/lesson-8a-s01.jpg",
+          "duration": 92.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 44.7,
+              "title": "互动"
+            },
+            {
+              "t": 53.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 71.9,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 45.7,
+              "q": "直角三角形两直角边为 6 和 8，则斜边上的中线长为？",
+              "options": [
+                "5",
+                "10",
+                "4",
+                "6"
+              ],
+              "answer": 0,
+              "explain": "斜边为 √(6² + 8²) = 10，直角三角形斜边上的中线等于斜边的一半，为 5。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s02",
+          "title": "一定是直角三角形吗",
+          "grade": "八年级上册",
+          "chapter": "第一章 勾股定理",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s02.mp4",
+          "ppt": "pptx/lesson-8a-s02.pptx",
+          "poster": "videos/lesson-8a-s02.jpg",
+          "duration": 81.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 24.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.4,
+              "title": "互动"
+            },
+            {
+              "t": 48.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 65.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.4,
+              "q": "若三角形三边长分别为 8、15、17，则它的面积是？",
+              "options": [
+                "60",
+                "120",
+                "68",
+                "240"
+              ],
+              "answer": 0,
+              "explain": "8² + 15² = 289 = 17²，是直角三角形，面积为 8 × 15 ÷ 2 = 60。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s03",
+          "title": "勾股定理的应用",
+          "grade": "八年级上册",
+          "chapter": "第一章 勾股定理",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s03.mp4",
+          "ppt": "pptx/lesson-8a-s03.pptx",
+          "poster": "videos/lesson-8a-s03.jpg",
+          "duration": 74.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 35.0,
+              "title": "互动"
+            },
+            {
+              "t": 43.6,
+              "title": "课后练习"
+            },
+            {
+              "t": 59.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 36.0,
+              "q": "直角三角形的两条直角边为 12 和 16，斜边为？",
+              "options": [
+                "19",
+                "20",
+                "21",
+                "28"
+              ],
+              "answer": 1,
+              "explain": "斜边 = √(12² + 16²) = √400 = 20。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s04",
+          "title": "认识实数",
+          "grade": "八年级上册",
+          "chapter": "第二章 实数",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s04.mp4",
+          "ppt": "pptx/lesson-8a-s04.pptx",
+          "poster": "videos/lesson-8a-s04.jpg",
+          "duration": 80.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.5,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.8,
+              "title": "互动"
+            },
+            {
+              "t": 51.8,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.8,
+              "q": "√16 的平方根是？",
+              "options": [
+                "±2",
+                "2",
+                "-2",
+                "±4"
+              ],
+              "answer": 0,
+              "explain": "√16 = 4，4 的平方根是 ±2。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s05",
+          "title": "平方根与立方根",
+          "grade": "八年级上册",
+          "chapter": "第二章 实数",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s05.mp4",
+          "ppt": "pptx/lesson-8a-s05.pptx",
+          "poster": "videos/lesson-8a-s05.jpg",
+          "duration": 103.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 22.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 48.8,
+              "title": "互动"
+            },
+            {
+              "t": 55.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 74.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 88.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 49.8,
+              "q": "化简：√48 = ?",
+              "options": [
+                "4√3",
+                "5√3",
+                "3√4",
+                "√48"
+              ],
+              "answer": 0,
+              "explain": "48 = 4² × 3，所以 √48 = 4√3。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s06",
+          "title": "二次根式",
+          "grade": "八年级上册",
+          "chapter": "第二章 实数",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s06.mp4",
+          "ppt": "pptx/lesson-8a-s06.pptx",
+          "poster": "videos/lesson-8a-s06.jpg",
+          "duration": 110.3,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 33.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 51.9,
+              "title": "互动"
+            },
+            {
+              "t": 58.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 75.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 85.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 52.9,
+              "q": "化简：√45 = ?",
+              "options": [
+                "3√5",
+                "4√5",
+                "5√3",
+                "√45"
+              ],
+              "answer": 0,
+              "explain": "45 = 3² × 5，所以 √45 = 3√5。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s07",
+          "title": "确定位置",
+          "grade": "八年级上册",
+          "chapter": "第三章 位置与坐标",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s07.mp4",
+          "ppt": "pptx/lesson-8a-s07.pptx",
+          "poster": "videos/lesson-8a-s07.jpg",
+          "duration": 77.3,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 26.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 36.5,
+              "title": "互动"
+            },
+            {
+              "t": 45.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 58.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 37.5,
+              "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
+              "options": [
+                "(-3, 4)",
+                "(3, 4)",
+                "(-3, -4)",
+                "(4, -3)"
+              ],
+              "answer": 0,
+              "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s08",
+          "title": "平面直角坐标系",
+          "grade": "八年级上册",
+          "chapter": "第三章 位置与坐标",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s08.mp4",
+          "ppt": "pptx/lesson-8a-s08.pptx",
+          "poster": "videos/lesson-8a-s08.jpg",
+          "duration": 111.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 33.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.7,
+              "title": "互动"
+            },
+            {
+              "t": 54.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 73.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 87.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.7,
+              "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
+              "options": [
+                "(-3, 4)",
+                "(3, 4)",
+                "(-3, -4)",
+                "(4, -3)"
+              ],
+              "answer": 0,
+              "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s09",
+          "title": "轴对称与坐标变化",
+          "grade": "八年级上册",
+          "chapter": "第三章 位置与坐标",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s09.mp4",
+          "ppt": "pptx/lesson-8a-s09.pptx",
+          "poster": "videos/lesson-8a-s09.jpg",
+          "duration": 81.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.2,
+              "title": "互动"
+            },
+            {
+              "t": 47.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 61.4,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.2,
+              "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
+              "options": [
+                "(-3, 4)",
+                "(3, 4)",
+                "(-3, -4)",
+                "(4, -3)"
+              ],
+              "answer": 0,
+              "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s10",
+          "title": "函数",
+          "grade": "八年级上册",
+          "chapter": "第四章 一次函数",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s10.mp4",
+          "ppt": "pptx/lesson-8a-s10.pptx",
+          "poster": "videos/lesson-8a-s10.jpg",
+          "duration": 97.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.8,
+              "title": "互动"
+            },
+            {
+              "t": 54.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 75.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.8,
+              "q": "一次函数 y = 2x - 3 的图象不经过第几象限？",
+              "options": [
+                "第一象限",
+                "第二象限",
+                "第三象限",
+                "第四象限"
+              ],
+              "answer": 1,
+              "explain": "k = 2 > 0，b = -3 < 0，图象经过第一、三、四象限，不经过第二象限。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s11",
+          "title": "认识一次函数",
+          "grade": "八年级上册",
+          "chapter": "第四章 一次函数",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s11.mp4",
+          "ppt": "pptx/lesson-8a-s11.pptx",
+          "poster": "videos/lesson-8a-s11.jpg",
+          "duration": 93.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.9,
+              "title": "互动"
+            },
+            {
+              "t": 55.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 71.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.9,
+              "q": "一次函数 y = -2x + 5，当 x = -3 时，y = ?",
+              "options": [
+                "11",
+                "13",
+                "1",
+                "-11"
+              ],
+              "answer": 0,
+              "explain": "代入得 y = -2 × (-3) + 5 = 11。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s12",
+          "title": "一次函数的图象",
+          "grade": "八年级上册",
+          "chapter": "第四章 一次函数",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s12.mp4",
+          "ppt": "pptx/lesson-8a-s12.pptx",
+          "poster": "videos/lesson-8a-s12.jpg",
+          "duration": 83.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 24.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 40.0,
+              "title": "互动"
+            },
+            {
+              "t": 49.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 67.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 41.0,
+              "q": "一次函数 y = 3x + 5，当 x = -3 时，y = ?",
+              "options": [
+                "-2",
+                "-14",
+                "4",
+                "-4"
+              ],
+              "answer": 3,
+              "explain": "代入得 y = 3 × (-3) + 5 = -4。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s13",
+          "title": "一次函数的应用",
+          "grade": "八年级上册",
+          "chapter": "第四章 一次函数",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s13.mp4",
+          "ppt": "pptx/lesson-8a-s13.pptx",
+          "poster": "videos/lesson-8a-s13.jpg",
+          "duration": 76.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 21.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 35.7,
+              "title": "互动"
+            },
+            {
+              "t": 44.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.4,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 36.7,
+              "q": "一次函数 y = 2x - 3 的图象不经过第几象限？",
+              "options": [
+                "第一象限",
+                "第二象限",
+                "第三象限",
+                "第四象限"
+              ],
+              "answer": 1,
+              "explain": "k = 2 > 0，b = -3 < 0，图象经过第一、三、四象限，不经过第二象限。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s14",
+          "title": "认识二元一次方程组",
+          "grade": "八年级上册",
+          "chapter": "第五章 二元一次方程组",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s14.mp4",
+          "ppt": "pptx/lesson-8a-s14.pptx",
+          "poster": "videos/lesson-8a-s14.jpg",
+          "duration": 93.1,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.5,
+              "title": "互动"
+            },
+            {
+              "t": 54.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 71.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.5,
+              "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+              "options": [
+                "x = 3, y = 3",
+                "x = 2, y = 4",
+                "x = 4, y = 2",
+                "x = 1, y = 5"
+              ],
+              "answer": 0,
+              "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s15",
+          "title": "二元一次方程组的解法",
+          "grade": "八年级上册",
+          "chapter": "第五章 二元一次方程组",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s15.mp4",
+          "ppt": "pptx/lesson-8a-s15.pptx",
+          "poster": "videos/lesson-8a-s15.jpg",
+          "duration": 77.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 22.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.3,
+              "title": "互动"
+            },
+            {
+              "t": 46.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.3,
+              "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+              "options": [
+                "x = 3, y = 3",
+                "x = 2, y = 4",
+                "x = 4, y = 2",
+                "x = 1, y = 5"
+              ],
+              "answer": 0,
+              "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s16",
+          "title": "二元一次方程组的应用",
+          "grade": "八年级上册",
+          "chapter": "第五章 二元一次方程组",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s16.mp4",
+          "ppt": "pptx/lesson-8a-s16.pptx",
+          "poster": "videos/lesson-8a-s16.jpg",
+          "duration": 75.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 22.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 36.7,
+              "title": "互动"
+            },
+            {
+              "t": 45.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 62.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 37.7,
+              "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+              "options": [
+                "x = 3, y = 3",
+                "x = 2, y = 4",
+                "x = 4, y = 2",
+                "x = 1, y = 5"
+              ],
+              "answer": 0,
+              "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s17",
+          "title": "二元一次方程与一次函数",
+          "grade": "八年级上册",
+          "chapter": "第五章 二元一次方程组",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s17.mp4",
+          "ppt": "pptx/lesson-8a-s17.pptx",
+          "poster": "videos/lesson-8a-s17.jpg",
+          "duration": 93.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 31.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.7,
+              "title": "互动"
+            },
+            {
+              "t": 54.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 72.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.7,
+              "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+              "options": [
+                "x = 3, y = 3",
+                "x = 2, y = 4",
+                "x = 4, y = 2",
+                "x = 1, y = 5"
+              ],
+              "answer": 0,
+              "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s18",
+          "title": "三元一次方程组",
+          "grade": "八年级上册",
+          "chapter": "第五章 二元一次方程组",
+          "subtitle": "第 5 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s18.mp4",
+          "ppt": "pptx/lesson-8a-s18.pptx",
+          "poster": "videos/lesson-8a-s18.jpg",
+          "duration": 91.1,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 44.3,
+              "title": "互动"
+            },
+            {
+              "t": 52.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 70.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 45.3,
+              "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+              "options": [
+                "x = 3, y = 3",
+                "x = 2, y = 4",
+                "x = 4, y = 2",
+                "x = 1, y = 5"
+              ],
+              "answer": 0,
+              "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s19",
+          "title": "平均数与方差",
+          "grade": "八年级上册",
+          "chapter": "第六章 数据的分析",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s19.mp4",
+          "ppt": "pptx/lesson-8a-s19.pptx",
+          "poster": "videos/lesson-8a-s19.jpg",
+          "duration": 116.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 44.2,
+              "title": "互动"
+            },
+            {
+              "t": 54.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 76.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 95.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 45.2,
+              "q": "数据 3, 4, 4, 5, 9 的平均数、中位数、众数分别是？",
+              "options": [
+                "5，4，4",
+                "4，4，4",
+                "5，5，4",
+                "5，4，5"
+              ],
+              "answer": 0,
+              "explain": "平均数 (3+4+4+5+9)÷5 = 5；中位数是 4；众数是 4。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s20",
+          "title": "中位数与箱线图",
+          "grade": "八年级上册",
+          "chapter": "第六章 数据的分析",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s20.mp4",
+          "ppt": "pptx/lesson-8a-s20.pptx",
+          "poster": "videos/lesson-8a-s20.jpg",
+          "duration": 89.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 43.9,
+              "title": "互动"
+            },
+            {
+              "t": 52.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 69.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 44.9,
+              "q": "数据 10、6、11、11、12 的平均数是？",
+              "options": [
+                "50",
+                "9",
+                "11",
+                "10"
+              ],
+              "answer": 3,
+              "explain": "平均数 = (10+6+11+11+12) ÷ 5 = 10。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s21",
+          "title": "哪个团队收益大",
+          "grade": "八年级上册",
+          "chapter": "第六章 数据的分析",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s21.mp4",
+          "ppt": "pptx/lesson-8a-s21.pptx",
+          "poster": "videos/lesson-8a-s21.jpg",
+          "duration": 90.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 27.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 42.8,
+              "title": "互动"
+            },
+            {
+              "t": 51.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 71.1,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 43.8,
+              "q": "数据 13、3、9、9、1 的平均数是？",
+              "options": [
+                "8",
+                "6",
+                "35",
+                "7"
+              ],
+              "answer": 3,
+              "explain": "平均数 = (13+3+9+9+1) ÷ 5 = 7。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s22",
+          "title": "为什么要证明",
+          "grade": "八年级上册",
+          "chapter": "第七章 证明",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s22.mp4",
+          "ppt": "pptx/lesson-8a-s22.pptx",
+          "poster": "videos/lesson-8a-s22.jpg",
+          "duration": 76.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.8,
+              "title": "互动"
+            },
+            {
+              "t": 46.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 55.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.8,
+              "q": "下列命题中，是真命题的是？",
+              "options": [
+                "同旁内角互补，两直线平行",
+                "相等的角是对顶角",
+                "若 a² = b²，则 a = b",
+                "三个角对应相等的两个三角形全等"
+              ],
+              "answer": 0,
+              "explain": "同旁内角互补，两直线平行，是真命题；其余都是假命题。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s23",
+          "title": "认识证明",
+          "grade": "八年级上册",
+          "chapter": "第七章 证明",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s23.mp4",
+          "ppt": "pptx/lesson-8a-s23.pptx",
+          "poster": "videos/lesson-8a-s23.jpg",
+          "duration": 77.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.6,
+              "title": "例题精讲"
+            },
+            {
+              "t": 40.1,
+              "title": "互动"
+            },
+            {
+              "t": 47.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 56.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 41.1,
+              "q": "下列命题中，是真命题的是？",
+              "options": [
+                "同旁内角互补，两直线平行",
+                "相等的角是对顶角",
+                "若 a² = b²，则 a = b",
+                "三个角对应相等的两个三角形全等"
+              ],
+              "answer": 0,
+              "explain": "同旁内角互补，两直线平行，是真命题；其余都是假命题。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
+        },
+        {
+          "id": "8a-s24",
+          "title": "平行线的证明",
+          "grade": "八年级上册",
+          "chapter": "第七章 证明",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "green",
+          "xp": 20,
+          "url": "videos/lesson-8a-s24.mp4",
+          "ppt": "pptx/lesson-8a-s24.pptx",
+          "poster": "videos/lesson-8a-s24.jpg",
+          "duration": 69.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 36.3,
+              "title": "互动"
+            },
+            {
+              "t": 43.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 52.1,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 37.3,
+              "q": "下列命题中，是真命题的是？",
+              "options": [
+                "同旁内角互补，两直线平行",
+                "相等的角是对顶角",
+                "若 a² = b²，则 a = b",
+                "三个角对应相等的两个三角形全等"
+              ],
+              "answer": 0,
+              "explain": "同旁内角互补，两直线平行，是真命题；其余都是假命题。",
+              "xp": 5
+            }
+          ],
+          "category": "八年级上册"
         }
       ]
     },
@@ -4913,6 +6177,1270 @@
           ],
           "answer": 0,
           "explain": "17² - 8² = 289 - 64 = 225，√225 = 15。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s01",
+      "title": "探索勾股定理",
+      "grade": "八年级上册",
+      "chapter": "第一章 勾股定理",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s01.mp4",
+      "ppt": "pptx/lesson-8a-s01.pptx",
+      "poster": "videos/lesson-8a-s01.jpg",
+      "duration": 92.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 44.7,
+          "title": "互动"
+        },
+        {
+          "t": 53.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 71.9,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 45.7,
+          "q": "直角三角形两直角边为 6 和 8，则斜边上的中线长为？",
+          "options": [
+            "5",
+            "10",
+            "4",
+            "6"
+          ],
+          "answer": 0,
+          "explain": "斜边为 √(6² + 8²) = 10，直角三角形斜边上的中线等于斜边的一半，为 5。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s02",
+      "title": "一定是直角三角形吗",
+      "grade": "八年级上册",
+      "chapter": "第一章 勾股定理",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s02.mp4",
+      "ppt": "pptx/lesson-8a-s02.pptx",
+      "poster": "videos/lesson-8a-s02.jpg",
+      "duration": 81.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 24.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.4,
+          "title": "互动"
+        },
+        {
+          "t": 48.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 65.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.4,
+          "q": "若三角形三边长分别为 8、15、17，则它的面积是？",
+          "options": [
+            "60",
+            "120",
+            "68",
+            "240"
+          ],
+          "answer": 0,
+          "explain": "8² + 15² = 289 = 17²，是直角三角形，面积为 8 × 15 ÷ 2 = 60。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s03",
+      "title": "勾股定理的应用",
+      "grade": "八年级上册",
+      "chapter": "第一章 勾股定理",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s03.mp4",
+      "ppt": "pptx/lesson-8a-s03.pptx",
+      "poster": "videos/lesson-8a-s03.jpg",
+      "duration": 74.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 35.0,
+          "title": "互动"
+        },
+        {
+          "t": 43.6,
+          "title": "课后练习"
+        },
+        {
+          "t": 59.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 36.0,
+          "q": "直角三角形的两条直角边为 12 和 16，斜边为？",
+          "options": [
+            "19",
+            "20",
+            "21",
+            "28"
+          ],
+          "answer": 1,
+          "explain": "斜边 = √(12² + 16²) = √400 = 20。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s04",
+      "title": "认识实数",
+      "grade": "八年级上册",
+      "chapter": "第二章 实数",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s04.mp4",
+      "ppt": "pptx/lesson-8a-s04.pptx",
+      "poster": "videos/lesson-8a-s04.jpg",
+      "duration": 80.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.5,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.8,
+          "title": "互动"
+        },
+        {
+          "t": 51.8,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.8,
+          "q": "√16 的平方根是？",
+          "options": [
+            "±2",
+            "2",
+            "-2",
+            "±4"
+          ],
+          "answer": 0,
+          "explain": "√16 = 4，4 的平方根是 ±2。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s05",
+      "title": "平方根与立方根",
+      "grade": "八年级上册",
+      "chapter": "第二章 实数",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s05.mp4",
+      "ppt": "pptx/lesson-8a-s05.pptx",
+      "poster": "videos/lesson-8a-s05.jpg",
+      "duration": 103.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 22.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 48.8,
+          "title": "互动"
+        },
+        {
+          "t": 55.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 74.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 88.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 49.8,
+          "q": "化简：√48 = ?",
+          "options": [
+            "4√3",
+            "5√3",
+            "3√4",
+            "√48"
+          ],
+          "answer": 0,
+          "explain": "48 = 4² × 3，所以 √48 = 4√3。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s06",
+      "title": "二次根式",
+      "grade": "八年级上册",
+      "chapter": "第二章 实数",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s06.mp4",
+      "ppt": "pptx/lesson-8a-s06.pptx",
+      "poster": "videos/lesson-8a-s06.jpg",
+      "duration": 110.3,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 33.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 51.9,
+          "title": "互动"
+        },
+        {
+          "t": 58.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 75.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 85.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 52.9,
+          "q": "化简：√45 = ?",
+          "options": [
+            "3√5",
+            "4√5",
+            "5√3",
+            "√45"
+          ],
+          "answer": 0,
+          "explain": "45 = 3² × 5，所以 √45 = 3√5。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s07",
+      "title": "确定位置",
+      "grade": "八年级上册",
+      "chapter": "第三章 位置与坐标",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s07.mp4",
+      "ppt": "pptx/lesson-8a-s07.pptx",
+      "poster": "videos/lesson-8a-s07.jpg",
+      "duration": 77.3,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 26.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 36.5,
+          "title": "互动"
+        },
+        {
+          "t": 45.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 58.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 37.5,
+          "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
+          "options": [
+            "(-3, 4)",
+            "(3, 4)",
+            "(-3, -4)",
+            "(4, -3)"
+          ],
+          "answer": 0,
+          "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s08",
+      "title": "平面直角坐标系",
+      "grade": "八年级上册",
+      "chapter": "第三章 位置与坐标",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s08.mp4",
+      "ppt": "pptx/lesson-8a-s08.pptx",
+      "poster": "videos/lesson-8a-s08.jpg",
+      "duration": 111.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 33.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.7,
+          "title": "互动"
+        },
+        {
+          "t": 54.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 73.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 87.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.7,
+          "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
+          "options": [
+            "(-3, 4)",
+            "(3, 4)",
+            "(-3, -4)",
+            "(4, -3)"
+          ],
+          "answer": 0,
+          "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s09",
+      "title": "轴对称与坐标变化",
+      "grade": "八年级上册",
+      "chapter": "第三章 位置与坐标",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s09.mp4",
+      "ppt": "pptx/lesson-8a-s09.pptx",
+      "poster": "videos/lesson-8a-s09.jpg",
+      "duration": 81.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.2,
+          "title": "互动"
+        },
+        {
+          "t": 47.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 61.4,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.2,
+          "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
+          "options": [
+            "(-3, 4)",
+            "(3, 4)",
+            "(-3, -4)",
+            "(4, -3)"
+          ],
+          "answer": 0,
+          "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s10",
+      "title": "函数",
+      "grade": "八年级上册",
+      "chapter": "第四章 一次函数",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s10.mp4",
+      "ppt": "pptx/lesson-8a-s10.pptx",
+      "poster": "videos/lesson-8a-s10.jpg",
+      "duration": 97.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.8,
+          "title": "互动"
+        },
+        {
+          "t": 54.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 75.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.8,
+          "q": "一次函数 y = 2x - 3 的图象不经过第几象限？",
+          "options": [
+            "第一象限",
+            "第二象限",
+            "第三象限",
+            "第四象限"
+          ],
+          "answer": 1,
+          "explain": "k = 2 > 0，b = -3 < 0，图象经过第一、三、四象限，不经过第二象限。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s11",
+      "title": "认识一次函数",
+      "grade": "八年级上册",
+      "chapter": "第四章 一次函数",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s11.mp4",
+      "ppt": "pptx/lesson-8a-s11.pptx",
+      "poster": "videos/lesson-8a-s11.jpg",
+      "duration": 93.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.9,
+          "title": "互动"
+        },
+        {
+          "t": 55.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 71.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.9,
+          "q": "一次函数 y = -2x + 5，当 x = -3 时，y = ?",
+          "options": [
+            "11",
+            "13",
+            "1",
+            "-11"
+          ],
+          "answer": 0,
+          "explain": "代入得 y = -2 × (-3) + 5 = 11。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s12",
+      "title": "一次函数的图象",
+      "grade": "八年级上册",
+      "chapter": "第四章 一次函数",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s12.mp4",
+      "ppt": "pptx/lesson-8a-s12.pptx",
+      "poster": "videos/lesson-8a-s12.jpg",
+      "duration": 83.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 24.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 40.0,
+          "title": "互动"
+        },
+        {
+          "t": 49.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 67.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 41.0,
+          "q": "一次函数 y = 3x + 5，当 x = -3 时，y = ?",
+          "options": [
+            "-2",
+            "-14",
+            "4",
+            "-4"
+          ],
+          "answer": 3,
+          "explain": "代入得 y = 3 × (-3) + 5 = -4。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s13",
+      "title": "一次函数的应用",
+      "grade": "八年级上册",
+      "chapter": "第四章 一次函数",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s13.mp4",
+      "ppt": "pptx/lesson-8a-s13.pptx",
+      "poster": "videos/lesson-8a-s13.jpg",
+      "duration": 76.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 21.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 35.7,
+          "title": "互动"
+        },
+        {
+          "t": 44.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.4,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 36.7,
+          "q": "一次函数 y = 2x - 3 的图象不经过第几象限？",
+          "options": [
+            "第一象限",
+            "第二象限",
+            "第三象限",
+            "第四象限"
+          ],
+          "answer": 1,
+          "explain": "k = 2 > 0，b = -3 < 0，图象经过第一、三、四象限，不经过第二象限。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s14",
+      "title": "认识二元一次方程组",
+      "grade": "八年级上册",
+      "chapter": "第五章 二元一次方程组",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s14.mp4",
+      "ppt": "pptx/lesson-8a-s14.pptx",
+      "poster": "videos/lesson-8a-s14.jpg",
+      "duration": 93.1,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.5,
+          "title": "互动"
+        },
+        {
+          "t": 54.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 71.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.5,
+          "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+          "options": [
+            "x = 3, y = 3",
+            "x = 2, y = 4",
+            "x = 4, y = 2",
+            "x = 1, y = 5"
+          ],
+          "answer": 0,
+          "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s15",
+      "title": "二元一次方程组的解法",
+      "grade": "八年级上册",
+      "chapter": "第五章 二元一次方程组",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s15.mp4",
+      "ppt": "pptx/lesson-8a-s15.pptx",
+      "poster": "videos/lesson-8a-s15.jpg",
+      "duration": 77.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 22.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.3,
+          "title": "互动"
+        },
+        {
+          "t": 46.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.3,
+          "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+          "options": [
+            "x = 3, y = 3",
+            "x = 2, y = 4",
+            "x = 4, y = 2",
+            "x = 1, y = 5"
+          ],
+          "answer": 0,
+          "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s16",
+      "title": "二元一次方程组的应用",
+      "grade": "八年级上册",
+      "chapter": "第五章 二元一次方程组",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s16.mp4",
+      "ppt": "pptx/lesson-8a-s16.pptx",
+      "poster": "videos/lesson-8a-s16.jpg",
+      "duration": 75.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 22.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 36.7,
+          "title": "互动"
+        },
+        {
+          "t": 45.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 62.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 37.7,
+          "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+          "options": [
+            "x = 3, y = 3",
+            "x = 2, y = 4",
+            "x = 4, y = 2",
+            "x = 1, y = 5"
+          ],
+          "answer": 0,
+          "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s17",
+      "title": "二元一次方程与一次函数",
+      "grade": "八年级上册",
+      "chapter": "第五章 二元一次方程组",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s17.mp4",
+      "ppt": "pptx/lesson-8a-s17.pptx",
+      "poster": "videos/lesson-8a-s17.jpg",
+      "duration": 93.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 31.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.7,
+          "title": "互动"
+        },
+        {
+          "t": 54.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 72.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.7,
+          "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+          "options": [
+            "x = 3, y = 3",
+            "x = 2, y = 4",
+            "x = 4, y = 2",
+            "x = 1, y = 5"
+          ],
+          "answer": 0,
+          "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s18",
+      "title": "三元一次方程组",
+      "grade": "八年级上册",
+      "chapter": "第五章 二元一次方程组",
+      "subtitle": "第 5 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s18.mp4",
+      "ppt": "pptx/lesson-8a-s18.pptx",
+      "poster": "videos/lesson-8a-s18.jpg",
+      "duration": 91.1,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 44.3,
+          "title": "互动"
+        },
+        {
+          "t": 52.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 70.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 45.3,
+          "q": "方程组 x + y = 6，2x - y = 3 的解是？",
+          "options": [
+            "x = 3, y = 3",
+            "x = 2, y = 4",
+            "x = 4, y = 2",
+            "x = 1, y = 5"
+          ],
+          "answer": 0,
+          "explain": "两式相加得 3x = 9，x = 3；代入得 y = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s19",
+      "title": "平均数与方差",
+      "grade": "八年级上册",
+      "chapter": "第六章 数据的分析",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s19.mp4",
+      "ppt": "pptx/lesson-8a-s19.pptx",
+      "poster": "videos/lesson-8a-s19.jpg",
+      "duration": 116.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 44.2,
+          "title": "互动"
+        },
+        {
+          "t": 54.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 76.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 95.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 45.2,
+          "q": "数据 3, 4, 4, 5, 9 的平均数、中位数、众数分别是？",
+          "options": [
+            "5，4，4",
+            "4，4，4",
+            "5，5，4",
+            "5，4，5"
+          ],
+          "answer": 0,
+          "explain": "平均数 (3+4+4+5+9)÷5 = 5；中位数是 4；众数是 4。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s20",
+      "title": "中位数与箱线图",
+      "grade": "八年级上册",
+      "chapter": "第六章 数据的分析",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s20.mp4",
+      "ppt": "pptx/lesson-8a-s20.pptx",
+      "poster": "videos/lesson-8a-s20.jpg",
+      "duration": 89.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 43.9,
+          "title": "互动"
+        },
+        {
+          "t": 52.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 69.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 44.9,
+          "q": "数据 10、6、11、11、12 的平均数是？",
+          "options": [
+            "50",
+            "9",
+            "11",
+            "10"
+          ],
+          "answer": 3,
+          "explain": "平均数 = (10+6+11+11+12) ÷ 5 = 10。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s21",
+      "title": "哪个团队收益大",
+      "grade": "八年级上册",
+      "chapter": "第六章 数据的分析",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s21.mp4",
+      "ppt": "pptx/lesson-8a-s21.pptx",
+      "poster": "videos/lesson-8a-s21.jpg",
+      "duration": 90.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 27.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 42.8,
+          "title": "互动"
+        },
+        {
+          "t": 51.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 71.1,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 43.8,
+          "q": "数据 13、3、9、9、1 的平均数是？",
+          "options": [
+            "8",
+            "6",
+            "35",
+            "7"
+          ],
+          "answer": 3,
+          "explain": "平均数 = (13+3+9+9+1) ÷ 5 = 7。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s22",
+      "title": "为什么要证明",
+      "grade": "八年级上册",
+      "chapter": "第七章 证明",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s22.mp4",
+      "ppt": "pptx/lesson-8a-s22.pptx",
+      "poster": "videos/lesson-8a-s22.jpg",
+      "duration": 76.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.8,
+          "title": "互动"
+        },
+        {
+          "t": 46.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 55.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.8,
+          "q": "下列命题中，是真命题的是？",
+          "options": [
+            "同旁内角互补，两直线平行",
+            "相等的角是对顶角",
+            "若 a² = b²，则 a = b",
+            "三个角对应相等的两个三角形全等"
+          ],
+          "answer": 0,
+          "explain": "同旁内角互补，两直线平行，是真命题；其余都是假命题。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s23",
+      "title": "认识证明",
+      "grade": "八年级上册",
+      "chapter": "第七章 证明",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s23.mp4",
+      "ppt": "pptx/lesson-8a-s23.pptx",
+      "poster": "videos/lesson-8a-s23.jpg",
+      "duration": 77.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.6,
+          "title": "例题精讲"
+        },
+        {
+          "t": 40.1,
+          "title": "互动"
+        },
+        {
+          "t": 47.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 56.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 41.1,
+          "q": "下列命题中，是真命题的是？",
+          "options": [
+            "同旁内角互补，两直线平行",
+            "相等的角是对顶角",
+            "若 a² = b²，则 a = b",
+            "三个角对应相等的两个三角形全等"
+          ],
+          "answer": 0,
+          "explain": "同旁内角互补，两直线平行，是真命题；其余都是假命题。",
+          "xp": 5
+        }
+      ],
+      "category": "八年级上册"
+    },
+    {
+      "id": "8a-s24",
+      "title": "平行线的证明",
+      "grade": "八年级上册",
+      "chapter": "第七章 证明",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "green",
+      "xp": 20,
+      "url": "videos/lesson-8a-s24.mp4",
+      "ppt": "pptx/lesson-8a-s24.pptx",
+      "poster": "videos/lesson-8a-s24.jpg",
+      "duration": 69.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 36.3,
+          "title": "互动"
+        },
+        {
+          "t": 43.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 52.1,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 37.3,
+          "q": "下列命题中，是真命题的是？",
+          "options": [
+            "同旁内角互补，两直线平行",
+            "相等的角是对顶角",
+            "若 a² = b²，则 a = b",
+            "三个角对应相等的两个三角形全等"
+          ],
+          "answer": 0,
+          "explain": "同旁内角互补，两直线平行，是真命题；其余都是假命题。",
           "xp": 5
         }
       ],
