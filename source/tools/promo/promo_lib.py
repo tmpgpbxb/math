@@ -11,9 +11,9 @@ import wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, FPS = 1920, 1080, 24
+W, H, FPS = 1920, 1080, 60
 FFMPEG = r"C:\Users\gj\AppData\Local\JianyingPro\Apps\11.5.0.14471\ffmpeg.exe"
-TTS_PS1 = r"C:\goupibxb\tools\promo\tts_promo.ps1"
+TTS_PS1 = r"C:\goupibxb\tools\promo\tts_promo_clear.ps1"
 FONT_B = r"C:\Windows\Fonts\msyhbd.ttc"
 FONT_R = r"C:\Windows\Fonts\msyh.ttc"
 
@@ -419,7 +419,7 @@ def build_audio(scenes, starts, durs, tts_files, workdir, total):
     _, bgm = wav_info(bgm_path)
     bgm = resample(bgm, 44100)
     bgm = bgm[:n]
-    mix[:len(bgm)] += bgm * 0.42
+    mix[:len(bgm)] += bgm * 0.26
     for sc, st, tts in zip(scenes, starts, tts_files):
         if not tts or not os.path.exists(tts):
             continue
@@ -455,8 +455,8 @@ def build(spec, out_mp4, workdir):
         if tts and os.path.exists(tts):
             s, x = wav_info(tts)
             sd = len(x) / float(s)
-        d = max(sc.get("min_dur", 4.5), sd + 0.75)
-        d = min(d, sc.get("max_dur", 11.0))
+        d = max(sc.get("min_dur", 4.5), sd + 1.05)
+        d = min(d, sc.get("max_dur", 22.0))
         durs.append(d)
         starts.append(t)
         t += d
