@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
@@ -21,6 +22,9 @@ import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -59,7 +63,12 @@ public class VideoActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     private FrameLayout root;
-    private LinearLayout mainCol, infoBox;
+    private LinearLayout mainCol, infoBox, bar, controls, fsTop, fsPanel;
+    private ImageView fsExit, fsPlay;
+    private TextView fsTitle;
+    private SeekBar fsSeek;
+    private TextView fsTime, fsSpeed, fsChapter;
+    private LinearLayout fsChapterWrap;
     private VideoView videoView;
     private MediaPlayer player;
     private FrameLayout stage;
@@ -112,8 +121,10 @@ public class VideoActivity extends Activity {
                     seekBar.setMax(dur);
                     seekBar.setProgress(pos);
                     timeLabel.setText(fmt(pos) + " / " + fmt(dur));
+                    if (fsSeek != null) { fsSeek.setMax(dur); fsSeek.setProgress(pos); fsTime.setText(fmt(pos) + " / " + fmt(dur)); }
                 }
                 bigPlay.setVisibility(videoView.isPlaying() || quizActive || doneShown ? View.GONE : View.VISIBLE);
+                if (fsPlay != null) fsPlay.setImageResource(videoView.isPlaying() ? R.drawable.ic_pause : R.drawable.ic_play);
                 if (chapterLabel != null && sections != null) {
                     String cur = "";
                     for (int i = 0; i < sections.length(); i++) {
@@ -121,6 +132,10 @@ public class VideoActivity extends Activity {
                         if (s != null && pos >= (int) (s.optDouble("t", 0) * 1000)) cur = s.optString("title", "");
                     }
                     if (cur.length() > 0 && !cur.equals(chapterLabel.getText().toString())) chapterLabel.setText(cur);
+                    if (fsChapter != null) {
+                        fsChapter.setText(cur);
+                        fsChapterWrap.setVisibility(View.GONE);
+                    }
                     highlightChapter(pos);
                 }
                 // interactive quizzes: pause when reaching their timestamp
@@ -176,7 +191,7 @@ public class VideoActivity extends Activity {
         mainCol.setBackgroundColor(Ui.SURFACE);
 
         // ---------------- top bar ----------------
-        LinearLayout bar = new LinearLayout(this);
+        bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
@@ -256,7 +271,7 @@ public class VideoActivity extends Activity {
         applyLayout();
 
         // ---------------- controls ----------------
-        LinearLayout controls = new LinearLayout(this);
+        controls = new LinearLayout(this);
         controls.setOrientation(LinearLayout.VERTICAL);
         controls.setBackgroundColor(Ui.SURFACE);
         controls.setPadding(Ui.dp(this, 12), Ui.dp(this, 4), Ui.dp(this, 12), Ui.dp(this, 6));
@@ -264,7 +279,7 @@ public class VideoActivity extends Activity {
         seekBar = new SeekBar(this);
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
-                if (fromUser) timeLabel.setText(fmt(progress) + " / " + fmt(duration));
+                if (fromUser) { timeLabel.setText(fmt(progress) + " / " + fmt(duration)); if (fsTime != null) fsTime.setText(fmt(progress) + " / " + fmt(duration)); }
             }
             public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
             public void onStopTrackingTouch(SeekBar sb) {
@@ -302,11 +317,7 @@ public class VideoActivity extends Activity {
         speedBtn = Ui.text(this, "1.0x", 12, Ui.BLUE, true);
         speedBtn.setPadding(Ui.dp(this, 7), Ui.dp(this, 6), Ui.dp(this, 7), Ui.dp(this, 6));
         speedBtn.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                speedIndex = (speedIndex + 1) % speeds.length;
-                speedBtn.setText(speeds[speedIndex] + "x");
-                applySpeed();
-            }
+            public void onClick(View v) { cycleSpeed(); }
         });
         row.addView(speedBtn);
         cacheBtn = Ui.text(this, "缓存", 12, Ui.PRIMARY_DARK, true);
@@ -366,6 +377,90 @@ public class VideoActivity extends Activity {
         root.addView(mainCol, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
+        // ---------------- fullscreen overlays (clean chrome) ----------------
+        fsTop = new LinearLayout(this);
+        fsTop.setOrientation(LinearLayout.HORIZONTAL);
+        fsTop.setGravity(Gravity.CENTER_VERTICAL);
+        fsTop.setPadding(Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 8));
+        fsTop.setBackgroundDrawable(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xCC000000, 0x00000000}));
+        fsExit = new ImageView(this);
+        fsExit.setImageResource(R.drawable.ic_back);
+        fsExit.setColorFilter(0xFFFFFFFF);
+        fsExit.setScaleType(ImageView.ScaleType.CENTER);
+        fsExit.setBackgroundDrawable(Ui.ripple(0x66000000, 20, this));
+        fsExit.setPadding(Ui.dp(this, 9), Ui.dp(this, 9), Ui.dp(this, 9), Ui.dp(this, 9));
+        fsExit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { setFullscreen(false); } });
+        LinearLayout.LayoutParams exlp = new LinearLayout.LayoutParams(Ui.dp(this, 38), Ui.dp(this, 38));
+        fsTop.addView(fsExit, exlp);
+        fsTitle = Ui.text(this, title, 15, 0xFFFFFFFF, true);
+        fsTitle.setSingleLine(true);
+        fsTitle.setEllipsize(TextUtils.TruncateAt.END);
+        fsTitle.setShadowLayer(3f, 0f, 1f, 0x99000000);
+        LinearLayout.LayoutParams ftlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        ftlp.leftMargin = Ui.dp(this, 10);
+        fsTop.addView(fsTitle, ftlp);
+        fsChapterWrap = new LinearLayout(this);
+        fsChapterWrap.setOrientation(LinearLayout.HORIZONTAL);
+        fsChapterWrap.setBackgroundDrawable(Ui.round(0x99000000, 12, this));
+        fsChapterWrap.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+        fsChapter = Ui.text(this, "", 11.5f, 0xFFFFFFFF, true);
+        fsChapterWrap.addView(fsChapter);
+        fsChapterWrap.setVisibility(View.GONE);
+        fsTop.addView(fsChapterWrap);
+        root.addView(fsTop, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP));
+
+        fsPanel = new LinearLayout(this);
+        fsPanel.setOrientation(LinearLayout.VERTICAL);
+        fsPanel.setPadding(Ui.dp(this, 14), Ui.dp(this, 6), Ui.dp(this, 14), Ui.dp(this, 12));
+        fsPanel.setBackgroundDrawable(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0xE6000000, 0x99000000}));
+        fsSeek = new SeekBar(this);
+        fsSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
+                if (fromUser) { timeLabel.setText(fmt(progress) + " / " + fmt(duration)); fsTime.setText(fmt(progress) + " / " + fmt(duration)); }
+            }
+            public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
+            public void onStopTrackingTouch(SeekBar sb) {
+                dragging = false;
+                videoView.seekTo(sb.getProgress());
+                if (videoView.isPlaying()) { videoView.start(); applySpeed(); }
+            }
+        });
+        fsPanel.addView(fsSeek, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout fsRow = new LinearLayout(this);
+        fsRow.setOrientation(LinearLayout.HORIZONTAL);
+        fsRow.setGravity(Gravity.CENTER_VERTICAL);
+        fsPlay = new ImageView(this);
+        fsPlay.setImageResource(R.drawable.ic_play);
+        fsPlay.setColorFilter(0xFFFFFFFF);
+        fsPlay.setScaleType(ImageView.ScaleType.CENTER);
+        fsPlay.setBackgroundDrawable(Ui.ripple(0x33FFFFFF, 20, this));
+        fsPlay.setPadding(Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
+        fsPlay.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { togglePlay(); } });
+        fsRow.addView(fsPlay, new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40)));
+        TextView fMinus = Ui.text(this, "-10s", 12, 0xFFFFFFFF, true);
+        fMinus.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 8));
+        fMinus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { seekBy(-10000); } });
+        fsRow.addView(fMinus);
+        TextView fPlus = Ui.text(this, "+10s", 12, 0xFFFFFFFF, true);
+        fPlus.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 8));
+        fPlus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { seekBy(10000); } });
+        fsRow.addView(fPlus);
+        fsTime = Ui.text(this, "00:00 / 00:00", 12, 0xFFDDDDDD, false);
+        fsTime.setPadding(Ui.dp(this, 6), 0, 0, 0);
+        fsRow.addView(fsTime);
+        fsRow.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        fsSpeed = Ui.text(this, "1.0x", 12, 0xFFFFFFFF, true);
+        fsSpeed.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 8));
+        fsSpeed.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cycleSpeed(); } });
+        fsRow.addView(fsSpeed);
+        TextView fExit = Ui.text(this, "退出全屏", 12, 0xFFFFFFFF, true);
+        fExit.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8));
+        fExit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { setFullscreen(false); } });
+        fsRow.addView(fExit);
+        fsPanel.addView(fsRow);
+        fsPanel.setVisibility(View.GONE);
+        root.addView(fsPanel, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
+
         // ---------------- quiz overlay (full screen) ----------------
         quizOverlay = new ScrollView(this);
         quizOverlay.setBackgroundColor(Ui.SURFACE);
@@ -415,6 +510,7 @@ public class VideoActivity extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         setContentView(root);
+        try { setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT); } catch (Exception ignored) {}
 
         // ---------------- player wiring ----------------
         videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
@@ -491,11 +587,35 @@ public class VideoActivity extends Activity {
         if (stage == null) return;
         int sw = getResources().getDisplayMetrics().widthPixels;
         int sh = getResources().getDisplayMetrics().heightPixels;
-        int h = landscape ? (int) (sh * 0.62) : (int) (sw * 9 / 16.0);
+        int rw = root != null && root.getWidth() > 0 ? root.getWidth() : sw;
+        int rh = root != null && root.getHeight() > 0 ? root.getHeight() : sh;
         ViewGroup.LayoutParams lp = stage.getLayoutParams();
-        lp.height = h;
-        stage.setLayoutParams(lp);
-        if (infoBox != null) infoBox.setVisibility(landscape ? View.GONE : View.VISIBLE);
+        if (landscape) {
+            if (bar != null) bar.setVisibility(View.GONE);
+            if (controls != null) controls.setVisibility(View.GONE);
+            if (infoBox != null) infoBox.setVisibility(View.GONE);
+            if (chapterLabel != null) chapterLabel.setVisibility(View.GONE);
+            if (fsTop != null) fsTop.setVisibility(View.GONE);
+            if (fsPanel != null) fsPanel.setVisibility(View.VISIBLE);
+            if (root != null) root.setBackgroundColor(0xFF000000);
+            lp.height = LinearLayout.LayoutParams.MATCH_PARENT;
+            stage.setLayoutParams(lp);
+            // fit the 16:9 video inside the full screen with black bars, never stretch
+            int vw = rw, vh = (int) (rw * 9f / 16f + 0.5f);
+            if (vh > rh) { vh = rh; vw = (int) (rh * 16f / 9f + 0.5f); }
+            videoView.setLayoutParams(new FrameLayout.LayoutParams(vw, vh, Gravity.CENTER));
+        } else {
+            if (bar != null) bar.setVisibility(View.VISIBLE);
+            if (controls != null) controls.setVisibility(View.VISIBLE);
+            if (infoBox != null) infoBox.setVisibility(View.VISIBLE);
+            if (chapterLabel != null) chapterLabel.setVisibility(View.VISIBLE);
+            if (fsTop != null) fsTop.setVisibility(View.GONE);
+            if (fsPanel != null) fsPanel.setVisibility(View.GONE);
+            if (root != null) root.setBackgroundColor(Ui.SURFACE);
+            lp.height = (int) (rw * 9f / 16f + 0.5f);
+            stage.setLayoutParams(lp);
+            videoView.setLayoutParams(new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        }
     }
 
     private void startPlay(String path) {
@@ -598,6 +718,7 @@ public class VideoActivity extends Activity {
         final JSONObject q = quizzes.optJSONObject(idx);
         if (q == null) return;
         quizIndex = idx;
+        if (landscape) setFullscreen(false);
         quizActive = true;
         try { getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE); } catch (Exception ignored) {}
         try { if (videoView.isPlaying()) videoView.pause(); } catch (Exception ignored) {}
@@ -785,19 +906,72 @@ public class VideoActivity extends Activity {
         dlRegistered = true;
     }
 
-    private void toggleOrientation() {
-        landscape = !landscape;
-        setRequestedOrientation(landscape ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-                : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-        if (landscape) getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+    private void cycleSpeed() {
+        speedIndex = (speedIndex + 1) % speeds.length;
+        String l = speeds[speedIndex] + "x";
+        if (speedBtn != null) speedBtn.setText(l);
+        if (fsSpeed != null) fsSpeed.setText(l);
+        applySpeed();
+    }
+
+    private void applyImmersive(boolean on) {
+        Window w = getWindow();
+        if (on) {
+            if (Build.VERSION.SDK_INT >= 30) {
+                WindowInsetsController c = w.getInsetsController();
+                if (c != null) {
+                    c.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                    c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                }
+            } else {
+                w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+            }
+        } else {
+            if (Build.VERSION.SDK_INT >= 30) {
+                WindowInsetsController c = w.getInsetsController();
+                if (c != null) c.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+            } else {
+                w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+            }
+        }
+    }
+
+    private void setFullscreen(boolean on) {
+        if (landscape == on) return;
+        landscape = on;
+        setRequestedOrientation(on ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        applyImmersive(on);
         applyLayout();
+        if (root != null) {
+            root.postDelayed(new Runnable() { public void run() { applyLayout(); if (landscape) applyImmersive(true); } }, 60);
+            root.postDelayed(new Runnable() { public void run() { applyLayout(); if (landscape) applyImmersive(true); } }, 320);
+        }
+    }
+
+    private void toggleOrientation() { setFullscreen(!landscape); }
+
+    @Override
+    public void onBackPressed() {
+        if (landscape) { setFullscreen(false); return; }
+        super.onBackPressed();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && landscape) applyImmersive(true);
     }
 
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        if (landscape) applyImmersive(true);
         applyLayout();
+        if (root != null) root.postDelayed(new Runnable() { public void run() { applyLayout(); if (landscape) applyImmersive(true); } }, 120);
     }
 
     private void savePosition() {
@@ -814,6 +988,7 @@ public class VideoActivity extends Activity {
         super.onResume();
         if (RootGuard.enforce(this)) return;
         Updater.onResume(this);
+        if (landscape) applyImmersive(true);
         if (prepared && !quizActive && !doneShown && videoView != null && !videoView.isPlaying()) {
             bigPlay.setVisibility(View.VISIBLE);
         }
