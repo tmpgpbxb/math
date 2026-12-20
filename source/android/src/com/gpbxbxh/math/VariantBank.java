@@ -25,6 +25,7 @@ final class VariantBank {
         int difficulty;
         long count;
         JSONArray params;
+        String[] keywords;
     }
 
     static final class Q {
@@ -54,6 +55,9 @@ final class VariantBank {
             t.answer = o.getString("answer");
             t.explain = o.optString("explain", "");
             t.params = o.getJSONArray("params");
+            JSONArray kws = o.optJSONArray("keywords");
+            t.keywords = new String[kws == null ? 0 : kws.length()];
+            for (int k = 0; kws != null && k < kws.length(); k++) t.keywords[k] = kws.optString(k, "");
             long n = 1;
             for (int p = 0; p < t.params.length(); p++) n *= pcount(t.params.getJSONObject(p));
             t.count = n;
@@ -94,8 +98,7 @@ final class VariantBank {
         q.q = render(t.stem, env);
         q.answer = render(t.answer, env);
         q.explain = render(t.explain, env);
-        JSONArray kw = null;
-        q.keywords = new String[0];
+        q.keywords = t.keywords == null ? new String[0] : t.keywords;
         return q;
     }
 
