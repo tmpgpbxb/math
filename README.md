@@ -1,11 +1,25 @@
+## 1.1 更新日志（紧急版本 · 2026-12）
+
+**版本：1.1 加固版（versionCode 21）**。线上 `emergency.json` 已指向 1.1，旧版本联网会被强制升级；历史 Release 只保留最新一个。
+
+- **题库 → 5,000,000 道**：10,500 道精选 + 4,989,500 道**同类型生成题**（`tools/variants/gen_variants.py` 定义 40 个模板题型；App 内「同类型题 · 500 万」按参数范围本地生成，可换题 / 对答案 / 看解析 / 返回题型）。5M = 40 个题型参数笛卡尔积之和（4,989,500）+ 精选 10,500，**不是** 500 万条独立录入的题；模板存于加密资源 `templates.enc`，App 用 `VariantBank.java` 与 Python 工具同一套有理数表达式求值（120 个样本逐字对拍）。
+- **考试卷 186 → 1116 套**：31 省 × 3 难度 × 12 套；题目全部来自 10,500 精选库（qid 可在交卷后回查答案与解析）；每套 10 选择 + 10 填空/简答。
+- **加密升级（GPBXSEC2 信封加密）**：每个资源文件随机生成 DEK，AES-256-GCM 加密负载；DEK 用轮换后的主密钥 AES-256-GCM 包裹；AAD 绑定包名与用途（`gpbxb:v2:data:<name>` / `gpbxb:v2:key:<name>`）；主密钥 `secure.key` 已轮换（旧 key 备份 `secure.v1.key`），native 仍用两段随机数组 + `volatile` + 运行时异或，并有证书哈希 + 反调试门禁；`SecureData` 支持 v2（保留 v1 兼容分支）；v2 加密/解密/解压回环已验证。旧 1.0 App 无法解开 1.1 资源（会被紧急更新强制升级）。
+- **全站媒体镜像**：math / gpbxb / zhaosheng / lvhuadai 的图片、视频、poster、CSS 背景图统一由页面内联脚本先走 `cdn.jsdelivr → fastly.jsdelivr → gcore.jsdelivr → raw.githubusercontent`，全部失败才回退原地址；APK 下载原本已有镜像逻辑。
+- **宣传片重做（60fps · High 码率）**：数学篇 95.5s / 补习班篇 79.5s，1920×1080 60fps，H.264 High，约 4.5Mbps（旧版 3Mbps Baseline）；TTS Rate=2、取消截断、降低 BGM；去掉猫头鹰/荣哥/马/门店素材；统一 G 图标；片中加入 500 万题库、1116 套卷、Root/截图/加固等 1.1 内容。
+- **改名**：所有「君兰中学」→「珺烂中学」（gpbxb、zhaosheng 页面、宣传片脚本/文案/配音）；`君中` 同步改为 `珺烂中学`。
+- **课时视频**：7 上 19 + 7 下 20 + 8 上 24 个课时已上线（自动 63 + 6 精选 + 6 全书复习 + 4 旧版 = **79 个视频**）；8 下 21、9 上 21、9 下 20 后续批次；修复 lessons.json 课时 ID 重复/挂载问题后 79 个 ID 唯一、资源齐全。
+- **保留**：Root 强制禁止、调试/注入拦截、做题禁止截图（题库/考试/同类型题/视频互动题）、R8 深度混淆 + 重打包 + 自定义字典 + 去元数据、Material 3、透明 G 图标、交卷后看答案、考试进度保存/续做。
+- **边界**：500 万题为精选 + 模板生成；加密与 Root/反调试仍是自建加强，纯客户端不能保证离线绝对防提取；题库/答案/模板仍可能被运行时提取，彻底防扒需服务端判分或商业加固。
+
 # 狗屁数学（gpbxb-math）
 
-初中数学学习工具：几何画板、**10000+ 题库**（简单/中等/进阶，支持跳题）、**186 套考试模拟卷**（31 省 × 3 难度 × 2 套，只给题目、按答案关键词给分、支持语音作答）、TTS 教学视频、新版北师大版电子课本、知识清单、AI 视觉逐页重录的课本习题原文与教师用书参考答案。
+初中数学学习工具：几何画板、**500 万题库**（10,500 精选 + 4,989,500 同类型模板生成；简单/中等/进阶，支持跳题）、**1116 套考试模拟卷**（31 省 × 3 难度 × 2 套，只给题目、按答案关键词给分、支持语音作答）、TTS 教学视频、新版北师大版电子课本、知识清单、AI 视觉逐页重录的课本习题原文与教师用书参考答案。
 
 - 官网 / 下载：<https://tmpgpbxb.github.io/math/>
 - 网页版：<https://tmpgpbxb.github.io/math/web/>
 - 官方 APK：<https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk>
-- GitHub Release（v1.0 正式版 · 加固版）：<https://github.com/tmpgpbxb/math/releases/latest>
+- GitHub Release（v1.1 加固版 · 紧急更新）：<https://github.com/tmpgpbxb/math/releases/latest>
 - 狗屁补习班：<https://tmpgpbxb.github.io/gpbxb/>
 - 招生站：<https://tmpgpbxb.github.io/zhaosheng/>
 
@@ -13,7 +27,7 @@
 
 本项目**除签名与解密密钥外全部开源**：Android 源码、内容生产脚本、加密工具、宣传片生成器、网页版源码均在 `source/`（详见 [source/README.md](source/README.md)）。
 
-## 1.0 更新日志（2026-12 · 正式版）
+## 1.0 更新日志（历史）
 
 **版本：1.0 加固版（versionCode 20，APK 详情里可见「1.0 加固版」）**。历史 1.x–3.x 版本与 Release 已全部归档删除，更新日志重写如下。
 
