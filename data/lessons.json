@@ -3616,48 +3616,6 @@
           "url": "videos/lesson-8b-s01.mp4",
           "ppt": "pptx/lesson-8b-s01.pptx",
           "poster": "videos/lesson-8b-s01.jpg",
-          "duration": 101.9,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.7,
-              "title": "例题精讲"
-            },
-            {
-              "t": 44.2,
-              "title": "互动"
-            },
-            {
-              "t": 51.8,
-              "title": "例题精讲"
-            },
-            {
-              "t": 68.8,
-              "title": "课后练习"
-            },
-            {
-              "t": 85.9,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 45.2,
-              "q": "下列长度的三条线段能组成三角形的是？",
-              "options": [
-                "2, 3, 4",
-                "1, 2, 4",
-                "3, 3, 6",
-                "1, 3, 5"
-              ],
-              "answer": 0,
-              "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -3672,44 +3630,6 @@
           "url": "videos/lesson-8b-s02.mp4",
           "ppt": "pptx/lesson-8b-s02.pptx",
           "poster": "videos/lesson-8b-s02.jpg",
-          "duration": 81.7,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 26.7,
-              "title": "例题精讲"
-            },
-            {
-              "t": 39.1,
-              "title": "互动"
-            },
-            {
-              "t": 48.1,
-              "title": "课后练习"
-            },
-            {
-              "t": 64.4,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 40.1,
-              "q": "在 △ABC 中，AB = AC，∠A = 40°，则 ∠B = ?",
-              "options": [
-                "70°",
-                "40°",
-                "50°",
-                "100°"
-              ],
-              "answer": 0,
-              "explain": "等边对等角，∠B = ∠C = (180° - 40°) ÷ 2 = 70°。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -3724,44 +3644,6 @@
           "url": "videos/lesson-8b-s03.mp4",
           "ppt": "pptx/lesson-8b-s03.pptx",
           "poster": "videos/lesson-8b-s03.jpg",
-          "duration": 85.0,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 28.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 40.2,
-              "title": "互动"
-            },
-            {
-              "t": 49.1,
-              "title": "课后练习"
-            },
-            {
-              "t": 66.4,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 41.2,
-              "q": "直角三角形的两条直角边为 5 和 12，则斜边上的高为？",
-              "options": [
-                "60/13",
-                "13",
-                "30/13",
-                "12"
-              ],
-              "answer": 0,
-              "explain": "斜边为 13，由面积相等得斜边上的高为 5×12÷13 = 60/13。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -3776,44 +3658,6 @@
           "url": "videos/lesson-8b-s04.mp4",
           "ppt": "pptx/lesson-8b-s04.pptx",
           "poster": "videos/lesson-8b-s04.jpg",
-          "duration": 82.1,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.5,
-              "title": "例题精讲"
-            },
-            {
-              "t": 41.1,
-              "title": "互动"
-            },
-            {
-              "t": 49.4,
-              "title": "课后练习"
-            },
-            {
-              "t": 66.4,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 42.1,
-              "q": "直角三角形的两条直角边为 5 和 12，斜边为？",
-              "options": [
-                "17",
-                "14",
-                "12",
-                "13"
-              ],
-              "answer": 3,
-              "explain": "斜边 = √(5² + 12²) = √169 = 13。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -3828,44 +3672,6 @@
           "url": "videos/lesson-8b-s05.mp4",
           "ppt": "pptx/lesson-8b-s05.pptx",
           "poster": "videos/lesson-8b-s05.jpg",
-          "duration": 92.2,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 27.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 49.3,
-              "title": "互动"
-            },
-            {
-              "t": 57.9,
-              "title": "课后练习"
-            },
-            {
-              "t": 74.0,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 50.3,
-              "q": "直角三角形的两条直角边为 12 和 16，斜边为？",
-              "options": [
-                "19",
-                "20",
-                "21",
-                "28"
-              ],
-              "answer": 1,
-              "explain": "斜边 = √(12² + 16²) = √400 = 20。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -3880,44 +3686,6 @@
           "url": "videos/lesson-8b-s06.mp4",
           "ppt": "pptx/lesson-8b-s06.pptx",
           "poster": "videos/lesson-8b-s06.jpg",
-          "duration": 79.1,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 27.9,
-              "title": "例题精讲"
-            },
-            {
-              "t": 38.2,
-              "title": "互动"
-            },
-            {
-              "t": 45.4,
-              "title": "课后练习"
-            },
-            {
-              "t": 60.7,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 39.2,
-              "q": "不等式 -2x ≥ 6 的解集是？",
-              "options": [
-                "x ≤ -3",
-                "x ≥ -3",
-                "x ≤ 3",
-                "x ≥ 3"
-              ],
-              "answer": 0,
-              "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -3932,44 +3700,6 @@
           "url": "videos/lesson-8b-s07.mp4",
           "ppt": "pptx/lesson-8b-s07.pptx",
           "poster": "videos/lesson-8b-s07.jpg",
-          "duration": 68.9,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 22.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 33.1,
-              "title": "互动"
-            },
-            {
-              "t": 40.2,
-              "title": "课后练习"
-            },
-            {
-              "t": 55.6,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 34.1,
-              "q": "不等式 -2x ≥ 6 的解集是？",
-              "options": [
-                "x ≤ -3",
-                "x ≥ -3",
-                "x ≤ 3",
-                "x ≥ 3"
-              ],
-              "answer": 0,
-              "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -3984,44 +3714,6 @@
           "url": "videos/lesson-8b-s08.mp4",
           "ppt": "pptx/lesson-8b-s08.pptx",
           "poster": "videos/lesson-8b-s08.jpg",
-          "duration": 82.1,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 29.6,
-              "title": "例题精讲"
-            },
-            {
-              "t": 40.0,
-              "title": "互动"
-            },
-            {
-              "t": 47.2,
-              "title": "课后练习"
-            },
-            {
-              "t": 62.5,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 41.0,
-              "q": "不等式 -2x ≥ 6 的解集是？",
-              "options": [
-                "x ≤ -3",
-                "x ≥ -3",
-                "x ≤ 3",
-                "x ≥ 3"
-              ],
-              "answer": 0,
-              "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4036,44 +3728,6 @@
           "url": "videos/lesson-8b-s09.mp4",
           "ppt": "pptx/lesson-8b-s09.pptx",
           "poster": "videos/lesson-8b-s09.jpg",
-          "duration": 70.1,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 23.3,
-              "title": "例题精讲"
-            },
-            {
-              "t": 33.6,
-              "title": "互动"
-            },
-            {
-              "t": 40.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 56.1,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 34.6,
-              "q": "不等式 -2x ≥ 6 的解集是？",
-              "options": [
-                "x ≤ -3",
-                "x ≥ -3",
-                "x ≤ 3",
-                "x ≥ 3"
-              ],
-              "answer": 0,
-              "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4088,44 +3742,6 @@
           "url": "videos/lesson-8b-s10.mp4",
           "ppt": "pptx/lesson-8b-s10.pptx",
           "poster": "videos/lesson-8b-s10.jpg",
-          "duration": 84.3,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 20.9,
-              "title": "例题精讲"
-            },
-            {
-              "t": 45.2,
-              "title": "互动"
-            },
-            {
-              "t": 54.3,
-              "title": "课后练习"
-            },
-            {
-              "t": 72.4,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 46.2,
-              "q": "把一个图形绕某一点旋转 180° 后，得到的图形与原图形？",
-              "options": [
-                "关于该点中心对称",
-                "关于某条直线轴对称",
-                "全等但不一定中心对称",
-                "形状改变"
-              ],
-              "answer": 0,
-              "explain": "旋转 180° 后对应点连线都经过旋转中心且被它平分，两图形成中心对称。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4140,48 +3756,6 @@
           "url": "videos/lesson-8b-s11.mp4",
           "ppt": "pptx/lesson-8b-s11.pptx",
           "poster": "videos/lesson-8b-s11.jpg",
-          "duration": 112.3,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 28.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 51.3,
-              "title": "互动"
-            },
-            {
-              "t": 60.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 79.5,
-              "title": "课后练习"
-            },
-            {
-              "t": 92.9,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 52.3,
-              "q": "下列图形中，是轴对称图形但不是中心对称图形的是？",
-              "options": [
-                "等边三角形",
-                "矩形",
-                "圆",
-                "菱形"
-              ],
-              "answer": 0,
-              "explain": "等边三角形是轴对称图形，但不是中心对称图形；矩形、圆、菱形都是中心对称图形。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4196,44 +3770,6 @@
           "url": "videos/lesson-8b-s12.mp4",
           "ppt": "pptx/lesson-8b-s12.pptx",
           "poster": "videos/lesson-8b-s12.jpg",
-          "duration": 85.1,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 30.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 40.2,
-              "title": "互动"
-            },
-            {
-              "t": 48.9,
-              "title": "课后练习"
-            },
-            {
-              "t": 64.0,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 41.2,
-              "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
-              "options": [
-                "(-3, 4)",
-                "(3, 4)",
-                "(-3, -4)",
-                "(4, -3)"
-              ],
-              "answer": 0,
-              "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4248,44 +3784,6 @@
           "url": "videos/lesson-8b-s13.mp4",
           "ppt": "pptx/lesson-8b-s13.pptx",
           "poster": "videos/lesson-8b-s13.jpg",
-          "duration": 74.7,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.8,
-              "title": "例题精讲"
-            },
-            {
-              "t": 35.5,
-              "title": "互动"
-            },
-            {
-              "t": 42.9,
-              "title": "课后练习"
-            },
-            {
-              "t": 57.0,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 36.5,
-              "q": "分解因式：2x² - 8 = ?",
-              "options": [
-                "2(x + 2)(x - 2)",
-                "2(x - 2)²",
-                "(2x + 4)(x - 2)",
-                "2(x² - 4)"
-              ],
-              "answer": 0,
-              "explain": "先提公因式 2，再用平方差公式：2(x² - 4) = 2(x + 2)(x - 2)。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4300,48 +3798,6 @@
           "url": "videos/lesson-8b-s14.mp4",
           "ppt": "pptx/lesson-8b-s14.pptx",
           "poster": "videos/lesson-8b-s14.jpg",
-          "duration": 94.0,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 39.0,
-              "title": "互动"
-            },
-            {
-              "t": 46.9,
-              "title": "例题精讲"
-            },
-            {
-              "t": 61.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 77.0,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 40.0,
-              "q": "分解因式：x² - 6x + 8 = ?",
-              "options": [
-                "(x + 4)(x + 2)",
-                "(x + 4)(x - 2)",
-                "(x - 4)(x + 2)",
-                "(x - 4)(x - 2)"
-              ],
-              "answer": 3,
-              "explain": "找两个数，积为 8、和为 -6，即 -4 和 -2，所以原式 = (x - 4)(x - 2)。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4356,48 +3812,6 @@
           "url": "videos/lesson-8b-s15.mp4",
           "ppt": "pptx/lesson-8b-s15.pptx",
           "poster": "videos/lesson-8b-s15.jpg",
-          "duration": 99.4,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 30.3,
-              "title": "例题精讲"
-            },
-            {
-              "t": 42.3,
-              "title": "互动"
-            },
-            {
-              "t": 50.4,
-              "title": "例题精讲"
-            },
-            {
-              "t": 62.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 77.1,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 43.3,
-              "q": "分解因式：x² + 3x - 18 = ?",
-              "options": [
-                "(x - 3)(x + 6)",
-                "(x + 3)(x + 6)",
-                "(x - 3)(x - 6)",
-                "(x + 3)(x - 6)"
-              ],
-              "answer": 0,
-              "explain": "找两个数，积为 -18、和为 3，即 -3 和 6，所以原式 = (x - 3)(x + 6)。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4412,48 +3826,6 @@
           "url": "videos/lesson-8b-s16.mp4",
           "ppt": "pptx/lesson-8b-s16.pptx",
           "poster": "videos/lesson-8b-s16.jpg",
-          "duration": 126.4,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 31.5,
-              "title": "例题精讲"
-            },
-            {
-              "t": 59.4,
-              "title": "互动"
-            },
-            {
-              "t": 67.9,
-              "title": "例题精讲"
-            },
-            {
-              "t": 87.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 104.1,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 60.4,
-              "q": "解分式方程 2/x = 3/(x + 1)，则 x = ?",
-              "options": [
-                "2",
-                "-2",
-                "1",
-                "无解"
-              ],
-              "answer": 0,
-              "explain": "交叉相乘得 2(x + 1) = 3x，解得 x = 2，检验分母不为 0，是原方程的解。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4468,48 +3840,6 @@
           "url": "videos/lesson-8b-s17.mp4",
           "ppt": "pptx/lesson-8b-s17.pptx",
           "poster": "videos/lesson-8b-s17.jpg",
-          "duration": 122.9,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 27.7,
-              "title": "例题精讲"
-            },
-            {
-              "t": 53.6,
-              "title": "互动"
-            },
-            {
-              "t": 62.1,
-              "title": "例题精讲"
-            },
-            {
-              "t": 86.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 103.9,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 54.6,
-              "q": "解分式方程 2/x = 3/(x + 1)，则 x = ?",
-              "options": [
-                "2",
-                "-2",
-                "1",
-                "无解"
-              ],
-              "answer": 0,
-              "explain": "交叉相乘得 2(x + 1) = 3x，解得 x = 2，检验分母不为 0，是原方程的解。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4524,44 +3854,6 @@
           "url": "videos/lesson-8b-s18.mp4",
           "ppt": "pptx/lesson-8b-s18.pptx",
           "poster": "videos/lesson-8b-s18.jpg",
-          "duration": 77.1,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 21.7,
-              "title": "例题精讲"
-            },
-            {
-              "t": 39.2,
-              "title": "互动"
-            },
-            {
-              "t": 47.7,
-              "title": "课后练习"
-            },
-            {
-              "t": 64.2,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 40.2,
-              "q": "解分式方程 2/x = 3/(x + 1)，则 x = ?",
-              "options": [
-                "2",
-                "-2",
-                "1",
-                "无解"
-              ],
-              "answer": 0,
-              "explain": "交叉相乘得 2(x + 1) = 3x，解得 x = 2，检验分母不为 0，是原方程的解。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4576,44 +3868,6 @@
           "url": "videos/lesson-8b-s19.mp4",
           "ppt": "pptx/lesson-8b-s19.pptx",
           "poster": "videos/lesson-8b-s19.jpg",
-          "duration": 76.2,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 25.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 36.0,
-              "title": "互动"
-            },
-            {
-              "t": 45.2,
-              "title": "课后练习"
-            },
-            {
-              "t": 60.3,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 37.0,
-              "q": "在平行四边形 ABCD 中，∠A = 120°，则 ∠B = ?",
-              "options": [
-                "60°",
-                "120°",
-                "30°",
-                "90°"
-              ],
-              "answer": 0,
-              "explain": "平行四边形邻角互补，∠B = 180° - 120° = 60°。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4628,44 +3882,6 @@
           "url": "videos/lesson-8b-s20.mp4",
           "ppt": "pptx/lesson-8b-s20.pptx",
           "poster": "videos/lesson-8b-s20.jpg",
-          "duration": 74.8,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 24.9,
-              "title": "例题精讲"
-            },
-            {
-              "t": 35.8,
-              "title": "互动"
-            },
-            {
-              "t": 44.2,
-              "title": "课后练习"
-            },
-            {
-              "t": 59.0,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 36.8,
-              "q": "下列条件中，能判定四边形是平行四边形的是？",
-              "options": [
-                "一组对边平行且相等",
-                "一组对边平行，另一组对边相等",
-                "对角线互相垂直",
-                "两组邻角相等"
-              ],
-              "answer": 0,
-              "explain": "一组对边平行且相等的四边形是平行四边形，其余条件不能判定。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         },
         {
@@ -4680,44 +3896,6 @@
           "url": "videos/lesson-8b-s21.mp4",
           "ppt": "pptx/lesson-8b-s21.pptx",
           "poster": "videos/lesson-8b-s21.jpg",
-          "duration": 79.5,
-          "sections": [
-            {
-              "t": 0.0,
-              "title": "知识讲解"
-            },
-            {
-              "t": 27.0,
-              "title": "例题精讲"
-            },
-            {
-              "t": 37.9,
-              "title": "互动"
-            },
-            {
-              "t": 47.0,
-              "title": "课后练习"
-            },
-            {
-              "t": 61.5,
-              "title": "小结"
-            }
-          ],
-          "quizzes": [
-            {
-              "t": 38.9,
-              "q": "在平行四边形 ABCD 中，∠A = 120°，则 ∠B = ?",
-              "options": [
-                "60°",
-                "120°",
-                "30°",
-                "90°"
-              ],
-              "answer": 0,
-              "explain": "平行四边形邻角互补，∠B = 180° - 120° = 60°。",
-              "xp": 5
-            }
-          ],
           "category": "八年级下册"
         }
       ]
@@ -4797,6 +3975,1102 @@
               "xp": 5
             }
           ]
+        },
+        {
+          "id": "9a-s01",
+          "title": "认识特殊平行四边形",
+          "grade": "九年级上册",
+          "chapter": "第一章 特殊平行四边形",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s01.mp4",
+          "ppt": "pptx/lesson-9a-s01.pptx",
+          "poster": "videos/lesson-9a-s01.jpg",
+          "duration": 76.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 24.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 36.1,
+              "title": "互动"
+            },
+            {
+              "t": 46.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 61.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 37.1,
+              "q": "矩形 ABCD 的对角线 AC、BD 交于点 O，若 AC = 8，则 OB = ?",
+              "options": [
+                "4",
+                "8",
+                "2",
+                "6"
+              ],
+              "answer": 0,
+              "explain": "矩形的对角线相等且互相平分，OB = AC ÷ 2 = 4。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s02",
+          "title": "菱形的性质与判定",
+          "grade": "九年级上册",
+          "chapter": "第一章 特殊平行四边形",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s02.mp4",
+          "ppt": "pptx/lesson-9a-s02.pptx",
+          "poster": "videos/lesson-9a-s02.jpg",
+          "duration": 63.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 20.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 31.1,
+              "title": "互动"
+            },
+            {
+              "t": 37.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 53.2,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 32.1,
+              "q": "下列说法正确的是？",
+              "options": [
+                "对角线互相垂直的平行四边形是菱形",
+                "对角线相等的四边形是矩形",
+                "对角线互相垂直的四边形是菱形",
+                "四个角都相等的四边形是正方形"
+              ],
+              "answer": 0,
+              "explain": "对角线互相垂直的平行四边形是菱形；其余说法都不正确（矩形需是平行四边形，四个角相等是矩形）。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s03",
+          "title": "矩形的性质与判定",
+          "grade": "九年级上册",
+          "chapter": "第一章 特殊平行四边形",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s03.mp4",
+          "ppt": "pptx/lesson-9a-s03.pptx",
+          "poster": "videos/lesson-9a-s03.jpg",
+          "duration": 68.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 20.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 32.0,
+              "title": "互动"
+            },
+            {
+              "t": 42.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 57.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 33.0,
+              "q": "矩形 ABCD 的对角线 AC、BD 交于点 O，若 AC = 8，则 OB = ?",
+              "options": [
+                "4",
+                "8",
+                "2",
+                "6"
+              ],
+              "answer": 0,
+              "explain": "矩形的对角线相等且互相平分，OB = AC ÷ 2 = 4。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s04",
+          "title": "正方形的性质与判定",
+          "grade": "九年级上册",
+          "chapter": "第一章 特殊平行四边形",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s04.mp4",
+          "ppt": "pptx/lesson-9a-s04.pptx",
+          "poster": "videos/lesson-9a-s04.jpg",
+          "duration": 84.8,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 29.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 39.8,
+              "title": "互动"
+            },
+            {
+              "t": 50.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 65.4,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 40.8,
+              "q": "矩形 ABCD 的对角线 AC、BD 交于点 O，若 AC = 8，则 OB = ?",
+              "options": [
+                "4",
+                "8",
+                "2",
+                "6"
+              ],
+              "answer": 0,
+              "explain": "矩形的对角线相等且互相平分，OB = AC ÷ 2 = 4。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s05",
+          "title": "认识一元二次方程",
+          "grade": "九年级上册",
+          "chapter": "第二章 一元二次方程",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s05.mp4",
+          "ppt": "pptx/lesson-9a-s05.pptx",
+          "poster": "videos/lesson-9a-s05.jpg",
+          "duration": 95.3,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 33.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 45.7,
+              "title": "互动"
+            },
+            {
+              "t": 53.2,
+              "title": "课后练习"
+            },
+            {
+              "t": 71.0,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 46.7,
+              "q": "方程 x² - 3x = 0 的解是？",
+              "options": [
+                "x = 0 或 x = 3",
+                "x = 3",
+                "x = 0",
+                "x = 3 或 x = -3"
+              ],
+              "answer": 0,
+              "explain": "提公因式 x(x - 3) = 0，所以 x = 0 或 x = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s06",
+          "title": "一元二次方程的解法",
+          "grade": "九年级上册",
+          "chapter": "第二章 一元二次方程",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s06.mp4",
+          "ppt": "pptx/lesson-9a-s06.pptx",
+          "poster": "videos/lesson-9a-s06.jpg",
+          "duration": 77.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.4,
+              "title": "例题精讲"
+            },
+            {
+              "t": 37.0,
+              "title": "互动"
+            },
+            {
+              "t": 45.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 61.4,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 38.0,
+              "q": "方程 x² + x - 2 = 0 的两个根是？",
+              "options": [
+                "x = -2 或 x = 1",
+                "x = -3 或 x = 2",
+                "x = -1 或 x = 0",
+                "x = 2 或 x = -1"
+              ],
+              "answer": 0,
+              "explain": "因式分解得 (x + 2)(x - 1) = 0，所以 x = -2 或 x = 1。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s07",
+          "title": "一元二次方程的根与系数的关系",
+          "grade": "九年级上册",
+          "chapter": "第二章 一元二次方程",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s07.mp4",
+          "ppt": "pptx/lesson-9a-s07.pptx",
+          "poster": "videos/lesson-9a-s07.jpg",
+          "duration": 79.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.6,
+              "title": "互动"
+            },
+            {
+              "t": 47.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 63.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.6,
+              "q": "方程 x² - 11x + 30 = 0 的两个根是？",
+              "options": [
+                "x = -5 或 x = -6",
+                "x = 7 或 x = 4",
+                "x = 5 或 x = 6",
+                "x = 4 或 x = 7"
+              ],
+              "answer": 2,
+              "explain": "因式分解得 (x - 5)(x - 6) = 0，所以 x = 5 或 x = 6。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s08",
+          "title": "一元二次方程的应用",
+          "grade": "九年级上册",
+          "chapter": "第二章 一元二次方程",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s08.mp4",
+          "ppt": "pptx/lesson-9a-s08.pptx",
+          "poster": "videos/lesson-9a-s08.jpg",
+          "duration": 73.9,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.2,
+              "title": "例题精讲"
+            },
+            {
+              "t": 36.0,
+              "title": "互动"
+            },
+            {
+              "t": 43.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 59.9,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 37.0,
+              "q": "方程 x² - 3x = 0 的解是？",
+              "options": [
+                "x = 0 或 x = 3",
+                "x = 3",
+                "x = 0",
+                "x = 3 或 x = -3"
+              ],
+              "answer": 0,
+              "explain": "提公因式 x(x - 3) = 0，所以 x = 0 或 x = 3。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s09",
+          "title": "相似多边形",
+          "grade": "九年级上册",
+          "chapter": "第三章 图形的相似",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s09.mp4",
+          "ppt": "pptx/lesson-9a-s09.pptx",
+          "poster": "videos/lesson-9a-s09.jpg",
+          "duration": 92.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 27.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 41.8,
+              "title": "互动"
+            },
+            {
+              "t": 53.9,
+              "title": "课后练习"
+            },
+            {
+              "t": 72.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 42.8,
+              "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+              "options": [
+                "6 cm",
+                "5 cm",
+                "8 cm",
+                "12 cm"
+              ],
+              "answer": 0,
+              "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s10",
+          "title": "探索三角形相似的条件",
+          "grade": "九年级上册",
+          "chapter": "第三章 图形的相似",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s10.mp4",
+          "ppt": "pptx/lesson-9a-s10.pptx",
+          "poster": "videos/lesson-9a-s10.jpg",
+          "duration": 106.5,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 25.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 46.9,
+              "title": "互动"
+            },
+            {
+              "t": 58.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 74.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 90.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 47.9,
+              "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+              "options": [
+                "6 cm",
+                "5 cm",
+                "8 cm",
+                "12 cm"
+              ],
+              "answer": 0,
+              "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s11",
+          "title": "相似三角形判定定理的证明",
+          "grade": "九年级上册",
+          "chapter": "第三章 图形的相似",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s11.mp4",
+          "ppt": "pptx/lesson-9a-s11.pptx",
+          "poster": "videos/lesson-9a-s11.jpg",
+          "duration": 101.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 32.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 46.6,
+              "title": "互动"
+            },
+            {
+              "t": 58.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 78.7,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 47.6,
+              "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+              "options": [
+                "6 cm",
+                "5 cm",
+                "8 cm",
+                "12 cm"
+              ],
+              "answer": 0,
+              "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s12",
+          "title": "相似三角形的性质",
+          "grade": "九年级上册",
+          "chapter": "第三章 图形的相似",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s12.mp4",
+          "ppt": "pptx/lesson-9a-s12.pptx",
+          "poster": "videos/lesson-9a-s12.jpg",
+          "duration": 89.1,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 27.3,
+              "title": "例题精讲"
+            },
+            {
+              "t": 41.4,
+              "title": "互动"
+            },
+            {
+              "t": 53.5,
+              "title": "课后练习"
+            },
+            {
+              "t": 70.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 42.4,
+              "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+              "options": [
+                "6 cm",
+                "5 cm",
+                "8 cm",
+                "12 cm"
+              ],
+              "answer": 0,
+              "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s13",
+          "title": "图形的位似",
+          "grade": "九年级上册",
+          "chapter": "第三章 图形的相似",
+          "subtitle": "第 5 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s13.mp4",
+          "ppt": "pptx/lesson-9a-s13.pptx",
+          "poster": "videos/lesson-9a-s13.jpg",
+          "duration": 96.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 28.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 44.2,
+              "title": "互动"
+            },
+            {
+              "t": 56.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 76.3,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 45.2,
+              "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+              "options": [
+                "6 cm",
+                "5 cm",
+                "8 cm",
+                "12 cm"
+              ],
+              "answer": 0,
+              "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s14",
+          "title": "投影",
+          "grade": "九年级上册",
+          "chapter": "第四章 投影与视图",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s14.mp4",
+          "ppt": "pptx/lesson-9a-s14.pptx",
+          "poster": "videos/lesson-9a-s14.jpg",
+          "duration": 76.4,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 24.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 38.3,
+              "title": "互动"
+            },
+            {
+              "t": 47.3,
+              "title": "课后练习"
+            },
+            {
+              "t": 60.4,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 39.3,
+              "q": "下列几何体中，主视图、左视图、俯视图都是圆的是？",
+              "options": [
+                "球",
+                "圆柱",
+                "圆锥",
+                "正方体"
+              ],
+              "answer": 0,
+              "explain": "球从任何方向看都是圆。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s15",
+          "title": "视图",
+          "grade": "九年级上册",
+          "chapter": "第四章 投影与视图",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s15.mp4",
+          "ppt": "pptx/lesson-9a-s15.pptx",
+          "poster": "videos/lesson-9a-s15.jpg",
+          "duration": 82.3,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 31.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 41.4,
+              "title": "互动"
+            },
+            {
+              "t": 50.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 59.4,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 42.4,
+              "q": "下列几何体中，主视图、左视图、俯视图都是圆的是？",
+              "options": [
+                "球",
+                "圆柱",
+                "圆锥",
+                "正方体"
+              ],
+              "answer": 0,
+              "explain": "球从任何方向看都是圆。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s16",
+          "title": "认识二次函数",
+          "grade": "九年级上册",
+          "chapter": "第五章 二次函数",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s16.mp4",
+          "ppt": "pptx/lesson-9a-s16.pptx",
+          "poster": "videos/lesson-9a-s16.jpg",
+          "duration": 88.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 30.7,
+              "title": "例题精讲"
+            },
+            {
+              "t": 42.2,
+              "title": "互动"
+            },
+            {
+              "t": 50.7,
+              "title": "课后练习"
+            },
+            {
+              "t": 66.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 43.2,
+              "q": "抛物线 y = -2x² + 4x + 1 的顶点坐标是？",
+              "options": [
+                "(1, 3)",
+                "(-1, 3)",
+                "(1, -3)",
+                "(2, 1)"
+              ],
+              "answer": 0,
+              "explain": "对称轴 x = -b/(2a) = -4/(-4) = 1，代入得 y = -2 + 4 + 1 = 3，顶点为 (1, 3)。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s17",
+          "title": "二次函数的图象",
+          "grade": "九年级上册",
+          "chapter": "第五章 二次函数",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s17.mp4",
+          "ppt": "pptx/lesson-9a-s17.pptx",
+          "poster": "videos/lesson-9a-s17.jpg",
+          "duration": 74.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 23.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 34.9,
+              "title": "互动"
+            },
+            {
+              "t": 42.8,
+              "title": "课后练习"
+            },
+            {
+              "t": 59.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 35.9,
+              "q": "抛物线 y = x² - 2x 的对称轴是？",
+              "options": [
+                "x = 1",
+                "x = -1",
+                "x = 2",
+                "x = 0"
+              ],
+              "answer": 0,
+              "explain": "对称轴 x = -b/(2a) = 2/2 = 1。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s18",
+          "title": "二次函数的应用",
+          "grade": "九年级上册",
+          "chapter": "第五章 二次函数",
+          "subtitle": "第 3 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s18.mp4",
+          "ppt": "pptx/lesson-9a-s18.pptx",
+          "poster": "videos/lesson-9a-s18.jpg",
+          "duration": 114.1,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 41.0,
+              "title": "例题精讲"
+            },
+            {
+              "t": 52.5,
+              "title": "互动"
+            },
+            {
+              "t": 60.4,
+              "title": "课后练习"
+            },
+            {
+              "t": 81.8,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 53.5,
+              "q": "二次函数 y = -x² + 2x 的开口方向是？",
+              "options": [
+                "向下",
+                "向上",
+                "向左",
+                "向右"
+              ],
+              "answer": 0,
+              "explain": "a = -1 < 0，抛物线开口向下。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s19",
+          "title": "二次函数与一元二次方程",
+          "grade": "九年级上册",
+          "chapter": "第五章 二次函数",
+          "subtitle": "第 4 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s19.mp4",
+          "ppt": "pptx/lesson-9a-s19.pptx",
+          "poster": "videos/lesson-9a-s19.jpg",
+          "duration": 103.0,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 37.9,
+              "title": "例题精讲"
+            },
+            {
+              "t": 49.1,
+              "title": "互动"
+            },
+            {
+              "t": 59.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 74.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 50.1,
+              "q": "二次函数 y = x² - 2x - 3 的图象与 x 轴的交点坐标是？",
+              "options": [
+                "(3, 0) 和 (-1, 0)",
+                "(-3, 0) 和 (1, 0)",
+                "(3, 0) 和 (1, 0)",
+                "(0, -3) 和 (0, 1)"
+              ],
+              "answer": 0,
+              "explain": "令 y = 0，x² - 2x - 3 = 0，因式分解得 (x - 3)(x + 1) = 0，所以交点为 (3, 0) 和 (-1, 0)。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s20",
+          "title": "用树状图或表格求概率",
+          "grade": "九年级上册",
+          "chapter": "第六章 概率的进一步认识",
+          "subtitle": "第 1 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s20.mp4",
+          "ppt": "pptx/lesson-9a-s20.pptx",
+          "poster": "videos/lesson-9a-s20.jpg",
+          "duration": 89.7,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 31.8,
+              "title": "例题精讲"
+            },
+            {
+              "t": 43.9,
+              "title": "互动"
+            },
+            {
+              "t": 53.1,
+              "title": "课后练习"
+            },
+            {
+              "t": 67.5,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 44.9,
+              "q": "从 1，2，3 中任取两个不同的数，和为偶数的概率是？",
+              "options": [
+                "1/3",
+                "1/2",
+                "2/3",
+                "1/6"
+              ],
+              "answer": 0,
+              "explain": "共有 3 种等可能取法：{1,2}、{1,3}、{2,3}，和为偶数的只有 {1,3}，概率为 1/3。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
+        },
+        {
+          "id": "9a-s21",
+          "title": "用频率估计概率",
+          "grade": "九年级上册",
+          "chapter": "第六章 概率的进一步认识",
+          "subtitle": "第 2 节 · 一个课时一个视频",
+          "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+          "color": "orange",
+          "xp": 20,
+          "url": "videos/lesson-9a-s21.mp4",
+          "ppt": "pptx/lesson-9a-s21.pptx",
+          "poster": "videos/lesson-9a-s21.jpg",
+          "duration": 88.6,
+          "sections": [
+            {
+              "t": 0.0,
+              "title": "知识讲解"
+            },
+            {
+              "t": 31.1,
+              "title": "例题精讲"
+            },
+            {
+              "t": 44.3,
+              "title": "互动"
+            },
+            {
+              "t": 52.0,
+              "title": "课后练习"
+            },
+            {
+              "t": 66.6,
+              "title": "小结"
+            }
+          ],
+          "quizzes": [
+            {
+              "t": 45.3,
+              "q": "掷两枚均匀骰子，点数之和为 6 的概率是？",
+              "options": [
+                "1/12",
+                "1/6",
+                "1/9",
+                "5/36"
+              ],
+              "answer": 3,
+              "explain": "共有 36 种等可能结果，和为 6 的有 5 种，概率为 5/36。",
+              "xp": 5
+            }
+          ],
+          "category": "九年级上册"
         }
       ]
     },
@@ -8646,48 +8920,6 @@
       "url": "videos/lesson-8b-s01.mp4",
       "ppt": "pptx/lesson-8b-s01.pptx",
       "poster": "videos/lesson-8b-s01.jpg",
-      "duration": 101.9,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.7,
-          "title": "例题精讲"
-        },
-        {
-          "t": 44.2,
-          "title": "互动"
-        },
-        {
-          "t": 51.8,
-          "title": "例题精讲"
-        },
-        {
-          "t": 68.8,
-          "title": "课后练习"
-        },
-        {
-          "t": 85.9,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 45.2,
-          "q": "下列长度的三条线段能组成三角形的是？",
-          "options": [
-            "2, 3, 4",
-            "1, 2, 4",
-            "3, 3, 6",
-            "1, 3, 5"
-          ],
-          "answer": 0,
-          "explain": "2 + 3 > 4，满足三角形三边关系，其余选项两边之和不大于第三边。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -8702,44 +8934,6 @@
       "url": "videos/lesson-8b-s02.mp4",
       "ppt": "pptx/lesson-8b-s02.pptx",
       "poster": "videos/lesson-8b-s02.jpg",
-      "duration": 81.7,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 26.7,
-          "title": "例题精讲"
-        },
-        {
-          "t": 39.1,
-          "title": "互动"
-        },
-        {
-          "t": 48.1,
-          "title": "课后练习"
-        },
-        {
-          "t": 64.4,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 40.1,
-          "q": "在 △ABC 中，AB = AC，∠A = 40°，则 ∠B = ?",
-          "options": [
-            "70°",
-            "40°",
-            "50°",
-            "100°"
-          ],
-          "answer": 0,
-          "explain": "等边对等角，∠B = ∠C = (180° - 40°) ÷ 2 = 70°。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -8754,44 +8948,6 @@
       "url": "videos/lesson-8b-s03.mp4",
       "ppt": "pptx/lesson-8b-s03.pptx",
       "poster": "videos/lesson-8b-s03.jpg",
-      "duration": 85.0,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 28.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 40.2,
-          "title": "互动"
-        },
-        {
-          "t": 49.1,
-          "title": "课后练习"
-        },
-        {
-          "t": 66.4,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 41.2,
-          "q": "直角三角形的两条直角边为 5 和 12，则斜边上的高为？",
-          "options": [
-            "60/13",
-            "13",
-            "30/13",
-            "12"
-          ],
-          "answer": 0,
-          "explain": "斜边为 13，由面积相等得斜边上的高为 5×12÷13 = 60/13。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -8806,44 +8962,6 @@
       "url": "videos/lesson-8b-s04.mp4",
       "ppt": "pptx/lesson-8b-s04.pptx",
       "poster": "videos/lesson-8b-s04.jpg",
-      "duration": 82.1,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.5,
-          "title": "例题精讲"
-        },
-        {
-          "t": 41.1,
-          "title": "互动"
-        },
-        {
-          "t": 49.4,
-          "title": "课后练习"
-        },
-        {
-          "t": 66.4,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 42.1,
-          "q": "直角三角形的两条直角边为 5 和 12，斜边为？",
-          "options": [
-            "17",
-            "14",
-            "12",
-            "13"
-          ],
-          "answer": 3,
-          "explain": "斜边 = √(5² + 12²) = √169 = 13。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -8858,44 +8976,6 @@
       "url": "videos/lesson-8b-s05.mp4",
       "ppt": "pptx/lesson-8b-s05.pptx",
       "poster": "videos/lesson-8b-s05.jpg",
-      "duration": 92.2,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 27.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 49.3,
-          "title": "互动"
-        },
-        {
-          "t": 57.9,
-          "title": "课后练习"
-        },
-        {
-          "t": 74.0,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 50.3,
-          "q": "直角三角形的两条直角边为 12 和 16，斜边为？",
-          "options": [
-            "19",
-            "20",
-            "21",
-            "28"
-          ],
-          "answer": 1,
-          "explain": "斜边 = √(12² + 16²) = √400 = 20。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -8910,44 +8990,6 @@
       "url": "videos/lesson-8b-s06.mp4",
       "ppt": "pptx/lesson-8b-s06.pptx",
       "poster": "videos/lesson-8b-s06.jpg",
-      "duration": 79.1,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 27.9,
-          "title": "例题精讲"
-        },
-        {
-          "t": 38.2,
-          "title": "互动"
-        },
-        {
-          "t": 45.4,
-          "title": "课后练习"
-        },
-        {
-          "t": 60.7,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 39.2,
-          "q": "不等式 -2x ≥ 6 的解集是？",
-          "options": [
-            "x ≤ -3",
-            "x ≥ -3",
-            "x ≤ 3",
-            "x ≥ 3"
-          ],
-          "answer": 0,
-          "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -8962,44 +9004,6 @@
       "url": "videos/lesson-8b-s07.mp4",
       "ppt": "pptx/lesson-8b-s07.pptx",
       "poster": "videos/lesson-8b-s07.jpg",
-      "duration": 68.9,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 22.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 33.1,
-          "title": "互动"
-        },
-        {
-          "t": 40.2,
-          "title": "课后练习"
-        },
-        {
-          "t": 55.6,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 34.1,
-          "q": "不等式 -2x ≥ 6 的解集是？",
-          "options": [
-            "x ≤ -3",
-            "x ≥ -3",
-            "x ≤ 3",
-            "x ≥ 3"
-          ],
-          "answer": 0,
-          "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9014,44 +9018,6 @@
       "url": "videos/lesson-8b-s08.mp4",
       "ppt": "pptx/lesson-8b-s08.pptx",
       "poster": "videos/lesson-8b-s08.jpg",
-      "duration": 82.1,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 29.6,
-          "title": "例题精讲"
-        },
-        {
-          "t": 40.0,
-          "title": "互动"
-        },
-        {
-          "t": 47.2,
-          "title": "课后练习"
-        },
-        {
-          "t": 62.5,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 41.0,
-          "q": "不等式 -2x ≥ 6 的解集是？",
-          "options": [
-            "x ≤ -3",
-            "x ≥ -3",
-            "x ≤ 3",
-            "x ≥ 3"
-          ],
-          "answer": 0,
-          "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9066,44 +9032,6 @@
       "url": "videos/lesson-8b-s09.mp4",
       "ppt": "pptx/lesson-8b-s09.pptx",
       "poster": "videos/lesson-8b-s09.jpg",
-      "duration": 70.1,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 23.3,
-          "title": "例题精讲"
-        },
-        {
-          "t": 33.6,
-          "title": "互动"
-        },
-        {
-          "t": 40.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 56.1,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 34.6,
-          "q": "不等式 -2x ≥ 6 的解集是？",
-          "options": [
-            "x ≤ -3",
-            "x ≥ -3",
-            "x ≤ 3",
-            "x ≥ 3"
-          ],
-          "answer": 0,
-          "explain": "两边同除以 -2，不等号方向改变，得 x ≤ -3。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9118,44 +9046,6 @@
       "url": "videos/lesson-8b-s10.mp4",
       "ppt": "pptx/lesson-8b-s10.pptx",
       "poster": "videos/lesson-8b-s10.jpg",
-      "duration": 84.3,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 20.9,
-          "title": "例题精讲"
-        },
-        {
-          "t": 45.2,
-          "title": "互动"
-        },
-        {
-          "t": 54.3,
-          "title": "课后练习"
-        },
-        {
-          "t": 72.4,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 46.2,
-          "q": "把一个图形绕某一点旋转 180° 后，得到的图形与原图形？",
-          "options": [
-            "关于该点中心对称",
-            "关于某条直线轴对称",
-            "全等但不一定中心对称",
-            "形状改变"
-          ],
-          "answer": 0,
-          "explain": "旋转 180° 后对应点连线都经过旋转中心且被它平分，两图形成中心对称。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9170,48 +9060,6 @@
       "url": "videos/lesson-8b-s11.mp4",
       "ppt": "pptx/lesson-8b-s11.pptx",
       "poster": "videos/lesson-8b-s11.jpg",
-      "duration": 112.3,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 28.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 51.3,
-          "title": "互动"
-        },
-        {
-          "t": 60.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 79.5,
-          "title": "课后练习"
-        },
-        {
-          "t": 92.9,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 52.3,
-          "q": "下列图形中，是轴对称图形但不是中心对称图形的是？",
-          "options": [
-            "等边三角形",
-            "矩形",
-            "圆",
-            "菱形"
-          ],
-          "answer": 0,
-          "explain": "等边三角形是轴对称图形，但不是中心对称图形；矩形、圆、菱形都是中心对称图形。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9226,44 +9074,6 @@
       "url": "videos/lesson-8b-s12.mp4",
       "ppt": "pptx/lesson-8b-s12.pptx",
       "poster": "videos/lesson-8b-s12.jpg",
-      "duration": 85.1,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 30.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 40.2,
-          "title": "互动"
-        },
-        {
-          "t": 48.9,
-          "title": "课后练习"
-        },
-        {
-          "t": 64.0,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 41.2,
-          "q": "点 P(3, -4) 关于原点对称的点的坐标是？",
-          "options": [
-            "(-3, 4)",
-            "(3, 4)",
-            "(-3, -4)",
-            "(4, -3)"
-          ],
-          "answer": 0,
-          "explain": "关于原点对称，横、纵坐标都互为相反数，得 (-3, 4)。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9278,44 +9088,6 @@
       "url": "videos/lesson-8b-s13.mp4",
       "ppt": "pptx/lesson-8b-s13.pptx",
       "poster": "videos/lesson-8b-s13.jpg",
-      "duration": 74.7,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.8,
-          "title": "例题精讲"
-        },
-        {
-          "t": 35.5,
-          "title": "互动"
-        },
-        {
-          "t": 42.9,
-          "title": "课后练习"
-        },
-        {
-          "t": 57.0,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 36.5,
-          "q": "分解因式：2x² - 8 = ?",
-          "options": [
-            "2(x + 2)(x - 2)",
-            "2(x - 2)²",
-            "(2x + 4)(x - 2)",
-            "2(x² - 4)"
-          ],
-          "answer": 0,
-          "explain": "先提公因式 2，再用平方差公式：2(x² - 4) = 2(x + 2)(x - 2)。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9330,48 +9102,6 @@
       "url": "videos/lesson-8b-s14.mp4",
       "ppt": "pptx/lesson-8b-s14.pptx",
       "poster": "videos/lesson-8b-s14.jpg",
-      "duration": 94.0,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 39.0,
-          "title": "互动"
-        },
-        {
-          "t": 46.9,
-          "title": "例题精讲"
-        },
-        {
-          "t": 61.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 77.0,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 40.0,
-          "q": "分解因式：x² - 6x + 8 = ?",
-          "options": [
-            "(x + 4)(x + 2)",
-            "(x + 4)(x - 2)",
-            "(x - 4)(x + 2)",
-            "(x - 4)(x - 2)"
-          ],
-          "answer": 3,
-          "explain": "找两个数，积为 8、和为 -6，即 -4 和 -2，所以原式 = (x - 4)(x - 2)。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9386,48 +9116,6 @@
       "url": "videos/lesson-8b-s15.mp4",
       "ppt": "pptx/lesson-8b-s15.pptx",
       "poster": "videos/lesson-8b-s15.jpg",
-      "duration": 99.4,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 30.3,
-          "title": "例题精讲"
-        },
-        {
-          "t": 42.3,
-          "title": "互动"
-        },
-        {
-          "t": 50.4,
-          "title": "例题精讲"
-        },
-        {
-          "t": 62.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 77.1,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 43.3,
-          "q": "分解因式：x² + 3x - 18 = ?",
-          "options": [
-            "(x - 3)(x + 6)",
-            "(x + 3)(x + 6)",
-            "(x - 3)(x - 6)",
-            "(x + 3)(x - 6)"
-          ],
-          "answer": 0,
-          "explain": "找两个数，积为 -18、和为 3，即 -3 和 6，所以原式 = (x - 3)(x + 6)。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9442,48 +9130,6 @@
       "url": "videos/lesson-8b-s16.mp4",
       "ppt": "pptx/lesson-8b-s16.pptx",
       "poster": "videos/lesson-8b-s16.jpg",
-      "duration": 126.4,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 31.5,
-          "title": "例题精讲"
-        },
-        {
-          "t": 59.4,
-          "title": "互动"
-        },
-        {
-          "t": 67.9,
-          "title": "例题精讲"
-        },
-        {
-          "t": 87.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 104.1,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 60.4,
-          "q": "解分式方程 2/x = 3/(x + 1)，则 x = ?",
-          "options": [
-            "2",
-            "-2",
-            "1",
-            "无解"
-          ],
-          "answer": 0,
-          "explain": "交叉相乘得 2(x + 1) = 3x，解得 x = 2，检验分母不为 0，是原方程的解。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9498,48 +9144,6 @@
       "url": "videos/lesson-8b-s17.mp4",
       "ppt": "pptx/lesson-8b-s17.pptx",
       "poster": "videos/lesson-8b-s17.jpg",
-      "duration": 122.9,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 27.7,
-          "title": "例题精讲"
-        },
-        {
-          "t": 53.6,
-          "title": "互动"
-        },
-        {
-          "t": 62.1,
-          "title": "例题精讲"
-        },
-        {
-          "t": 86.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 103.9,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 54.6,
-          "q": "解分式方程 2/x = 3/(x + 1)，则 x = ?",
-          "options": [
-            "2",
-            "-2",
-            "1",
-            "无解"
-          ],
-          "answer": 0,
-          "explain": "交叉相乘得 2(x + 1) = 3x，解得 x = 2，检验分母不为 0，是原方程的解。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9554,44 +9158,6 @@
       "url": "videos/lesson-8b-s18.mp4",
       "ppt": "pptx/lesson-8b-s18.pptx",
       "poster": "videos/lesson-8b-s18.jpg",
-      "duration": 77.1,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 21.7,
-          "title": "例题精讲"
-        },
-        {
-          "t": 39.2,
-          "title": "互动"
-        },
-        {
-          "t": 47.7,
-          "title": "课后练习"
-        },
-        {
-          "t": 64.2,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 40.2,
-          "q": "解分式方程 2/x = 3/(x + 1)，则 x = ?",
-          "options": [
-            "2",
-            "-2",
-            "1",
-            "无解"
-          ],
-          "answer": 0,
-          "explain": "交叉相乘得 2(x + 1) = 3x，解得 x = 2，检验分母不为 0，是原方程的解。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9606,44 +9172,6 @@
       "url": "videos/lesson-8b-s19.mp4",
       "ppt": "pptx/lesson-8b-s19.pptx",
       "poster": "videos/lesson-8b-s19.jpg",
-      "duration": 76.2,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 25.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 36.0,
-          "title": "互动"
-        },
-        {
-          "t": 45.2,
-          "title": "课后练习"
-        },
-        {
-          "t": 60.3,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 37.0,
-          "q": "在平行四边形 ABCD 中，∠A = 120°，则 ∠B = ?",
-          "options": [
-            "60°",
-            "120°",
-            "30°",
-            "90°"
-          ],
-          "answer": 0,
-          "explain": "平行四边形邻角互补，∠B = 180° - 120° = 60°。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9658,44 +9186,6 @@
       "url": "videos/lesson-8b-s20.mp4",
       "ppt": "pptx/lesson-8b-s20.pptx",
       "poster": "videos/lesson-8b-s20.jpg",
-      "duration": 74.8,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 24.9,
-          "title": "例题精讲"
-        },
-        {
-          "t": 35.8,
-          "title": "互动"
-        },
-        {
-          "t": 44.2,
-          "title": "课后练习"
-        },
-        {
-          "t": 59.0,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 36.8,
-          "q": "下列条件中，能判定四边形是平行四边形的是？",
-          "options": [
-            "一组对边平行且相等",
-            "一组对边平行，另一组对边相等",
-            "对角线互相垂直",
-            "两组邻角相等"
-          ],
-          "answer": 0,
-          "explain": "一组对边平行且相等的四边形是平行四边形，其余条件不能判定。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9710,44 +9200,6 @@
       "url": "videos/lesson-8b-s21.mp4",
       "ppt": "pptx/lesson-8b-s21.pptx",
       "poster": "videos/lesson-8b-s21.jpg",
-      "duration": 79.5,
-      "sections": [
-        {
-          "t": 0.0,
-          "title": "知识讲解"
-        },
-        {
-          "t": 27.0,
-          "title": "例题精讲"
-        },
-        {
-          "t": 37.9,
-          "title": "互动"
-        },
-        {
-          "t": 47.0,
-          "title": "课后练习"
-        },
-        {
-          "t": 61.5,
-          "title": "小结"
-        }
-      ],
-      "quizzes": [
-        {
-          "t": 38.9,
-          "q": "在平行四边形 ABCD 中，∠A = 120°，则 ∠B = ?",
-          "options": [
-            "60°",
-            "120°",
-            "30°",
-            "90°"
-          ],
-          "answer": 0,
-          "explain": "平行四边形邻角互补，∠B = 180° - 120° = 60°。",
-          "xp": 5
-        }
-      ],
       "category": "八年级下册"
     },
     {
@@ -9817,6 +9269,1102 @@
           ],
           "answer": 0,
           "explain": "因式分解：(x-2)(x-5)=0，所以 x=2 或 x=5。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s01",
+      "title": "认识特殊平行四边形",
+      "grade": "九年级上册",
+      "chapter": "第一章 特殊平行四边形",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s01.mp4",
+      "ppt": "pptx/lesson-9a-s01.pptx",
+      "poster": "videos/lesson-9a-s01.jpg",
+      "duration": 76.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 24.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 36.1,
+          "title": "互动"
+        },
+        {
+          "t": 46.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 61.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 37.1,
+          "q": "矩形 ABCD 的对角线 AC、BD 交于点 O，若 AC = 8，则 OB = ?",
+          "options": [
+            "4",
+            "8",
+            "2",
+            "6"
+          ],
+          "answer": 0,
+          "explain": "矩形的对角线相等且互相平分，OB = AC ÷ 2 = 4。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s02",
+      "title": "菱形的性质与判定",
+      "grade": "九年级上册",
+      "chapter": "第一章 特殊平行四边形",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s02.mp4",
+      "ppt": "pptx/lesson-9a-s02.pptx",
+      "poster": "videos/lesson-9a-s02.jpg",
+      "duration": 63.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 20.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 31.1,
+          "title": "互动"
+        },
+        {
+          "t": 37.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 53.2,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 32.1,
+          "q": "下列说法正确的是？",
+          "options": [
+            "对角线互相垂直的平行四边形是菱形",
+            "对角线相等的四边形是矩形",
+            "对角线互相垂直的四边形是菱形",
+            "四个角都相等的四边形是正方形"
+          ],
+          "answer": 0,
+          "explain": "对角线互相垂直的平行四边形是菱形；其余说法都不正确（矩形需是平行四边形，四个角相等是矩形）。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s03",
+      "title": "矩形的性质与判定",
+      "grade": "九年级上册",
+      "chapter": "第一章 特殊平行四边形",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s03.mp4",
+      "ppt": "pptx/lesson-9a-s03.pptx",
+      "poster": "videos/lesson-9a-s03.jpg",
+      "duration": 68.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 20.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 32.0,
+          "title": "互动"
+        },
+        {
+          "t": 42.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 57.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 33.0,
+          "q": "矩形 ABCD 的对角线 AC、BD 交于点 O，若 AC = 8，则 OB = ?",
+          "options": [
+            "4",
+            "8",
+            "2",
+            "6"
+          ],
+          "answer": 0,
+          "explain": "矩形的对角线相等且互相平分，OB = AC ÷ 2 = 4。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s04",
+      "title": "正方形的性质与判定",
+      "grade": "九年级上册",
+      "chapter": "第一章 特殊平行四边形",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s04.mp4",
+      "ppt": "pptx/lesson-9a-s04.pptx",
+      "poster": "videos/lesson-9a-s04.jpg",
+      "duration": 84.8,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 29.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 39.8,
+          "title": "互动"
+        },
+        {
+          "t": 50.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 65.4,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 40.8,
+          "q": "矩形 ABCD 的对角线 AC、BD 交于点 O，若 AC = 8，则 OB = ?",
+          "options": [
+            "4",
+            "8",
+            "2",
+            "6"
+          ],
+          "answer": 0,
+          "explain": "矩形的对角线相等且互相平分，OB = AC ÷ 2 = 4。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s05",
+      "title": "认识一元二次方程",
+      "grade": "九年级上册",
+      "chapter": "第二章 一元二次方程",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s05.mp4",
+      "ppt": "pptx/lesson-9a-s05.pptx",
+      "poster": "videos/lesson-9a-s05.jpg",
+      "duration": 95.3,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 33.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 45.7,
+          "title": "互动"
+        },
+        {
+          "t": 53.2,
+          "title": "课后练习"
+        },
+        {
+          "t": 71.0,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 46.7,
+          "q": "方程 x² - 3x = 0 的解是？",
+          "options": [
+            "x = 0 或 x = 3",
+            "x = 3",
+            "x = 0",
+            "x = 3 或 x = -3"
+          ],
+          "answer": 0,
+          "explain": "提公因式 x(x - 3) = 0，所以 x = 0 或 x = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s06",
+      "title": "一元二次方程的解法",
+      "grade": "九年级上册",
+      "chapter": "第二章 一元二次方程",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s06.mp4",
+      "ppt": "pptx/lesson-9a-s06.pptx",
+      "poster": "videos/lesson-9a-s06.jpg",
+      "duration": 77.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.4,
+          "title": "例题精讲"
+        },
+        {
+          "t": 37.0,
+          "title": "互动"
+        },
+        {
+          "t": 45.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 61.4,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 38.0,
+          "q": "方程 x² + x - 2 = 0 的两个根是？",
+          "options": [
+            "x = -2 或 x = 1",
+            "x = -3 或 x = 2",
+            "x = -1 或 x = 0",
+            "x = 2 或 x = -1"
+          ],
+          "answer": 0,
+          "explain": "因式分解得 (x + 2)(x - 1) = 0，所以 x = -2 或 x = 1。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s07",
+      "title": "一元二次方程的根与系数的关系",
+      "grade": "九年级上册",
+      "chapter": "第二章 一元二次方程",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s07.mp4",
+      "ppt": "pptx/lesson-9a-s07.pptx",
+      "poster": "videos/lesson-9a-s07.jpg",
+      "duration": 79.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.6,
+          "title": "互动"
+        },
+        {
+          "t": 47.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 63.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.6,
+          "q": "方程 x² - 11x + 30 = 0 的两个根是？",
+          "options": [
+            "x = -5 或 x = -6",
+            "x = 7 或 x = 4",
+            "x = 5 或 x = 6",
+            "x = 4 或 x = 7"
+          ],
+          "answer": 2,
+          "explain": "因式分解得 (x - 5)(x - 6) = 0，所以 x = 5 或 x = 6。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s08",
+      "title": "一元二次方程的应用",
+      "grade": "九年级上册",
+      "chapter": "第二章 一元二次方程",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s08.mp4",
+      "ppt": "pptx/lesson-9a-s08.pptx",
+      "poster": "videos/lesson-9a-s08.jpg",
+      "duration": 73.9,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.2,
+          "title": "例题精讲"
+        },
+        {
+          "t": 36.0,
+          "title": "互动"
+        },
+        {
+          "t": 43.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 59.9,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 37.0,
+          "q": "方程 x² - 3x = 0 的解是？",
+          "options": [
+            "x = 0 或 x = 3",
+            "x = 3",
+            "x = 0",
+            "x = 3 或 x = -3"
+          ],
+          "answer": 0,
+          "explain": "提公因式 x(x - 3) = 0，所以 x = 0 或 x = 3。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s09",
+      "title": "相似多边形",
+      "grade": "九年级上册",
+      "chapter": "第三章 图形的相似",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s09.mp4",
+      "ppt": "pptx/lesson-9a-s09.pptx",
+      "poster": "videos/lesson-9a-s09.jpg",
+      "duration": 92.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 27.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 41.8,
+          "title": "互动"
+        },
+        {
+          "t": 53.9,
+          "title": "课后练习"
+        },
+        {
+          "t": 72.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 42.8,
+          "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+          "options": [
+            "6 cm",
+            "5 cm",
+            "8 cm",
+            "12 cm"
+          ],
+          "answer": 0,
+          "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s10",
+      "title": "探索三角形相似的条件",
+      "grade": "九年级上册",
+      "chapter": "第三章 图形的相似",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 2 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s10.mp4",
+      "ppt": "pptx/lesson-9a-s10.pptx",
+      "poster": "videos/lesson-9a-s10.jpg",
+      "duration": 106.5,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 25.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 46.9,
+          "title": "互动"
+        },
+        {
+          "t": 58.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 74.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 90.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 47.9,
+          "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+          "options": [
+            "6 cm",
+            "5 cm",
+            "8 cm",
+            "12 cm"
+          ],
+          "answer": 0,
+          "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s11",
+      "title": "相似三角形判定定理的证明",
+      "grade": "九年级上册",
+      "chapter": "第三章 图形的相似",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s11.mp4",
+      "ppt": "pptx/lesson-9a-s11.pptx",
+      "poster": "videos/lesson-9a-s11.jpg",
+      "duration": 101.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 32.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 46.6,
+          "title": "互动"
+        },
+        {
+          "t": 58.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 78.7,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 47.6,
+          "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+          "options": [
+            "6 cm",
+            "5 cm",
+            "8 cm",
+            "12 cm"
+          ],
+          "answer": 0,
+          "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s12",
+      "title": "相似三角形的性质",
+      "grade": "九年级上册",
+      "chapter": "第三章 图形的相似",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s12.mp4",
+      "ppt": "pptx/lesson-9a-s12.pptx",
+      "poster": "videos/lesson-9a-s12.jpg",
+      "duration": 89.1,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 27.3,
+          "title": "例题精讲"
+        },
+        {
+          "t": 41.4,
+          "title": "互动"
+        },
+        {
+          "t": 53.5,
+          "title": "课后练习"
+        },
+        {
+          "t": 70.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 42.4,
+          "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+          "options": [
+            "6 cm",
+            "5 cm",
+            "8 cm",
+            "12 cm"
+          ],
+          "answer": 0,
+          "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s13",
+      "title": "图形的位似",
+      "grade": "九年级上册",
+      "chapter": "第三章 图形的相似",
+      "subtitle": "第 5 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s13.mp4",
+      "ppt": "pptx/lesson-9a-s13.pptx",
+      "poster": "videos/lesson-9a-s13.jpg",
+      "duration": 96.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 28.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 44.2,
+          "title": "互动"
+        },
+        {
+          "t": 56.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 76.3,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 45.2,
+          "q": "线段 a = 2 cm，b = 3 cm，c = 4 cm，若 a、b、c、d 成比例，则 d = ?",
+          "options": [
+            "6 cm",
+            "5 cm",
+            "8 cm",
+            "12 cm"
+          ],
+          "answer": 0,
+          "explain": "a/b = c/d，即 2/3 = 4/d，解得 d = 6 cm。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s14",
+      "title": "投影",
+      "grade": "九年级上册",
+      "chapter": "第四章 投影与视图",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s14.mp4",
+      "ppt": "pptx/lesson-9a-s14.pptx",
+      "poster": "videos/lesson-9a-s14.jpg",
+      "duration": 76.4,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 24.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 38.3,
+          "title": "互动"
+        },
+        {
+          "t": 47.3,
+          "title": "课后练习"
+        },
+        {
+          "t": 60.4,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 39.3,
+          "q": "下列几何体中，主视图、左视图、俯视图都是圆的是？",
+          "options": [
+            "球",
+            "圆柱",
+            "圆锥",
+            "正方体"
+          ],
+          "answer": 0,
+          "explain": "球从任何方向看都是圆。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s15",
+      "title": "视图",
+      "grade": "九年级上册",
+      "chapter": "第四章 投影与视图",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 1 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s15.mp4",
+      "ppt": "pptx/lesson-9a-s15.pptx",
+      "poster": "videos/lesson-9a-s15.jpg",
+      "duration": 82.3,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 31.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 41.4,
+          "title": "互动"
+        },
+        {
+          "t": 50.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 59.4,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 42.4,
+          "q": "下列几何体中，主视图、左视图、俯视图都是圆的是？",
+          "options": [
+            "球",
+            "圆柱",
+            "圆锥",
+            "正方体"
+          ],
+          "answer": 0,
+          "explain": "球从任何方向看都是圆。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s16",
+      "title": "认识二次函数",
+      "grade": "九年级上册",
+      "chapter": "第五章 二次函数",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s16.mp4",
+      "ppt": "pptx/lesson-9a-s16.pptx",
+      "poster": "videos/lesson-9a-s16.jpg",
+      "duration": 88.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 30.7,
+          "title": "例题精讲"
+        },
+        {
+          "t": 42.2,
+          "title": "互动"
+        },
+        {
+          "t": 50.7,
+          "title": "课后练习"
+        },
+        {
+          "t": 66.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 43.2,
+          "q": "抛物线 y = -2x² + 4x + 1 的顶点坐标是？",
+          "options": [
+            "(1, 3)",
+            "(-1, 3)",
+            "(1, -3)",
+            "(2, 1)"
+          ],
+          "answer": 0,
+          "explain": "对称轴 x = -b/(2a) = -4/(-4) = 1，代入得 y = -2 + 4 + 1 = 3，顶点为 (1, 3)。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s17",
+      "title": "二次函数的图象",
+      "grade": "九年级上册",
+      "chapter": "第五章 二次函数",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s17.mp4",
+      "ppt": "pptx/lesson-9a-s17.pptx",
+      "poster": "videos/lesson-9a-s17.jpg",
+      "duration": 74.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 23.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 34.9,
+          "title": "互动"
+        },
+        {
+          "t": 42.8,
+          "title": "课后练习"
+        },
+        {
+          "t": 59.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 35.9,
+          "q": "抛物线 y = x² - 2x 的对称轴是？",
+          "options": [
+            "x = 1",
+            "x = -1",
+            "x = 2",
+            "x = 0"
+          ],
+          "answer": 0,
+          "explain": "对称轴 x = -b/(2a) = 2/2 = 1。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s18",
+      "title": "二次函数的应用",
+      "grade": "九年级上册",
+      "chapter": "第五章 二次函数",
+      "subtitle": "第 3 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s18.mp4",
+      "ppt": "pptx/lesson-9a-s18.pptx",
+      "poster": "videos/lesson-9a-s18.jpg",
+      "duration": 114.1,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 41.0,
+          "title": "例题精讲"
+        },
+        {
+          "t": 52.5,
+          "title": "互动"
+        },
+        {
+          "t": 60.4,
+          "title": "课后练习"
+        },
+        {
+          "t": 81.8,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 53.5,
+          "q": "二次函数 y = -x² + 2x 的开口方向是？",
+          "options": [
+            "向下",
+            "向上",
+            "向左",
+            "向右"
+          ],
+          "answer": 0,
+          "explain": "a = -1 < 0，抛物线开口向下。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s19",
+      "title": "二次函数与一元二次方程",
+      "grade": "九年级上册",
+      "chapter": "第五章 二次函数",
+      "subtitle": "第 4 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s19.mp4",
+      "ppt": "pptx/lesson-9a-s19.pptx",
+      "poster": "videos/lesson-9a-s19.jpg",
+      "duration": 103.0,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 37.9,
+          "title": "例题精讲"
+        },
+        {
+          "t": 49.1,
+          "title": "互动"
+        },
+        {
+          "t": 59.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 74.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 50.1,
+          "q": "二次函数 y = x² - 2x - 3 的图象与 x 轴的交点坐标是？",
+          "options": [
+            "(3, 0) 和 (-1, 0)",
+            "(-3, 0) 和 (1, 0)",
+            "(3, 0) 和 (1, 0)",
+            "(0, -3) 和 (0, 1)"
+          ],
+          "answer": 0,
+          "explain": "令 y = 0，x² - 2x - 3 = 0，因式分解得 (x - 3)(x + 1) = 0，所以交点为 (3, 0) 和 (-1, 0)。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s20",
+      "title": "用树状图或表格求概率",
+      "grade": "九年级上册",
+      "chapter": "第六章 概率的进一步认识",
+      "subtitle": "第 1 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s20.mp4",
+      "ppt": "pptx/lesson-9a-s20.pptx",
+      "poster": "videos/lesson-9a-s20.jpg",
+      "duration": 89.7,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 31.8,
+          "title": "例题精讲"
+        },
+        {
+          "t": 43.9,
+          "title": "互动"
+        },
+        {
+          "t": 53.1,
+          "title": "课后练习"
+        },
+        {
+          "t": 67.5,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 44.9,
+          "q": "从 1，2，3 中任取两个不同的数，和为偶数的概率是？",
+          "options": [
+            "1/3",
+            "1/2",
+            "2/3",
+            "1/6"
+          ],
+          "answer": 0,
+          "explain": "共有 3 种等可能取法：{1,2}、{1,3}、{2,3}，和为偶数的只有 {1,3}，概率为 1/3。",
+          "xp": 5
+        }
+      ],
+      "category": "九年级上册"
+    },
+    {
+      "id": "9a-s21",
+      "title": "用频率估计概率",
+      "grade": "九年级上册",
+      "chapter": "第六章 概率的进一步认识",
+      "subtitle": "第 2 节 · 一个课时一个视频",
+      "desc": "知识要点 3 条 · 例题 1 道 · 课后练习 2 道 · 互动题 1 道",
+      "color": "orange",
+      "xp": 20,
+      "url": "videos/lesson-9a-s21.mp4",
+      "ppt": "pptx/lesson-9a-s21.pptx",
+      "poster": "videos/lesson-9a-s21.jpg",
+      "duration": 88.6,
+      "sections": [
+        {
+          "t": 0.0,
+          "title": "知识讲解"
+        },
+        {
+          "t": 31.1,
+          "title": "例题精讲"
+        },
+        {
+          "t": 44.3,
+          "title": "互动"
+        },
+        {
+          "t": 52.0,
+          "title": "课后练习"
+        },
+        {
+          "t": 66.6,
+          "title": "小结"
+        }
+      ],
+      "quizzes": [
+        {
+          "t": 45.3,
+          "q": "掷两枚均匀骰子，点数之和为 6 的概率是？",
+          "options": [
+            "1/12",
+            "1/6",
+            "1/9",
+            "5/36"
+          ],
+          "answer": 3,
+          "explain": "共有 36 种等可能结果，和为 6 的有 5 种，概率为 5/36。",
           "xp": 5
         }
       ],
