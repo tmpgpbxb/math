@@ -66,6 +66,39 @@ powershell -File source\android\build_apk.ps1 -ProjectRoot <repo>\source\android
 
 没有上述密钥材料时，`build_apk.ps1` 仍可构建 APK，但 `SecureKey.HEX` 为占位符，题库/习题/答案会提示“仅官方发布版可解密”。
 
+## 1.1：500 万题库 · 1116 套卷 · GPBXSEC2 加密 · 全站镜像 · 宣传片 60fps 高码率
+
+**版本 1.1 加固版（versionCode 21，紧急更新）**。
+
+### 500 万题库（10,500 精选 + 4,989,500 同类型生成）
+- `tools/variants/gen_variants.py`：40 个模板题型（7–9 年级：有理数运算/整式/方程/不等式/根式/勾股/坐标/一次函数/二元一次方程组/统计/因式分解/反比例/二次函数/圆/相似…），参数以 range/list/step/nz 定义；模板数 = 各参数取值数之积；合计 **4,989,500**（含 3 个三位数运算大题型各 100 万 + 混合运算等填充题型）+ 精选 10,500 = **5,000,000**。
+- 表达式求值：Python `fractions.Fraction` 与 Android `VariantBank.java`（`Rat` 有理数 + 递归下降解析 `+ - * / ^ ( )`）同一语法；`variant_samples.json` 120 个样本 Python/Java 逐字对拍通过。
+- App：`VariantActivity`（「同类型题 · 500 万」入口在题库页顶部与首页 500万题库卡片）：题型列表 → 按变体序号解码参数 → 本地生成题干/答案/解析；支持换一题、对答案、看答案与解析；FLAG_SECURE + Root/调试拦截。
+- 数据：`templates.json` 仅 16KB（加密后 3.8KB），不存 500 万条文本；`variant id = 模板id#序号`。
+- **诚实说明**：4,989,500 是「模板 + 参数组合」生成的同类型题（同一题型不同数字/条件），不是 500 万条独立人工录入题；App 内可按题型逐题生成；精选 10,500 题仍是主要人工题库。
+
+### 考试卷 1116 套
+- `tools/variants/gen_exams.py`：31 省 × 3 难度 × 12 套 = 1116 套；每套 10 选择（3 分）+ 10 填空/简答（7 分）；qid 全部来自 10,500 精选库，ExamActivity 选卷/交卷/回查无需改动；已校验 1116 套 × 20 题无重复、qid 全存在。
+
+### GPBXSEC2 信封加密（v2）
+- `tools/secure/SecureTool2.java`：每文件随机 DEK（32B）+ AES-256-GCM 负载；DEK 用主密钥 AES-256-GCM 包裹（48B）；格式 `GPBXSEC2 + payloadNonce(12) + wrapNonce(12) + wrappedDEK(48) + payloadCT`；AAD：`gpbxb:v2:data:<name>` / `gpbxb:v2:key:<name>`。
+- 主密钥已轮换（`signing/secure.key`，旧 key 备份 `signing/secure.v1.key`）；`secure_pack2.py` 重新加密 problems/exams/exercises/answers/templates 并做「加密-解密-解压」回环；`SecureData.java` 支持 v2（保留 v1 兼容分支），v2 解密需包名匹配 AAD；native 门禁（拆分随机数组 + volatile + 运行时 XOR + 证书哈希 + TracerPid/Frida 检测）不变。
+- 旧 1.0 APK 不能解 1.1 资源；1.1 的 `emergency.json` 会强制旧版升级。
+- 仍需诚实：纯客户端密钥可被逆向/运行时提取；信封加密提升门槛，不改变「需服务端判分才彻底」的结论。
+
+### 全站媒体镜像
+- `tools/mirror_assets.js` 注入 math（index + web）、gpbxb、zhaosheng、lvhuadai 页面：img / video source / poster / CSS 背景图依次尝试 `cdn.jsdelivr → fastly.jsdelivr → gcore.jsdelivr → raw.githubusercontent → 原始地址`；超时或 error 才换下一个；APK 下载继续用原有 mirror 选择逻辑。
+
+### 宣传片（60fps · High 码率重做）
+- `promo_lib.py`：FPS 24→60；`-profile:v 100 -b:v 7M`（实际约 4.5Mbps High，旧 3Mbps Constrained Baseline）；TTS 用 `tts_promo_clear.ps1`（Rate=2、不再截断、BGM 0.26）；新场景：500 万题库、1116 套卷、7 上 19 课时、Root/截图/加固；去掉猫头鹰/荣哥/马/门店；统一 G 图标；`君兰中学`→`珺烂中学`。
+- 产物：`site/promo/math-promo-2026.mp4`（95.5s，53.7MB）、`gpbxb/assets/promo-2026.mp4`（79.5s，43.9MB）；页面 `?v=11` 清缓存。
+- 仍无法在无设备/无扬声器环境试听；已做时长/音量/静音检测与抽帧。
+
+### 其他
+- 8 上 24 个课时上线（共 79 个视频、63 个自动课时）；8 下/9 上/9 下后续。
+- 全站「君兰中学」→「珺烂中学」。
+- 源码构建：`source` 增加 variants 工具、SecureTool2、模板样本；source sample 用 v2 加密（277 题小样，官方 APK 10500 题）。
+
 ## 1.0 更新日志（重写）与审计修正
 
 **版本：1.0 加固版（versionCode 20）**。APK 详情可见 `versionName = 1.0 加固版`、`application-description` 与 manifest `meta-data gpbxb.hardened`；历史 1.x–3.x Release 全部删除归档。
