@@ -1,9 +1,10 @@
 {
-  "versionCode": 19,
-  "versionName": "3.3",
+  "versionCode": 20,
+  "versionName": "1.0 加固版",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
   "size": 1494545,
-  "sha256": "fe1e2e5b4531d587c57fe4ff81a6ee1be303c9c67287b0258af7a425ec51d048",
-  "notes": "v3.3 更新（自建加强）：\\n• R8 收紧反反编译：Activity 只保留类名+构造（MainActivity 同名方法 621→75），其余方法与字段全部混淆/裁剪；-repackageclasses 压平包名；自定义混淆字典；去掉内部类/泛型/行号元数据；\\n• native 门禁：密钥仅在「官方签名证书哈希匹配 + 未检测到调试/Frida/注入」时由 .so 返回；NativeGuard 检测 TracerPid 与 frida/gadget/xposed 等映射；\\n• Root 强制禁止 + 做题禁止截图（题库/考试/视频互动题 FLAG_SECURE）；Root 或调试/注入环境显示不可取消拦截页，并拒绝解密题库；\\n• Material 3 界面 + 透明通道 G 图标 + 7 上 19 个课时视频/PPT；\\n• 安全：allowBackup=false、明文流量关闭；保留 5 秒更新检查、更新通知/断点续传、交卷后看答案、考试进度保存。\\n• 注意：仍非商业加壳；字符串/原生库仍可被逆向，彻底防扒需服务端判分或商业加固。"
+  "sha256": "1e4646f2d212c4c9e356999ecdeec3284ba5e9c6a8afdc9195b0d3eccca02a6c",
+  "hardened": true,
+  "notes": "1.0 加固版（versionCode 20）更新日志：\\n• 课时视频：按教材每一节一个课时（知识讲解→例题→互动→课后练习→小结+PPT）；7 上 19 个课时已上线，另有 6 精选 + 6 全书复习 + 4 旧版，共 35 个视频；7 下/8 上/8 下/9 上/9 下分批更新；\\n• 界面：Material 3（M3 配色、圆角卡片、药丸按钮、24dp 矢量图标、底部导航、学习路径）；视频/PPT 吉祥物统一为透明 G 图标；旧猫头鹰视频与旧缓存已清除；\\n• 题库与考试：10000+ 题库（分难度/跳题）、186 套考试卷、交卷后看答案、考试进度保存/续做；\\n• 安全：做题禁止截图（题库/考试/视频互动题 FLAG_SECURE）；Root 设备强制禁止（拦截页仅可退出、拒绝解密）；调试/注入环境拦截（TracerPid + Frida 等）；allowBackup=false、仅 HTTPS；\\n• 自建加强：R8 收紧（Activity 仅保留类名+构造，其余混淆/裁剪）、-repackageclasses、自定义混淆字典（已修复非法字符）、去元数据；native 密钥改为两个随机数组 + volatile 运行时异或（.so 无明文密钥），getKey 校验官方证书哈希与反调试；\\n• 宣传片：重做为 60fps，修复 TTS 抽风，去掉猫头鹰/荣哥旧素材，统一 G 图标；\\n• 修复：公开仓库补全 mipmap 启动图标与 logo，可直接构建；版本 1.0 首次启动清空旧视频缓存；\\n• 边界：自建加强非商业加壳；纯客户端密钥可被逆向，彻底防扒需服务端判分或商业加固。"
 }
