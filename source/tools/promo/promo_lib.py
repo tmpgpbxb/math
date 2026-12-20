@@ -467,7 +467,7 @@ def build(spec, out_mp4, workdir):
     cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
            "-i", audio,
-           "-c:v", "h264_mf", "-b:v", "3M", "-pix_fmt", "yuv420p",
+           "-c:v", "h264_mf", "-profile:v", "100", "-b:v", "7M", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out_mp4]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(n_frames):
