@@ -1,11 +1,11 @@
 {
   "active": true,
-  "versionCode": 21,
-  "versionName": "1.1 加固版",
-  "minVersionCode": 21,
-  "reason": "紧急更新：狗屁数学 1.1 加固版（紧急版本）：500 万题库（10,500 精选 + 4,989,500 同类型生成）、1116 套考试卷、GPBXSEC2 信封加密（主密钥轮换）、全站媒体镜像、宣传片 60fps 高码率重做、8 上 24 + 8 下 21 + 9 上 21 + 9 下 20 课时上线（教材 125 节全覆盖）；请立即更新到 1.1。",
+  "versionCode": 22,
+  "versionName": "1.2 加固版",
+  "minVersionCode": 22,
+  "reason": "强制更新：狗屁数学 1.2 加固版（versionCode 22）——客户端签名认证 + 服务器密钥（主密钥不进 APK）、500 万题库去重与关键词展示、资源用新主密钥重新加密（旧版 1.1 与 1.2 资源不兼容）、历史 Release 全部删除；请立即更新到 1.2。",
   "apk": "apk/gpbxb-math.apk",
   "url": "https://tmpgpbxb.github.io/math/apk/gpbxb-math.apk",
-  "sha256": "d862fb7146ce021045ba4b164ed05a1786d2d085106c91c71ef0e0c7f527459b",
-  "size": 1568346
+  "sha256": "1d641774efb87005ca74ee143f859201811e8e65d4316c5d64c2a77c9ad978bf",
+  "size": 1572442
 }
