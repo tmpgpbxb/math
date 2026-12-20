@@ -46,8 +46,8 @@ if (Test-Path $envFile) {
 if (-not $KS_PASS) { $KS_PASS = $env:GPBXB_KS_PASS }
 if (-not $KEY_PASS) { $KEY_PASS = $env:GPBXB_KEY_PASS }
 if (-not $KS_ALIAS) { $KS_ALIAS = 'gpbxb' }
-$secureKeyFile = Join-Path $SigningDir 'secure.key'
-$keyHex = if (Test-Path $secureKeyFile) { (Get-Content -Raw -Encoding ASCII $secureKeyFile).Trim() } else { $env:GPBXB_SECURE_KEY }
+$secureKeyFile = Join-Path $SigningDir 'auth.key'
+$keyHex = if (Test-Path $secureKeyFile) { (Get-Content -Raw -Encoding ASCII $secureKeyFile).Trim() } else { $env:GPBXB_AUTH_KEY }
 
 foreach ($d in @($gen, $classes, $dex, $libOut)) {
   if (Test-Path $d) { Remove-Item $d -Recurse -Force }
@@ -58,7 +58,7 @@ foreach ($f in @($unsigned, $aligned, $final, $compiled)) {
 }
 
 # ---------------------------------------------------------------------------
-# 1) Generate obfuscated native key source from signing/secure.key, then build
+# 1) Generate native AUTH-secret source from signing/auth.key (data master key lives on the key server, NOT here), then build
 #    libgpbxbnative.so for arm64-v8a / armeabi-v7a / x86_64.
 #    (The generated .c and .so are not part of the open-source repo.)
 # ---------------------------------------------------------------------------
@@ -68,7 +68,7 @@ $cgen = Join-Path $nativeDir 'gpbxbnative.c'
 if (-not (Test-Path $ctmpl)) { throw 'native template missing' }
 if (-not (Test-Path $clang)) { throw "NDK clang not found: $clang (set GPBXB_NDK)" }
 $hexOk = ($keyHex -match '^[0-9a-fA-F]{64}$')
-# Split the key into two random arrays (A ^ B = real key); volatile reads in C prevent
+# Split AUTH secret into two random arrays (A ^ B = real secret); volatile reads in C prevent
 # the compiler from constant-folding the key back into .rodata.
 $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
 $rand = New-Object byte[] 32
@@ -83,7 +83,7 @@ for ($i = 0; $i -lt 32; $i++) {
 $certSha = if ($CERT_SHA256) { $CERT_SHA256.Trim() } else { '' }
 $c = (Get-Content -Raw -Encoding UTF8 $ctmpl).Replace('__OBF_A__', ($obfA -join ', ')).Replace('__OBF_B__', ($obfB -join ', ')).Replace('__CERT_SHA256__', $certSha)
 [IO.File]::WriteAllText($cgen, $c, (New-Object System.Text.UTF8Encoding($false)))
-Write-Output ("   secure key injected: " + $(if ($hexOk) { 'yes' } else { 'NO (decrypt disabled)' }))
+Write-Output ("   auth secret injected: " + $(if ($hexOk) { 'yes' } else { 'NO (key request disabled)' }))
 $abis = @(@('arm64-v8a', 'aarch64-linux-android21'), @('armeabi-v7a', 'armv7a-linux-androideabi21'), @('x86_64', 'x86_64-linux-android21'))
 foreach ($a in $abis) {
   $dir = Join-Path $libOut $a[0]
