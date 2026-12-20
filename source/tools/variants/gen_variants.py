@@ -10,7 +10,7 @@ import io, json, os, re
 from fractions import Fraction
 
 ROOT = r"E:\goupibxb"
-OUT = os.path.join(ROOT, "mathapp", "content", "secure_plain", "templates.json")
+OUT = os.path.join(ROOT, "secure_plain", "templates.json")
 SAMPLES = os.path.join(ROOT, "tools", "variants", "variant_samples.json")
 TARGET = 4989500          # generated variants
 CURATED = 10500
@@ -256,29 +256,32 @@ def base_templates():
     return A
 
 def filler_templates(remaining):
+    """Large arithmetic drill families with non-commutative forms, so (a,b) and (b,a)
+    do not duplicate questions (audit finding on v1.1: a+b / a*b fillers duplicated)."""
     F = []
-    def nxt():
-        nonlocal remaining
-        return remaining
-    # 3 large 三位数 families (1,000,000 each) as space allows
     def add(tid, topic, params, stem, ans, expl, kw):
         nonlocal remaining
         t = T(tid, "七年级上册", "7a", "有理数及其运算", topic, 1, params, stem, ans, expl, kw)
         F.append(t); remaining -= tcount(t)
     if remaining >= 1000000:
-        add("v101", "有理数加法", [P("a", 1, 1000), P("b", 1, 1000)], "计算：{a} + {b} = ?", "{a+b}", "同号/异号两数相加：{a} + {b} = {a+b}。", ["有理数", "加法"])
+        add("v101", "有理数乘加", [P("a", 1, 1000), P("b", 1, 1000)], "计算：{a} × {b} + {a} = ?", "{a*b+a}",
+            "先算乘法，再算加法：{a}×{b}+{a} = {a*b}+{a} = {a*b+a}。", ["有理数", "混合运算"])
     if remaining >= 1000000:
-        add("v102", "有理数减法", [P("a", 1, 1000), P("b", 1, 1000)], "计算：{a} - {b} = ?", "{a-b}", "减去一个数等于加上它的相反数：{a} - {b} = {a-b}。", ["有理数", "减法"])
+        add("v102", "有理数减法", [P("a", 1, 1000), P("b", 1, 1000)], "计算：{a} - {b} = ?", "{a-b}",
+            "减去一个数等于加上它的相反数：{a} - {b} = {a-b}。", ["有理数", "减法"])
     if remaining >= 1000000:
-        add("v103", "有理数乘法", [P("a", 1, 1000), P("b", 1, 1000)], "计算：{a} × {b} = ?", "{a*b}", "两数相乘，同号得正：{a} × {b} = {a*b}。", ["有理数", "乘法"])
+        add("v103", "有理数乘减", [P("a", 1, 1000), P("b", 1, 1000)], "计算：{a} × {b} - {a} = ?", "{a*b-a}",
+            "先算乘法，再算减法：{a}×{b}-{a} = {a*b}-{a} = {a*b-a}。", ["有理数", "混合运算"])
     if remaining <= 0: return F
     k = remaining // 10000
     if k > 0:
-        add("v104", "有理数混合运算", [P("a", 0, 99), P("b", 0, 99), P("c", 0, k - 1)], "计算：({a} + {b}) × {c} = ?", "{(a+b)*c}", "先算括号里的加法，再算乘法：({a}+{b})×{c} = {a+b}×{c} = {(a+b)*c}。", ["有理数", "混合运算"])
+        add("v104", "有理数混合运算", [P("a", 0, 99), P("b", 0, 99), P("c", 0, k - 1)], "计算：{a} × {b} + {a} × {c} = ?",
+            "{a*b + a*c}", "先算两个乘法，再算加法（也可提公因式 a）：{a}×{b}+{a}×{c} = {a*b}+{a*c} = {a*b + a*c}。", ["有理数", "混合运算"])
     if remaining <= 0: return F
     m = remaining // 100
     if m > 0:
-        add("v105", "有理数加法", [P("a", 0, 99), P("b", 0, m - 1)], "计算：{a} + {b} = ?", "{a+b}", "两数相加：{a} + {b} = {a+b}。", ["有理数", "加法"])
+        add("v105", "有理数乘加", [P("a", 0, 99), P("b", 0, m - 1)], "计算：{a} × ({b} + 1) = ?", "{a*(b+1)}",
+            "先算括号里的加法，再算乘法：{a}×({b}+1) = {a}×{b+1} = {a*(b+1)}。", ["有理数", "混合运算"])
     if remaining > 0:
         r = remaining
         add("v106", "有理数加法", [P("a", 0, r - 1)], "计算：{a} + 1 = ?", "{a+1}", "两数相加：{a} + 1 = {a+1}。", ["有理数", "加法"])
@@ -299,7 +302,7 @@ def main():
             q = render(t["stem"], env); a = render(t["answer"], env); e = render(t["explain"], env)
             assert "{" not in q and "{" not in a and "{" not in e, (t["id"], q, a)
     data = {"version": 2, "target": TARGET, "curated": CURATED, "grandTotal": GRAND,
-            "note": "10,500 curated + 4,989,500 generated same-type variants = 5,000,000 questions. "
+            "note": "10,500 curated + 4,989,500 generated same-type variants = 5,000,000 questions; fillers use non-commutative a*b+a / a*b-a / a*(b+1) / a*b+a*c forms so (a,b) swaps do not duplicate. "
                     "Variant id = template id + #index; Android VariantBank.java renders the same grammar.",
             "templates": ts}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
