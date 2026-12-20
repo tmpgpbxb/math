@@ -78,8 +78,8 @@
 
   <h2>狗屁数学宣传片</h2>
   <video class="promo-video" controls playsinline preload="metadata" poster="promo/promo-poster.jpg?v=11">
-    <source src="promo/math-promo-2026.mp4?v=11" type="video/mp4">
-    你的浏览器不支持视频播放，请<a href="promo/math-promo-2026.mp4?v=11">直接下载宣传片</a>。
+    <source src="https://github.com/tmpgpbxb/math/releases/download/v1.1/math-promo-2026.mp4" data-mirror="promo/math-promo-2026.mp4" type="video/mp4">
+    你的浏览器不支持视频播放，请<a href="https://github.com/tmpgpbxb/math/releases/download/v1.1/math-promo-2026.mp4">直接下载宣传片</a>。
   </video>
   <p class="promo-note">1.1 新版 · 约 95 秒 · 60fps · 1920×1080 · High 码率（约 4Mbps，原 3Mbps Baseline）· 代码逐帧渲染（没有 PPT）· 原创 BGM 与配音 · TTS 已修正</p>
 
@@ -148,6 +148,12 @@
     ];
     function isLocal(u){ return u && !/^(https?:|data:|blob:|\/\/|#)/i.test(u); }
     function chain(u){ var rel = u.replace(/^\.?\//, ''); var out = []; for (var i=0;i<MIRRORS.length;i++) out.push(MIRRORS[i] + rel); out.push(u); return out; }
+    function urlsFor(el, def){
+      // If element has data-mirror="repo/relative/path", try mirrors of that path first, then the origin URL.
+      var rel = el.getAttribute('data-mirror');
+      if (rel) { var c = chain(rel); c.push(el.getAttribute('src') || def || ''); return c; }
+      return chain(el.getAttribute('src') || def || '');
+    }
     var imgs = document.querySelectorAll('img[src]');
     for (var i=0;i<imgs.length;i++){
       var im = imgs[i], s = im.getAttribute('src');
@@ -170,8 +176,10 @@
         var sources = vid.querySelectorAll('source[src]');
         for (var k=0;k<sources.length;k++){
           (function(srcEl){
-            var s = srcEl.getAttribute('src'); if (!isLocal(s)) return;
-            var urls = chain(s), idx = 0;
+            var s = srcEl.getAttribute('src');
+            var dmem = srcEl.getAttribute('data-mirror');
+            if (!isLocal(s) && !dmem) return;
+            var urls = dmem ? (function(){ var c = chain(dmem); c.push(s); return c; })() : chain(s), idx = 0;
             function next(){ idx++; if (idx < urls.length){ srcEl.src = urls[idx]; vid.load(); } }
             function arm(){ var t = setTimeout(function(){ if (vid.readyState < 1) next(); }, 7000); srcEl.onerror = function(){ clearTimeout(t); next(); }; }
             srcEl.src = urls[0]; arm(); vid.load();
