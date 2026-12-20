@@ -68,15 +68,20 @@ $cgen = Join-Path $nativeDir 'gpbxbnative.c'
 if (-not (Test-Path $ctmpl)) { throw 'native template missing' }
 if (-not (Test-Path $clang)) { throw "NDK clang not found: $clang (set GPBXB_NDK)" }
 $hexOk = ($keyHex -match '^[0-9a-fA-F]{64}$')
-$obf = @()
+# Split the key into two random arrays (A ^ B = real key); volatile reads in C prevent
+# the compiler from constant-folding the key back into .rodata.
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rand = New-Object byte[] 32
+$rng.GetBytes($rand)
+$rng.Dispose()
+$obfA = @(); $obfB = @()
 for ($i = 0; $i -lt 32; $i++) {
   $kb = if ($hexOk) { [Convert]::ToByte($keyHex.Substring($i * 2, 2), 16) } else { 0 }
-  $m1 = (0x5A -bxor (($i * 37 + 11) -band 0xff)) -band 0xff
-  $m2 = (($i * 13 + 7) -band 0xff)
-  $obf += ('0x{0:X2}' -f (($kb -bxor $m1 -bxor $m2) -band 0xff))
+  $obfA += ('0x{0:X2}' -f $rand[$i])
+  $obfB += ('0x{0:X2}' -f (($kb -bxor $rand[$i]) -band 0xff))
 }
 $certSha = if ($CERT_SHA256) { $CERT_SHA256.Trim() } else { '' }
-$c = (Get-Content -Raw -Encoding UTF8 $ctmpl).Replace('__OBF_BYTES__', ($obf -join ', ')).Replace('__CERT_SHA256__', $certSha)
+$c = (Get-Content -Raw -Encoding UTF8 $ctmpl).Replace('__OBF_A__', ($obfA -join ', ')).Replace('__OBF_B__', ($obfB -join ', ')).Replace('__CERT_SHA256__', $certSha)
 [IO.File]::WriteAllText($cgen, $c, (New-Object System.Text.UTF8Encoding($false)))
 Write-Output ("   secure key injected: " + $(if ($hexOk) { 'yes' } else { 'NO (decrypt disabled)' }))
 $abis = @(@('arm64-v8a', 'aarch64-linux-android21'), @('armeabi-v7a', 'armv7a-linux-androideabi21'), @('x86_64', 'x86_64-linux-android21'))
